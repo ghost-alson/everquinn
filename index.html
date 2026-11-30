@@ -49,6 +49,7 @@ ul{list-style:none;padding:0;margin:0}
 .form label{display:grid;gap:.25rem;font-weight:600;font-size:.9rem}
 input,select{padding:.6rem .7rem;border:1px solid var(--line);border-radius:8px;background:transparent;width:100%;min-width:0;max-width:100%;font-size:16px}
 input[type=date]{-webkit-appearance:none;appearance:none;min-height:2.7rem;text-align:left}
+#sdi{margin-top:.7rem} /* the Other-day date field sits below the Today/Yesterday/Other-day pills, with a clear gap */
 select option{color:#3a2a1e;background:#f1e8d9}
 .primary{background:var(--spine);color:var(--paper);border:0;border-radius:8px;padding:.7rem 1rem;font-weight:600;cursor:pointer}
 .log{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem}
@@ -86,7 +87,7 @@ textarea{font:inherit;font-size:16px;padding:.6rem .7rem;border:1px solid var(--
 .note.quote p{font:italic 500 1.1rem/1.4 var(--serif)}
 .note p{margin:0 0 .25rem;white-space:pre-wrap}
 .ver{color:var(--muted);font-size:.85rem;margin-top:2rem}
-.frame{display:flex;flex-direction:column;justify-content:center;width:100%;aspect-ratio:5/3;margin:0;background:#efe3d0;color:#3a2a1e;border:6px solid var(--wood);border-radius:3px;padding:.5rem;text-align:center;cursor:pointer;box-shadow:inset 0 0 0 2px #c9bb9a,0 3px 8px rgba(0,0,0,.3)}
+.frame{display:flex;flex-direction:column;justify-content:center;width:100%;aspect-ratio:5/3;margin:0;background:#efe3d0;color:#3a2a1e;border:6px solid var(--wood);border-radius:3px;padding:.5rem;text-align:center;box-shadow:inset 0 0 0 2px #c9bb9a,0 3px 8px rgba(0,0,0,.3)}
 .frame.none{cursor:default}
 .fq{display:block;font:italic 500 .85rem/1.35 var(--serif)}
 .frame .fq{text-shadow:none;color:#3a2a1e}
@@ -191,6 +192,10 @@ textarea{font:inherit;font-size:16px;padding:.6rem .7rem;border:1px solid var(--
 .flat::after{content:'';position:absolute;left:2px;right:2px;top:100%;height:6px;background:repeating-linear-gradient(#efe3d0 0 2px,#c9bb9a 2px 3px);border-radius:0 0 4px 4px}
 .flat.none{background:var(--line);color:var(--muted)}
 .flat .mark{position:absolute;right:1rem;top:100%;z-index:2;width:9px;height:calc(6px + var(--len,10px));background:var(--marker);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+.flat .flph{position:absolute;top:0;bottom:0;left:7px;right:0;overflow:hidden;border-radius:0 8px 8px 0}
+.flat .flsp{position:absolute;top:50%;left:50%;width:3rem;height:9.5rem;transform:translate(-50%,-50%) rotate(-90deg);background-position:center;pointer-events:none}
+.flatimg{position:relative;border:0;background:none;padding:0;margin-left:1rem;margin-bottom:0;cursor:pointer;display:block;z-index:1}
+.flatimg .flimg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-90deg);background-position:center;pointer-events:none}
 .ft{font:700 .8rem/1.15 var(--serif);color:rgba(255,244,220,.92);text-shadow:0 -1px 0 rgba(0,0,0,.5);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center}
 .flat.none .ft{color:var(--muted);text-shadow:none;font-weight:400;font-size:.72rem}
 .tablet{width:11.8rem;flex:none;margin-left:-.65rem;z-index:2;background:var(--tbg);color:var(--tfg);border:4px solid var(--tbd);border-radius:12px;padding:.7rem .6rem;text-align:left;cursor:default;position:relative;margin-bottom:6px;display:flex;flex-direction:column;gap:.15rem;box-shadow:0 3px 6px rgba(0,0,0,.35)}
@@ -198,10 +203,14 @@ textarea{font:inherit;font-size:16px;padding:.6rem .7rem;border:1px solid var(--
 .tlv{font:700 1.3rem/1 var(--serif);color:var(--tac)}
 .tt{font:italic 500 .85rem var(--serif)}
 .ts{font-size:.72rem;color:var(--tmu)}
-.ts.gp{position:relative;display:block;overflow:hidden;border-radius:99px;background:var(--tbd);padding:.2rem .55rem;margin-top:.15rem;text-align:center;color:var(--tfg)}
-.ts.gp::before{content:'';position:absolute;left:0;top:0;bottom:0;width:var(--p);background:var(--tac);opacity:.4}
-.ts.gp.full::before{opacity:.7}
-.ts.gp span{position:relative}
+.gshelf{display:flex;align-items:flex-end;gap:2px;height:30px;border-bottom:2px solid var(--wood);padding:0 2px;margin:.25rem 0 .3rem}
+.gshelf i{flex:1;height:26px;border-radius:2px 2px 0 0;background:var(--tbd)}
+.gshelf i.filled.c0{background:var(--tac)}
+.gshelf i.filled.c1{background:var(--spine)}
+.gshelf i.filled.c2{background:#c96f4a}
+.gshelf i:nth-child(3n){height:22px}
+.gshelf i:nth-child(4n){height:28px}
+.glabel{display:block;text-align:center;font-size:.72rem;color:var(--tmu)}
 .tablet .bar{display:block;background:var(--tbd);margin:.25rem 0}
 .tablet .bar i{background:var(--tac)}
 .tx{display:block;margin-top:.35rem;font-size:.72rem;color:var(--tmu)}
@@ -225,6 +234,7 @@ textarea{font:inherit;font-size:16px;padding:.6rem .7rem;border:1px solid var(--
 
 .fc{position:relative;aspect-ratio:3/5;min-height:0;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:.2rem;display:flex;flex-direction:column;gap:.2rem;overflow:hidden}
 .fc small{font-size:.6rem;color:var(--muted);align-self:flex-start;line-height:1}
+.fc .cp{font-size:.5rem;color:var(--muted);line-height:1;text-align:center;white-space:nowrap} /* pages read that day, all books combined */
 .fc .cv{flex:1;min-height:0;display:flex;align-items:flex-start;justify-content:center;padding:.3rem .15rem .2rem;border-radius:2px 4px 4px 2px;border-left:3px solid rgba(0,0,0,.35);background-image:linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,0) 45%);box-shadow:inset 0 0 0 1px rgba(240,200,110,.55)}
 .fc .ct{font:700 .5rem/1.15 var(--serif);color:rgba(255,244,220,.94);text-shadow:0 -1px 0 rgba(0,0,0,.5);text-align:center;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
 .fgrid{gap:4px}
@@ -425,6 +435,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--marker)}
 .pills.sm button{padding:.35rem .8rem;font-size:.78rem}
 .bnav{display:flex;justify-content:space-between;align-items:center}
 .bhero{text-align:center;margin:.4rem 0}
+.bhero2{display:flex;justify-content:center;align-items:stretch;gap:.8rem}
+.imgw{position:relative;display:flex;flex:none}
+.bspv{position:relative;display:flex;justify-content:center;width:2.5rem;height:13.5rem;border-radius:3px 3px 1px 1px;background-image:linear-gradient(90deg,rgba(0,0,0,.38) 0,rgba(255,255,255,.14) 16%,rgba(255,255,255,0) 42%,rgba(0,0,0,.24) 100%);background-position:center;box-shadow:2px 0 5px rgba(0,0,0,.45);overflow:hidden} /* 13.5rem = the cover's height (.gcov.lg 9rem wide, 2:3), so spine and cover always match */
+.bspv span{writing-mode:vertical-rl;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:700 .72rem var(--serif);color:rgba(255,244,220,.9);text-shadow:0 -1px 0 rgba(0,0,0,.5);max-height:100%;padding:.6rem 0}
+.plus{position:absolute;right:-.55rem;bottom:-.55rem;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--spine);color:var(--paper);border:2px solid var(--paper);font-size:1.25rem;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:0}
 .bhero h1{font-size:1.6rem;margin:1rem 0 .2rem}
 .stars{display:flex;justify-content:center;gap:.15rem;margin-top:.5rem}
 .stars button{background:none;border:0;font-size:1.6rem;color:var(--line);cursor:pointer;padding:0 .15rem}
@@ -454,10 +469,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--marker)}
 .rt{display:flex;justify-content:flex-end}
 .sr{display:flex;align-items:center;gap:.8rem;padding:.7rem .9rem;background:var(--soft);border-radius:12px;margin-bottom:.4rem}
 .sd{flex:1;font-size:.85rem}
-.spg{font-weight:700}
+.spg{font-weight:700;text-align:right}
 .spg em{font-style:normal;font-weight:400;font-size:.7rem;color:var(--muted)}
 .x{background:none;border:0;color:var(--muted);font-size:1.4rem;line-height:1;cursor:pointer;padding:0 .2rem}
-.sheetbg{position:fixed;inset:0;background:rgba(10,6,3,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center;animation:fadein .2s}
+.sheetbg{position:fixed;inset:0;background:#0a0603;z-index:20;display:flex;align-items:flex-end;justify-content:center;animation:fadein .2s}
 .sheet{width:100%;max-width:36rem;background:var(--paper);border-radius:22px 22px 0 0;padding:.6rem 1.1rem calc(1.4rem + env(safe-area-inset-bottom,0px));animation:slideup .28s cubic-bezier(.2,.8,.2,1)}
 .grab{width:2.5rem;height:4px;border-radius:2px;background:var(--line);margin:0 auto .8rem}
 .sh{display:flex;justify-content:space-between;align-items:center}
@@ -487,7 +502,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--marker)}
 .srow .sdec{display:block;flex:none}
 .shelf{background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.12))}
 .srow{box-shadow:inset 0 16px 14px -12px rgba(0,0,0,.55),0 4px 6px rgba(0,0,0,.25)}
-.spine{position:relative;padding:14px 0;border-radius:3px 3px 1px 1px;background-image:linear-gradient(90deg,rgba(0,0,0,.38) 0,rgba(255,255,255,.14) 16%,rgba(255,255,255,0) 42%,rgba(0,0,0,.24) 100%);box-shadow:2px 0 5px rgba(0,0,0,.45);transition:transform .15s}
+.spine{position:relative;padding:14px 0;border-radius:3px 3px 1px 1px;background-image:linear-gradient(90deg,rgba(0,0,0,.38) 0,rgba(255,255,255,.14) 16%,rgba(255,255,255,0) 42%,rgba(0,0,0,.24) 100%);background-position:center;box-shadow:2px 0 5px rgba(0,0,0,.45);transition:transform .15s}
 .spine:active{transform:translateY(-5px)}
 .spine::before,.spine::after{content:'';position:absolute;left:0;right:0;pointer-events:none}
 .spine.v0::before{top:6px;height:3px;border-top:1.5px solid rgba(232,199,106,.85);border-bottom:1.5px solid rgba(232,199,106,.85)}
@@ -607,6 +622,14 @@ function migrate(src) {
   for (let n = from + 1; n <= SCHEMA; n++) if (MIGRATIONS[n]) MIGRATIONS[n](d);
   const list = k => Array.isArray(d[k]) ? d[k].filter(x => x && typeof x === 'object') : [];
   d.books = list('books'); d.sessions = list('sessions'); d.notes = list('notes'); d.quotes = list('quotes');
+  // Photos saved as HEIC/HEIF data URLs can never be shown: the canvas cannot resize them
+  // and an <img> cannot decode a HEIC data URL, so they only ever render as a broken image.
+  // Drop them so the book falls back to its colour spine or cover — the owner can re-upload
+  // the photo as a JPEG (the picker now asks the phone for JPEGs).
+  d.books.forEach(b => {
+    if (typeof b.spine === 'string' && /^data:image\/hei[cf]/i.test(b.spine)) { delete b.spine; delete b.spineW; delete b.spineH; }
+    if (typeof b.cover === 'string' && /^data:image\/hei[cf]/i.test(b.cover)) { delete b.cover; delete b.col; }
+  });
   d.settings = Object.assign({ weeklyTarget: 3, goal: 12, weather: { on: true, name: 'Heerstra\u00dfe, Berlin, Germany', lat: 52.51, lon: 13.24 } }, d.settings && typeof d.settings === 'object' ? d.settings : {});
   const top = Math.max(0, ...[...d.books, ...d.sessions, ...d.notes, ...d.quotes].map(x => Number(x.id) || 0));
   d.nextId = Math.max(Number(d.nextId) || 1, top + 1);
@@ -624,6 +647,10 @@ const ISSUES = {
   corruptlock: 'Your saved data could not be read. To protect it, nothing will be saved until you load a backup.'
 };
 const NEAR_CHARS = 3500000; // roughly 70% of the usual 5 MB browser limit
+// Room for one more photo: refuse before the saved data gets dangerously close to the limit,
+// so a spine photo can never be the thing that fills storage (save() already warns at 70% and on full)
+const STORE_HARD_CHARS = 4500000;
+const storeRoom = extra => { try { return JSON.stringify(data).length + extra <= STORE_HARD_CHARS; } catch (e) { return true; } };
 let storeIssue = null, storeLocked = false, warnHidden = null;
 const isFull = e => !!e && (e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED' || e.code === 22 || e.code === 1014);
 function drawWarn() {
@@ -694,7 +721,7 @@ let view = 'home', tab = 'reading', openId = null;
 const app = document.getElementById('app');
 const go = (v, id) => {
   const prev = view; setNote = '';
-  sheetOpen = false; clearInterval(tick); view = v; openId = id ?? null;
+  sheetOpen = false; sumShow = null; photoSheet = null; clearInterval(tick); view = v; openId = id ?? null;
   const fromCal = v === 'book' && (prev === 'calendar' || (prev === 'book' && bookFrom === 'calendar'));
   bookFrom = fromCal ? 'calendar' : '';
   if (v !== 'calendar' && !fromCal) calOff = 0; // leaving the calendar puts it back on the current month (a book opened from it keeps the month)
@@ -719,10 +746,16 @@ function render() {
 
 const SHELF_LABEL = { reading: 'Reading', 'to-read': 'To read', finished: 'Finished', resting: 'Resting' };
 let lq = '', lsort = 'recent', sheetOpen = false, showAllSess = false, addStep = 'find', draft = null;
+let sumShow = null; // id of the book whose finish summary sheet is open
+let photoSheet = null; // 'spine' or 'cover' while a photo action sheet is open on the book page
 const shortDate = k => parse(k).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 const dayLabel = k => parse(k).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
 const covHtml = (b, cls, col) => `<span class="gcov ${cls || ''} ${b.cover ? 'img' : ''}" style="background-color:${col || BOOKCOVERS[b.id % BOOKCOVERS.length]};${cvStyle(b.cover)}">${b.cover ? '' : `<span class="gtt">${esc(b.title || 'Untitled')}</span><span class="gau">${esc(b.authors || '')}</span>`}</span>`;
-const recentKey = b => lastSessMap().get(b.id) || b.id;
+// Recent means last recorded activity: the latest of the last session, the
+// date the book was started and the date it was finished. Rating plays no
+// part in it. A book with no recorded activity at all sorts by newest added.
+const actTime = s => { if (!s) return 0; const t = parse(s).getTime(); return Number.isFinite(t) ? t : 0; };
+const recentKey = b => Math.max(lastSessMap().get(b.id) || 0, actTime(b.startedAt), actTime(b.finishedAt));
 const pctOf = b => b.totalPages ? Math.min(100, Math.round(readOf(b.id) / b.totalPages * 100)) : 0;
 function metaOf(b) {
   if (b.status === 'reading') return b.totalPages ? pctOf(b) + '% read' : 'Reading';
@@ -738,7 +771,7 @@ function libBooks() {
   let l = q ? data.books.filter(b => (b.title + ' ' + (b.authors || '')).toLowerCase().includes(q)) : data.books.filter(b => b.status === tab);
   if (lsort === 'az') return [...l].sort((a, b) => a.title.localeCompare(b.title));
   if (lsort === 'rating') return [...l].sort((a, b) => (b.rating || 0) - (a.rating || 0));
-  return [...l].sort((a, b) => recentKey(b) - recentKey(a));
+  return [...l].sort((a, b) => recentKey(b) - recentKey(a) || b.id - a.id);
 }
 function libListHtml() {
   const l = libBooks(), grid = (data.settings.libView || 'grid') === 'grid';
@@ -799,7 +832,7 @@ function addDetails() {
   const d = draft, col = BOOKCOVERS[data.nextId % BOOKCOVERS.length];
   const pills = (id, opts, cur) => `<div class="pills" id="${id}">${opts.map(([v, t]) => `<button type="button" data-v="${v}" class="${cur === v ? 'on' : ''}">${t}</button>`).join('')}</div>`;
   app.innerHTML = `<button class="link back" id="abk">&lsaquo; Back</button>
-    <div class="dhero"><div id="dcov">${covHtml(d, 'lg', col)}</div><button class="ghost sm2" id="cvb" type="button">${d.cover ? 'Change cover' : 'Add cover photo'}</button><input type="file" id="cvf" accept="image/*" hidden></div><p class="tpw" id="cvmsg" hidden></p>
+    <div class="dhero"><div id="dcov">${covHtml(d, 'lg', col)}</div><button class="ghost sm2" id="cvb" type="button">${d.cover ? 'Change cover' : 'Add cover photo'}</button><input type="file" id="cvf" accept="image/jpeg,image/png,image/webp" hidden></div><p class="tpw" id="cvmsg" hidden></p>
     <div class="fcard"><input class="ft1" id="dt" placeholder="Title" value="${esc(d.title)}"><input class="ft2" id="da" placeholder="Author" value="${esc(d.authors)}"></div>
     <p class="lab">Format</p>${pills('dfm', [['print', 'Print'], ['ebook', 'E-book'], ['audio', 'Audiobook']], d.format)}
     <p class="lab">Shelf</p>${pills('dst', [['reading', 'Reading now'], ['to-read', 'Want to read'], ['finished', 'Finished']], d.status)}
@@ -915,6 +948,16 @@ function sheetHtml(b) {
     <button class="cta wide" id="ssave">Save session</button>
     <p class="lab">When</p><div class="pills" id="sdt"><button type="button" data-d="0" class="on">Today</button><button type="button" data-d="1">Yesterday</button><button type="button" data-d="x">Other day</button></div><input id="sdi" type="date" hidden max="${today()}" value="${today()}"></div></div>`;
 }
+// The photo actions live behind the + badge on a photo, not as a link in the corner:
+// tapping + opens this small sheet with Change and (when a photo is set) Remove.
+function photoSheetHtml(b, kind) {
+  const isSpine = kind === 'spine', has = isSpine ? !!b.spine : !!b.cover;
+  const label = isSpine ? 'Spine photo' : 'Cover photo';
+  return `<div class="sheetbg" id="psbg"><div class="sheet" role="dialog" aria-label="${label}"><div class="sh"><h3>${label}</h3><button class="x" id="psx" aria-label="Close">&times;</button></div><p class="by">${esc(b.title)}</p>
+    <button class="cta wide" id="pschg">${has ? 'Change' : 'Add'} ${label.toLowerCase()}</button>
+    ${has ? `<button class="ghostwide" id="psrm">Remove ${label.toLowerCase()}</button>` : ''}
+    <div style="text-align:center;margin-top:.9rem"><button class="link" id="pscan">Cancel</button></div></div></div>`;
+}
 // ---- Logged pages never go past a book's total ----
 // When a total drops below what is logged, the newest sessions give back the extra pages (a session that reaches 0 is removed)
 function trimSessions(b) {
@@ -929,30 +972,77 @@ let editTotal = false; // the total-pages editor on the book page is open
 let bookFrom = ''; // 'calendar' when the book page was opened from the full calendar
 const PEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
 // A picture that cannot be read is reported under the cover link
-const imgWarn = () => { const m = document.getElementById('cvmsg'); if (m) { m.textContent = 'Could not read that image.'; m.hidden = false; } };
+const imgWarn = m => { const el = document.getElementById('cvmsg'); if (el) { el.textContent = m || 'Could not read that image.'; el.hidden = false; } };
+const spWarn = m => { const el = document.getElementById('spmsg'); if (el) { el.textContent = m; el.hidden = false; } };
+// ---- Finished-book summary: how the whole read went, worked out from the sessions ----
+// Time only counts what the timer recorded; sessions logged by hand have no duration,
+// so the sheet says so instead of pretending the timed total is the whole story.
+function bookSummary(b) {
+  const sess = data.sessions.filter(s => s.bookId === b.id);
+  const dates = [...new Set(sess.map(s => s.date))].sort();
+  // The span is the actual reading span: the earliest of the start date and the
+  // first session, to the latest of the finish date and the last session. That
+  // heals books whose start was set to today before backdated sessions were added.
+  const start = [b.startedAt, dates[0]].filter(Boolean).sort()[0] || '';
+  const finish = [b.finishedAt, dates[dates.length - 1]].filter(Boolean).sort().pop() || '';
+  const days = start && finish ? Math.max(1, Math.round((parse(finish) - parse(start)) / 864e5) + 1) : 0;
+  const perDay = {};
+  sess.forEach(s => { perDay[s.date] = (perDay[s.date] || 0) + s.pages; });
+  const best = Object.entries(perDay).sort((a, c) => c[1] - a[1])[0];
+  const timed = sess.filter(s => s.durationSec > 0);
+  const timedSec = timed.reduce((a, s) => a + s.durationSec, 0);
+  const pages = readOf(b.id);
+  return {
+    start, finish, days,
+    readDays: dates.length,
+    sessions: sess.length,
+    pages,
+    timedSec, timedCount: timed.length, untimedCount: sess.length - timed.length,
+    avgSession: sess.length ? Math.round(pages / sess.length) : 0,
+    bestDate: best ? best[0] : '', bestPages: best ? best[1] : 0,
+    xp: sess.reduce((a, s) => a + sessXp(s), 0) + 40,
+  };
+}
+const durHm = sec => { const h = Math.floor(sec / 3600), m = Math.round(sec % 3600 / 60); return h ? h + 'h ' + String(m).padStart(2, '0') + 'm' : m + 'm'; };
+function summaryRowsHtml(b) {
+  const s = bookSummary(b), u = unitOf(b), audio = b.format === 'audio';
+  const w = audio ? 'minutes' : 'pages';
+  const rows = [];
+  if (s.start && s.finish) rows.push(['Started – finished', shortDate(s.start) + ' – ' + shortDate(s.finish)]);
+  if (s.days) rows.push(['Days taken', s.days + (s.days === 1 ? ' day' : ' days') + ' · ' + s.readDays + ' reading ' + (s.readDays === 1 ? 'day' : 'days')]);
+  rows.push(['Sessions', String(s.sessions)]);
+  rows.push(['Timed reading', s.timedSec ? durHm(s.timedSec) + ' across ' + s.timedCount + ' timed session' + (s.timedCount === 1 ? '' : 's') + (s.untimedCount ? ' · ' + s.untimedCount + ' untimed' : '') : 'No timed sessions']);
+  if (s.sessions) rows.push(['Average', s.avgSession + ' ' + w + ' a session']);
+  if (s.bestDate) rows.push(['Best day', dayLabel(s.bestDate) + ' — ' + s.bestPages + ' ' + w]);
+  rows.push(['XP earned', s.xp + ' XP']);
+  return rows.map(([k, v]) => `<div class="sr"><span class="sd">${k}</span><span class="spg">${v}</span></div>`).join('');
+}
+function summarySheetHtml(b) {
+  return `<div class="sheetbg top" id="sumbg"><div class="sheet" role="dialog" aria-label="Finished book summary"><div class="sh"><h3>You finished it!</h3><button class="x" id="sumx" aria-label="Close">&times;</button></div><p class="by">${esc(b.title)}</p>${summaryRowsHtml(b)}<button class="cta wide" id="sumdone" style="margin-top:.9rem">Done</button></div></div>`;
+}
 function renderBook() {
   const b = data.books.find(x => x.id === openId);
   if (!b) return go('library');
   const sess = data.sessions.filter(s => s.bookId === b.id).sort((x, y) => y.date.localeCompare(x.date) || y.createdAt - x.createdAt);
   const u = unitOf(b), notes = data.notes.filter(n => n.bookId === b.id).sort((x, y) => y.createdAt - x.createdAt);
-  const read = readOf(b.id), pct = pctOf(b), days = new Set(sess.map(s => s.date)).size;
-  app.innerHTML = `<div class="bnav"><button class="link back" id="back">&lsaquo; ${bookFrom === 'calendar' ? 'Calendar' : 'Library'}</button><button class="link" id="chc">${b.cover ? 'Change cover' : 'Add cover'}</button></div><p class="tpw" id="cvmsg" hidden></p><input type="file" id="chf" accept="image/*" hidden>
-    <div class="bhero">${covHtml(b, 'lg')}<h1>${esc(b.title)}</h1><p class="by">${esc(b.authors || '')}</p>
+  const read = readOf(b.id), pct = pctOf(b), days = new Set(sess.map(s => s.date)).size, scol = spineCol(b);
+  app.innerHTML = `<div class="bnav"><button class="link back" id="back">&lsaquo; ${bookFrom === 'calendar' ? 'Calendar' : 'Library'}</button></div><p class="tpw" id="cvmsg" hidden></p><p class="tpw" id="spmsg" hidden></p><input type="file" id="chf" accept="image/jpeg,image/png,image/webp" hidden><input type="file" id="spf" accept="image/jpeg,image/png,image/webp" hidden>
+    <div class="bhero"><div class="bhero2"><span class="imgw"><span class="bspv" style="background-color:${scol};${b.spine ? cvStyle(b.spine) : ''}">${b.spine ? '' : `<span${lum(scol) > .6 ? ' style="color:#2a2018;text-shadow:none"' : ''}>${esc(b.title)}</span>`}</span><button class="plus" id="psp" type="button" aria-label="Spine photo options">+</button></span><span class="imgw">${covHtml(b, 'lg')}<button class="plus" id="pch" type="button" aria-label="Cover photo options">+</button></span></div><h1>${esc(b.title)}</h1><p class="by">${esc(b.authors || '')}</p>
       <div class="stars">${[1, 2, 3, 4, 5].map(i => `<button data-star="${i}" class="${b.rating && i <= Math.round(b.rating) ? 'on' : ''}" aria-label="${i} stars">&#9733;</button>`).join('')}</div></div>
     <div class="pills center" id="bst">${SHELVES.map(s => `<button data-s="${s}" class="${s === b.status ? 'on' : ''}">${SHELF_LABEL[s]}</button>`).join('')}</div>
     <section class="card prog"><div class="pgt"><b>${read}</b><span>${b.totalPages ? ' of ' + b.totalPages : ''} ${u}</span><button class="pen" id="tpe" aria-label="Edit total ${u}" title="Edit total ${u}">${PEN}</button>${b.totalPages ? `<em>${pct}%</em>` : ''}</div>${editTotal ? `<div class="tpe"><label>Total ${u}<input id="tpi" type="number" inputmode="numeric" min="1" max="99999" value="${b.totalPages || ''}"></label><button class="cta sm" id="tps">Save</button><button class="link" id="tpc">Cancel</button></div><p class="tpw" id="tpw" hidden></p>` : ''}${b.totalPages ? `<div class="bar big"><i style="width:${pct}%"></i></div>` : ''}
       <div class="mini"><span><b>${sess.length}</b>sessions</span><span><b>${days}</b>days</span></div>
       <div class="dts"><label>Started<input type="date" id="dst" max="${today()}" value="${esc(b.startedAt || '')}"${b.status === 'to-read' ? ' disabled' : ''}></label><label>Finished<input type="date" id="dfn" max="${today()}" value="${b.status === 'finished' ? esc(b.finishedAt || '') : ''}"${b.status === 'finished' ? '' : ' disabled'}></label></div><p class="tpw" id="dtw" hidden></p></section>
     <div class="row"><button class="cta" id="logb">Log reading</button><button class="ghostwide" id="tmr">Start timer</button></div>
+    ${b.status === 'finished' ? `<h2>How it went</h2><section class="card">${summaryRowsHtml(b)}</section>` : ''}
     <h2>Notes</h2>
     <div class="card comp"><div class="pills sm" id="nt"><button type="button" data-v="quote" class="on">Quote</button><button type="button" data-v="reflection">Reflection</button></div><textarea id="nx" placeholder="A line you loved, or what you are thinking"></textarea><div class="rt"><button class="cta sm" id="nsave">Save note</button></div></div>
     ${notes.map(n => `<div class="note ${n.type}"><p>${esc(n.text)}</p><button class="link" data-nd="${n.id}">Delete</button></div>`).join('')}
     <h2>Sessions</h2>
     ${sess.length ? sess.slice(0, showAllSess ? 9999 : 6).map(s => `<div class="sr"><span class="sd">${dayLabel(s.date)}</span><span class="spg">${s.pages} ${u}${s.estimated ? ' <em>est.</em>' : ''}${s.adjusted ? ' <em>adjusted</em>' : ''}</span><button class="x" data-del="${s.id}" aria-label="Delete session">&times;</button></div>`).join('') + (sess.length > 6 ? `<button class="link" id="sall" style="margin-top:.6rem">${showAllSess ? 'Show fewer' : 'Show all ' + sess.length}</button>` : '') : '<div class="emptyc"><b>No sessions yet</b><span>Tap Log reading to add your first.</span></div>'}
-    <button class="link danger" id="rm">Delete book</button>${sheetOpen ? sheetHtml(b) : ''}`;
+    <button class="link danger" id="rm">Delete book</button>${sheetOpen ? sheetHtml(b) : ''}${sumShow === b.id ? summarySheetHtml(b) : ''}${photoSheet ? photoSheetHtml(b, photoSheet) : ''}`;
   document.getElementById('back').onclick = () => go(bookFrom === 'calendar' ? 'calendar' : 'library');
-  document.getElementById('chc').onclick = () => document.getElementById('chf').click();
-  // Editing either date makes the calendar fill this book from the start date to the finish date (to today while it is still being read)
+  // The dates are the book's own record (shown on its page and in its finish summary); the calendar only ever shows days with a logged session.
   const dateEdit = (which, el) => () => {
     const v = el.value, prev = which === 'start' ? (b.startedAt || '') : (b.finishedAt || '');
     const bad = m => { el.value = prev; const w = document.getElementById('dtw'); w.textContent = m; w.hidden = false; };
@@ -995,13 +1085,50 @@ function renderBook() {
     tps.onclick = saveTotal;
     inp.onkeydown = e => { if (e.key === 'Enter') saveTotal(); };
   }
-  document.getElementById('chf').onchange = async e => { const fl = e.target.files[0]; if (!fl) return; try { b.cover = await fileToCover(fl); try { b.col = await coverAvg(b.cover); } catch (y) { delete b.col; } save(); render(); } catch (x) { imgWarn(); } };
+  const heicMsg = "That photo is in Apple's HEIC format, which this app cannot use. Please pick the JPEG version, or take a screenshot of it and upload that instead.";
+  document.getElementById('chf').onchange = async e => { const fl = e.target.files[0]; if (!fl) return; try { b.cover = await fileToCover(fl); try { b.col = await coverAvg(b.cover); } catch (y) { delete b.col; } save(); render(); say('Cover photo saved'); } catch (x) { imgWarn(isHeic(fl) ? heicMsg : undefined); } };
+  document.getElementById('spf').onchange = async e => {
+    const fl = e.target.files[0]; if (!fl) return;
+    try {
+      const url = await fileToCover(fl, 96, 0, 0.55); // spines stand ~20-46px wide, so 96px is already more than double
+      if (!storeRoom(url.length - (b.spine || '').length)) { spWarn('Not enough room for a spine photo — remove a cover or spine photo first.'); return; }
+      b.spine = url;
+      // Remember the photo's size so the flat book on Home can shape itself to it
+      const im = await loadImg(url).catch(() => null);
+      if (im) { b.spineW = im.naturalWidth; b.spineH = im.naturalHeight; }
+      save(); render(); say('Spine photo saved');
+    } catch (x) { spWarn(isHeic(fl) ? heicMsg : 'Could not read that image.'); }
+  };
+  // The + badges open the photo action sheet (change or remove) instead of going straight to the picker
+  document.getElementById('psp').onclick = () => { photoSheet = 'spine'; render(); };
+  document.getElementById('pch').onclick = () => { photoSheet = 'cover'; render(); };
+  if (photoSheet) {
+    const isSpine = photoSheet === 'spine';
+    const closePs = () => { photoSheet = null; render(); };
+    document.getElementById('psbg').onclick = e => { if (e.target.id === 'psbg') closePs(); };
+    document.getElementById('psx').onclick = closePs;
+    document.getElementById('pscan').onclick = closePs;
+    document.getElementById('pschg').onclick = () => {
+      // Dismiss the sheet without a full re-render (which would replace the file
+      // input while the picker is open), then open the picker from this tap.
+      const bg = document.getElementById('psbg'); if (bg) bg.remove();
+      photoSheet = null;
+      document.getElementById(isSpine ? 'spf' : 'chf').click();
+    };
+    const rm = document.getElementById('psrm');
+    if (rm) rm.onclick = () => {
+      if (!confirm(isSpine ? 'Remove the spine photo for this book?' : 'Remove the cover photo for this book?')) return;
+      if (isSpine) { delete b.spine; delete b.spineW; delete b.spineH; } else { delete b.cover; delete b.col; }
+      photoSheet = null; save(); render();
+    };
+  }
   app.querySelectorAll('[data-star]').forEach(el => el.onclick = () => { const v = Number(el.dataset.star); b.rating = Math.round(b.rating || 0) === v ? 0 : v; if (!b.rating) delete b.rating; save(); render(); });
   app.querySelectorAll('#bst [data-s]').forEach(el => el.onclick = () => {
-    const before = totalXp();
+    const before = totalXp(), was = b.status === 'finished';
     b.status = el.dataset.s;
     if (b.status === 'reading') { b.startedAt = b.startedAt || today(); delete b.finishedAt; }
     if (b.status === 'finished') b.finishedAt = today();
+    if (b.status === 'finished' && !was) sumShow = b.id;
     save(); render(); announce(before);
   });
   document.getElementById('logb').onclick = () => { sheetOpen = true; render(); };
@@ -1040,35 +1167,73 @@ function renderBook() {
       const d0 = new Date(); if (dsel === '1') d0.setDate(d0.getDate() - 1);
       const date = dsel === 'x' ? (di.value || today()) : ymd(d0), before = totalXp();
       data.sessions.push({ id: data.nextId++, bookId: b.id, date, pages: n, xp: n, createdAt: Date.now() });
-      if (b.status === 'to-read' || b.status === 'resting') { b.status = 'reading'; b.startedAt = b.startedAt || date; }
+      if (!b.startedAt || date < b.startedAt) b.startedAt = date; // a backdated session pulls the start back
+      if (b.status === 'to-read' || b.status === 'resting') b.status = 'reading';
       const fin = document.getElementById('sfin');
       if (fin && fin.checked && b.status !== 'finished') { b.status = 'finished'; b.finishedAt = date; }
       const done = finishIfDone(b, c, date) || (fin && fin.checked);
-      sheetOpen = false; save();
+      sheetOpen = false; if (done) sumShow = b.id; save();
       render(); sessionToast(b, n, capped, done, before);
     };
+  }
+  if (sumShow === b.id) {
+    const closeSum = () => { sumShow = null; render(); };
+    document.getElementById('sumbg').onclick = e => { if (e.target.id === 'sumbg') closeSum(); };
+    document.getElementById('sumx').onclick = closeSum;
+    document.getElementById('sumdone').onclick = closeSum;
   }
 }
 
 const cvStyle = u => u ? `background-image:url('${String(u).replace(/'/g, '%27')}');background-size:cover;` : '';
-function fileToCover(file) {
+function fileToDataURL(file) {
+  return new Promise((res, rej) => { const r = new FileReader(); r.onerror = rej; r.onload = () => res(r.result); r.readAsDataURL(file); });
+}
+function loadImg(src) {
   return new Promise((res, rej) => {
-    const r = new FileReader();
-    r.onerror = rej;
-    r.onload = () => {
-      const img = new Image();
-      img.onerror = rej;
-      img.onload = () => {
-        const W = 240, H = 360, c = document.createElement('canvas'); c.width = W; c.height = H;
-        const k = Math.max(W / img.width, H / img.height), w = img.width * k, h = img.height * k;
-        c.getContext('2d').drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
-        res(c.toDataURL('image/jpeg', 0.82));
-      };
-      img.src = r.result;
-    };
-    r.readAsDataURL(file);
+    const img = new Image();
+    img.onerror = () => rej(new Error('img'));
+    img.onload = () => res(img); // onload alone is the check — decode() rejects valid phone photos too often to trust
+    img.src = src;
   });
 }
+function canvasBlank(c) { // a canvas that drew nothing stays fully transparent — a real photo, even a plain solid-colour spine, is opaque
+  try {
+    const w = c.width, h = c.height, d = c.getContext('2d').getImageData(0, 0, w, h).data;
+    const pts = [[0, 0], [w - 1, 0], [0, h - 1], [w - 1, h - 1], [(w / 2) | 0, (h / 2) | 0], [(w / 2) | 0, 0], [(w / 2) | 0, h - 1], [0, (h / 2) | 0], [w - 1, (h / 2) | 0]];
+    for (const [x, y] of pts) { if (d[(y * w + x) * 4 + 3] !== 0) return false; }
+    return true;
+  } catch (e) { return false; }
+}
+async function tryResize(src, W, H, q) {
+  try {
+    const img = await loadImg(src);
+    const h = H || Math.min(480, Math.round(img.height * W / img.width)); // no height given = keep the shape, cap the tall side
+    const c = document.createElement('canvas'); c.width = W; c.height = h;
+    const k = Math.max(W / img.width, h / img.height), w = img.width * k, hh = img.height * k;
+    c.getContext('2d').drawImage(img, (W - w) / 2, (h - hh) / 2, w, hh);
+    if (canvasBlank(c)) return null;
+    const url = c.toDataURL('image/jpeg', q);
+    const chk = await loadImg(url); // the resized file must decode back at the size it claims
+    if (chk.naturalWidth !== W) return null;
+    return url;
+  } catch (e) { return null; }
+}
+async function fileToCover(file, W = 240, H = 360, q = 0.82) {
+  // Phone photos go through an object URL first (no base64 round-trip on a 12MP shot).
+  // The stored file is always the canvas-resized JPEG — a real JPEG the app can always
+  // show. The original is never stored: a file the canvas cannot draw (a format the
+  // phone cannot use, or a damaged file) would only ever show as a broken image, so
+  // the upload fails with a message instead.
+  const url = URL.createObjectURL(file);
+  let out = await tryResize(url, W, H, q);
+  URL.revokeObjectURL(url);
+  if (out) return out;
+  const durl = await fileToDataURL(file);
+  out = await tryResize(durl, W, H, q);
+  if (out) return out;
+  throw new Error('unreadable');
+}
+const isHeic = f => !!f && (/hei[cf]/i.test(f.type || '') || /\.hei[cf]$/i.test(f.name || ''));
 
 
 const ymd = d => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); // YYYY-MM-DD for the local day
@@ -1090,6 +1255,28 @@ function streak() {
   return n;
 }
 
+// After the Home scene is laid out, make sure the flat book / spine image really
+// does clear the tablet: measure the actual gap and shrink it (keeping the photo's
+// aspect) if it would touch. This uses the real layout, not a width formula, so it
+// holds on any phone or browser.
+function fitFlatBook() {
+  const fl = document.querySelector('.flatimg') || document.querySelector('.flat');
+  const tab = document.querySelector('.tablet');
+  if (!fl || !tab) return;
+  const img = fl.querySelector('.flimg') || fl.querySelector('.flsp');
+  if (!img) return;
+  const fr = fl.getBoundingClientRect();
+  const tr = tab.getBoundingClientRect();
+  const availW = tr.left - fr.left - 8;
+  if (fr.width <= availW) return;
+  const newW = Math.max(40, Math.floor(availW));
+  const newH = Math.max(20, Math.round(newW * fr.height / fr.width));
+  fl.style.width = newW + 'px';
+  fl.style.height = newH + 'px';
+  fl.style.minHeight = newH + 'px';
+  img.style.width = newH + 'px';
+  img.style.height = (fl.classList.contains('flatimg') ? newW : newW - 7) + 'px';
+}
 function renderHome() {
   const cur = data.books.filter(b => b.status === 'reading');
   app.innerHTML = `<h1>${esc(data.settings.name) || 'Home'}</h1>
@@ -1099,6 +1286,7 @@ function renderHome() {
   clearInterval(tick);
   if (timer.since) tick = setInterval(() => { const c = document.getElementById('tclk'); if (c) c.textContent = fmt(elapsed()); }, 500);
   ensureCols();
+  requestAnimationFrame(fitFlatBook);
 }
 
 const TKEY = 'booktracker:timer';
@@ -1137,6 +1325,7 @@ function renderTimer() {
       timer = { bookId: b.id, acc: 0, since: null, finishing: false }; save();
       sessionToast(b, n, capped, done, before);
       go('book', b.id);
+      if (done) { sumShow = b.id; render(); }
     };
     document.getElementById('disc').onclick = () => { timer = { bookId: b.id, acc: 0, since: null, finishing: false }; go('home'); };
     return;
@@ -1263,7 +1452,7 @@ function potPlant(ri, w) {
   return `<svg class="sdec" viewBox="0 0 30 34" style="width:${w}px" aria-hidden="true">${POTPLANTS[k]}<path d="M8 24h14l-2 10H10z" fill="${pc[0]}"/><rect x="7" y="22.5" width="16" height="3" rx="1" fill="${pc[1]}"/></svg>`;
 }
 function shelfHtml() {
-  const bs = data.books.filter(b => b.status === 'finished');
+  const bs = data.books.filter(b => b.status === 'finished'); // the shelf is for finished books only — a book still being read lies flat above it instead
   if (!bs.length) return '<div class="srow empty">Finished books will stand here.</div>';
   const W = Math.max(240, (app.clientWidth || 390) - 58), G = 3;
   const pool = bs.map(b => ({ b, w: Math.max(18, Math.min(46, 18 + Math.min(22, Math.round((b.totalPages || 250) / 30)) + Math.floor(hsh(b.id * 13) * 5) - 2)) }));
@@ -1272,6 +1461,7 @@ function shelfHtml() {
     if (x.lean === 'l') tilt = `;transform:rotate(${x.ang}deg);transform-origin:bottom right;margin-right:${x.g}px`;
     if (x.lean === 'r') tilt = `;transform:rotate(${-x.ang}deg);transform-origin:bottom left;margin-left:${x.g}px`;
     const col = spineCol(b), v = [0, 1, 3, 4][Math.floor(hsh(b.id * 19 + 3) * 4)];
+    if (b.spine) return `<button class="spine" data-open="${b.id}" title="${esc(b.title)}" aria-label="${esc(b.title)}" style="width:${x.w}px;height:${hOf(b)}px;background-color:${col}${tilt};${cvStyle(b.spine)}"></button>`;
     return `<button class="spine v${v}" data-open="${b.id}" title="${esc(b.title)}" style="width:${x.w}px;height:${hOf(b)}px;background-color:${col}${tilt}"><span${lum(col) > .6 ? ' style="color:#2a2018;text-shadow:none"' : ''}>${esc(b.title)}</span></button>`;
   };
   const out = []; let ri = 0, plain = 0;
@@ -1543,9 +1733,31 @@ function flatBook() {
   if (!last) return '<div class="flat none"><span class="ft">Log reading to see your last book here</span></div>';
   const pct = last.totalPages ? Math.min(100, Math.round(readOf(last.id) / last.totalPages * 100)) : 40;
   const col = spineCol(last);
-  return `<button class="flat" data-open="${last.id}" style="background-color:${col}" title="${esc(last.title)}"><span class="mark" style="--len:${Math.round(8 + pct * 0.14)}px"></span><span class="ft"${lum(col) > .6 ? ' style="color:#2a2018;text-shadow:none"' : ''}>${esc(last.title)}</span></button>`;
+  // With a spine photo, the photo itself lies on the table — no book frame at all,
+  // just the image, turned 90 degrees so its text reads left to right. It is sized
+  // from the photo's aspect ratio, capped so it never runs past the screen or into
+  // the tablet beside it. Without a photo, the default generated flat book, as before.
+  if (last.spine) {
+    let iw = 132, ih = 29;
+    if (last.spineW > 0 && last.spineH > 0) {
+      const aspect = last.spineH / last.spineW; // laid flat: width:height = photo height:photo width
+      const appW = Math.min(window.innerWidth || 390, 576);
+      const maxW = Math.max(96, Math.min(160, appW - 258));
+      iw = Math.min(maxW, Math.round(56 * aspect));
+      ih = Math.max(20, Math.round(iw / aspect));
+    }
+    return `<button class="flatimg" data-open="${last.id}" title="${esc(last.title)}" style="width:${iw}px;height:${ih}px"><span class="flimg" style="${cvStyle(last.spine)}background-size:contain;width:${ih}px;height:${iw}px;"></span></button>`;
+  }
+  const title = `<span class="ft"${lum(col) > .6 ? ' style="color:#2a2018;text-shadow:none"' : ''}>${esc(last.title)}</span>`;
+  return `<button class="flat" data-open="${last.id}" style="background-color:${col}" title="${esc(last.title)}"><span class="mark" style="--len:${Math.round(8 + pct * 0.14)}px"></span>${title}</button>`;
 }
-function ensurePlant() { if (!data.plant) { data.plant = { plantedWeek: weekStart(new Date()), harvested: [] }; save(); } }
+function ensurePlant() {
+  if (!data.plant || typeof data.plant !== 'object') data.plant = {};
+  let fixed = false;
+  if (!Array.isArray(data.plant.harvested)) { data.plant.harvested = []; fixed = true; }
+  if (!data.plant.plantedWeek) { data.plant.plantedWeek = weekStart(new Date()); fixed = true; }
+  if (fixed) save();
+}
 function plantStage() {
   ensurePlant();
   const t = data.settings.weeklyTarget, m = weekDays();
@@ -1581,11 +1793,234 @@ app.addEventListener('click', e => {
   data.plant.plantedWeek = ymd(nx);
   save(); render(); announce(before);
 });
-let quoteOpen = false;
 // PHOTO FRAME QUOTES: the built-in default. Add or edit lines here; each one is { text, author } (author is optional).
+// FRAME RULE: every quote must be 60 characters or fewer. The frame is a fixed 5:3 box that fits about 21
+// characters per line at phone width, and it is clamped to 3 lines with no way to expand — anything longer
+// would be cut off mid-sentence. The CSV (everquinn-quotes.csv) is the source of truth; this list is
+// generated from it, so check the length there before adding a quote.
 // One quote shows per day and changes at midnight. Quotes saved in the Journal can join them (see Settings).
 const FRAME_QUOTES = [
-  { text: 'Once a princess, always a princess.' }
+  { text: "Once a princess, always a princess." },
+  { text: "It always seems impossible until it's done.", author: "Nelson Mandela" },
+  { text: "Fall seven times, stand up eight.", author: "Japanese proverb" },
+  { text: "The darkest hour is just before the dawn." },
+  { text: "Don't watch the clock; do what it does. Keep going.", author: "Sam Levenson" },
+  { text: "Tough times never last, but tough people do.", author: "Robert H. Schuller" },
+  { text: "Stars can't shine without darkness." },
+  { text: "The sun will rise and we will try again." },
+  { text: "You just can't beat the person who never gives up.", author: "Babe Ruth" },
+  { text: "I will persist until I succeed.", author: "Og Mandino" },
+  { text: "Life is either a daring adventure or nothing.", author: "Helen Keller" },
+  { text: "The best way out is always through.", author: "Robert Frost" },
+  { text: "A journey of a thousand miles begins with a single step.", author: "Laozi" },
+  { text: "Do not fear failure but rather fear not trying.", author: "Roy T. Bennett" },
+  { text: "Victory belongs to the most persevering.", author: "Napoleon I" },
+  { text: "By perseverance the snail reached the ark.", author: "Proverb" },
+  { text: "We shall escape the uphill by never turning back.", author: "Christina Rossetti" },
+  { text: "Rest, if you must\u2014but don't you quit.", author: "Edgar Guest" },
+  { text: "Perseverance is failing 19 times and succeeding the 20th.", author: "Julie Andrews" },
+  { text: "Big shots are only little shots who keep shooting.", author: "Christopher Morley" },
+  { text: "To see what is right and not to do it is want of courage.", author: "Confucius" },
+  { text: "Lean on me, when you're not strong.", author: "Bill Withers" },
+  { text: "You can count on me like one, two, three.", author: "Bruno Mars" },
+  { text: "I'm here. I'm not going anywhere.", author: "Alson" },
+  { text: "You don't have to carry this alone.", author: "Alson" },
+  { text: "I'll be there for you.", author: "The Rembrandts" },
+  { text: "You still have me.", author: "Alson" },
+  { text: "Let me carry some of the weight.", author: "Alson" },
+  { text: "If you fall, I'll be there to catch you.", author: "Alson" },
+  { text: "No matter what, I'm here.", author: "Alson" },
+  { text: "You are not alone in this.", author: "Alson" },
+  { text: "I'm not going anywhere.", author: "Alson" },
+  { text: "Your burdens are mine too.", author: "Alson" },
+  { text: "I'll hold your hand through the dark.", author: "Alson" },
+  { text: "Whenever you need me, I'll be there.", author: "Alson" },
+  { text: "We'll get through this together.", author: "Alson" },
+  { text: "Let me sit with you in this.", author: "Alson" },
+  { text: "I'll walk beside you.", author: "Alson" },
+  { text: "I'm in your corner, always.", author: "Alson" },
+  { text: "Talk to me, I'm listening.", author: "Alson" },
+  { text: "You don't have to be strong with me.", author: "Alson" },
+  { text: "You haunt me. It's only fair I return the sentiment.", author: "Haunting Adeline" },
+  { text: "If you wanted, I would burn down the world for you.", author: "Twisted Love" },
+  { text: "Darkness craves light as much as it wants to destroy it.", author: "Twisted Love" },
+  { text: "Touch her and I'll kill you.", author: "Twisted Love" },
+  { text: "It's just you, Little Monster. Own it or it will own you.", author: "Corrupt" },
+  { text: "Run all you want, Little Monster. We're faster.", author: "Corrupt" },
+  { text: "I wouldn't kill you, little mouse. I want to keep you.", author: "Haunting Adeline" },
+  { text: "It's too late now, little one. You belong to me.", author: "The Ritual" },
+  { text: "Show me where you hurt so I know where to love you most.", author: "Does It Hurt?" },
+  { text: "If I'm the devil, she's fucking Lilith.", author: "Does It Hurt?" },
+  { text: "Kaleb's not good. But he's the one I want.", author: "Credence" },
+  { text: "Give me time, mia cara. That's all I need, besides you.", author: "King of Wrath" },
+  { text: "Touch Stella again, and you'll no longer have a fianc\u00e9e.", author: "King of Wrath" },
+  { text: "You were always mine.", author: "Vicious" },
+  { text: "My obsession. My muse. My enemy.", author: "Vicious" },
+  { text: "There isn't a time limit on grief or trauma.", author: "Lights Out" },
+  { text: "I'd die before you were ever in a grave, malyshka.", author: "The Maddest Obsession" },
+  { text: "We're both monsters, after all.", author: "Butcher & Blackbird" },
+  { text: "To love a monster, you have to share your soul.", author: "The Mindf*ck Series" },
+  { text: "She's mine. It's just that simple.", author: "The Ritual" },
+  { text: "My favourite position is CEO." },
+  { text: "Sex is the most fun you can have without laughing.", author: "Woody Allen" },
+  { text: "I'm not into casual sex. I'm into casual naps." },
+  { text: "I don't need a man. I need wine and a vibrator." },
+  { text: "My idea of foreplay is a clean house and a full fridge." },
+  { text: "My safe word is \"more snacks\"." },
+  { text: "I like my coffee like my dates: hot and hard to get." },
+  { text: "My type? Emotionally available and great in bed." },
+  { text: "My love language is \"shut up and cuddle\"." },
+  { text: "I came, I saw, I napped." },
+  { text: "My bed is my favourite playground." },
+  { text: "I flirt best horizontally." },
+  { text: "Netflix, chill, and absolutely no chill." },
+  { text: "Warning: I cuddle aggressively." },
+  { text: "I only get up early for breakfast in bed." },
+  { text: "Call me clingy, I like the attachment." },
+  { text: "My idea of a threesome: me, my bed, my snacks." },
+  { text: "I'm fluent in sarcasm and dirty talk." },
+  { text: "Talk dirty to me: whisper the Wi-Fi password." },
+  { text: "My favourite exercise is running late to bed." },
+  { text: "I love Natsuki Subaru.", author: "Rem" },
+  { text: "I won't give up. I will save her no matter what!", author: "Subaru" },
+  { text: "I want to stay by your side until the very end.", author: "Rem" },
+  { text: "Even if you forget me, I'll never forget you.", author: "Rem" },
+  { text: "A million sorrys is not equal to one thank you.", author: "Emilia" },
+  { text: "Do not give up for one second, one moment, or one instant.", author: "Wilhelm" },
+  { text: "I have only one wish: for all to be equal.", author: "Emilia" },
+  { text: "From here, let's start from zero.", author: "Subaru" },
+  { text: "I suppose.", author: "Beatrice" },
+  { text: "I'm sorry, but I can't become a weakling!", author: "Subaru" },
+  { text: "No matter what happens, I will never regret choosing you!", author: "Beatrice" },
+  { text: "Even if we're just soulmates of the moment.", author: "Rem" },
+  { text: "I won't let you die, no matter what.", author: "Rem" },
+  { text: "People die when they are killed.", author: "Emilia" },
+  { text: "You can't change your past, but you can change your future.", author: "Emilia" },
+  { text: "No one can decide who I am, except for myself.", author: "Rem" },
+  { text: "I will keep moving forward, no matter what happens.", author: "Emilia" },
+  { text: "I believe in you. You can overcome this.", author: "Beatrice" },
+  { text: "As long as we don't give up, there will always be a chance.", author: "Wilhelm" },
+  { text: "I will create a world where everyone can live happily.", author: "Emilia" },
+  { text: "We only traveled together for a mere ten years.", author: "Frieren" },
+  { text: "Why didn't I try to get to know him better?", author: "Frieren" },
+  { text: "To live is to be known and remembered by others.", author: "Himmel" },
+  { text: "Don't cry. I don't like tearful goodbyes.", author: "Himmel" },
+  { text: "Even the greatest heroes are forgotten someday.", author: "Frieren" },
+  { text: "The greatest joy of magic lies in searching for it.", author: "Frieren" },
+  { text: "It's what Himmel the Hero would have done.", author: "Heiter" },
+  { text: "Aura, kill yourself.", author: "Frieren" },
+  { text: "You demons are monsters, just as I remembered.", author: "Frieren" },
+  { text: "Death isn't the only goodbye in this life.", author: "Wirbel" },
+  { text: "Anyone who works hard is a warrior.", author: "Eisen" },
+  { text: "There is nothing wrong with being a fake hero.", author: "Himmel" },
+  { text: "I have a teacher. And it's Mistress Frieren.", author: "Fern" },
+  { text: "I want to know more about humans.", author: "Frieren" },
+  { text: "They don't play fair, so we must be even more unfair.", author: "Flamme" },
+  { text: "Surprisingly, life slows down once you've lost your vigour.", author: "Eisen" },
+  { text: "I'm too old to swing an axe now.", author: "Eisen" },
+  { text: "If you're ever in the holy city, offer a drink at my grave.", author: "Heiter" },
+  { text: "It is my fear that has brought me this far.", author: "Eisen" },
+  { text: "It's not just children who need emotional support.", author: "Himmel" },
+  { text: "It's dangerous to go alone! Take this.", author: "Old Man" },
+  { text: "Hey! Listen!", author: "Navi" },
+  { text: "Courage need not be remembered, for it is never forgotten.", author: "Zelda" },
+  { text: "You've met with a terrible fate, haven't you?", author: "Happy Mask Salesman" },
+  { text: "The flow of time is always cruel.", author: "Sheik" },
+  { text: "It's a secret to everybody.", author: "Moblin" },
+  { text: "I am Error.", author: "Error" },
+  { text: "Well, excuuuse me, princess!", author: "Link" },
+  { text: "Do not think this ends here.", author: "Ganondorf" },
+  { text: "The wind\u2026 it is blowing.", author: "Ganondorf" },
+  { text: "Dawn of the first day. 72 hours remain.", author: "Majora's Mask" },
+  { text: "Open your eyes.", author: "Zelda" },
+  { text: "Dodongo dislikes smoke.", author: "Old Man" },
+  { text: "Grumble, grumble.", author: "Goriya" },
+  { text: "Buy somethin' will ya!", author: "Shopkeeper" },
+  { text: "If all else fails use fire.", author: "Villager" },
+  { text: "Let's play money making game.", author: "Old Man" },
+  { text: "Link... I... See you later.", author: "Midna" },
+  { text: "I coveted that wind, I suppose.", author: "Ganondorf" },
+  { text: "Tingle! Tingle! Kooloo-limpah!", author: "Tingle" },
+  { text: "Look at the sky, I'm still here. I'll be alive next year.", author: "Porter Robinson" },
+  { text: "I'll give them shelter, like you've done for me.", author: "Porter Robinson" },
+  { text: "And I know, I'm not alone, you'll be watching over us.", author: "Porter Robinson" },
+  { text: "I'll say goodbye to the world, you're the one that I love.", author: "Porter Robinson" },
+  { text: "Thank you, I'll say goodbye soon.", author: "Porter Robinson" },
+  { text: "The fleeting sense of love within these God-forsaken halls.", author: "Porter Robinson" },
+  { text: "I'm the number one princess in the world.", author: "Hatsune Miku" },
+  { text: "A thousand cherry blossoms, lost in the night.", author: "Senbonzakura" },
+  { text: "Tell your world, I want your voice to reach them.", author: "Tell Your World" },
+  { text: "One more time, one more time.", author: "Rolling Girl" },
+  { text: "I fell in love with you.", author: "Melt" },
+  { text: "When you laugh, I laugh too.", author: "Hibana" },
+  { text: "I am the servant of evil.", author: "Servant of Evil" },
+  { text: "She depends on you, she depends on you", author: "Porter Robinson" },
+  { text: "This girl who slept a hundred years has something after all", author: "Porter Robinson" },
+  { text: "I could never find the right way to tell you", author: "Porter Robinson" },
+  { text: "Let the waves of time and space surround me", author: "Porter Robinson" },
+  { text: "Don't make my love into your tragic Juliet", author: "Romeo and Cinderella" },
+  { text: "A patched up, crazy matryoshka", author: "Matryoshka" },
+  { text: "I know I'm nothing but a ghost", author: "Ghost Rule" },
+  { text: "To the stars who listen\u2014and the dreams that are answered.", author: "ACOTAR" },
+  { text: "Hello, Feyre darling.", author: "ACOTAR" },
+  { text: "You do not fear. You do not falter. You do not yield.", author: "Throne of Glass" },
+  { text: "If you hurt me, I wouldn't cry. I would hurt you back.", author: "The Cruel Prince" },
+  { text: "From this moment until the last moment, I am yours.", author: "From Blood and Ash" },
+  { text: "Light it up.", author: "Crescent City" },
+  { text: "Dragons don't make mistakes.", author: "Fourth Wing" },
+  { text: "My house. My chair. My woman.", author: "Iron Flame" },
+  { text: "Dragons do not answer to the whims of men.", author: "Iron Flame" },
+  { text: "Darling, I win either way.", author: "A Touch of Darkness" },
+  { text: "There is rage. There is passion. There is darkness.", author: "A Touch of Darkness" },
+  { text: "Fear is a doorway to anger, and anger is a doorway to power.", author: "The Serpent and the Wings of Night" },
+  { text: "Aren't we bold now that we believe we are untouchable.", author: "The Bridge Kingdom" },
+  { text: "Falling in love is what got him killed.", author: "The Shadows Between Us" },
+  { text: "He came for the girl... And got the monster instead.", author: "One Dark Window" },
+  { text: "Turn a foe into a friend, and you'll have one less enemy.", author: "Divine Rivals" },
+  { text: "One day you might beg me to kiss you.", author: "Kingdom of the Wicked" },
+  { text: "Until we meet again, Lightweaver.", author: "The Hurricane Wars" },
+  { text: "You are chaos.", author: "Assistant to the Villain" },
+  { text: "And if you hate, hate with the fire of a thousand suns.", author: "The Witch Collector" },
+  { text: "Even if its petals scatter, a peony is still a flower.", author: "Say It." },
+  { text: "And when my time comes, I'll sing my love for you.", author: "Say It." },
+  { text: "I'll sing until the darkening night arrives.", author: "Elma" },
+  { text: "In my memories, it always smells like summer.", author: "Just a Sunny Day for You" },
+  { text: "Night blooms in your pocket.", author: "Just a Sunny Day for You" },
+  { text: "Even if we can't put it into words, we are one.", author: "Just a Sunny Day for You" },
+  { text: "Look, even today becomes the past tomorrow.", author: "Spring Thief" },
+  { text: "When I sing of love, I fall short of words.", author: "Spring Thief" },
+  { text: "Under the blue sky, I waited for you.", author: "That's Why I Gave Up on Music" },
+  { text: "Just living is so painful.", author: "That's Why I Gave Up on Music" },
+  { text: "I just want you to tell me a single way to live.", author: "Rain with Cappuccino" },
+  { text: "I write songs so that you wouldn't fade away.", author: "Rain with Cappuccino" },
+  { text: "When a small loquat bears fruit, please forget it.", author: "Forget It" },
+  { text: "Is it unreasonable for me to only want to see the blue sky?", author: "Hitchcock" },
+  { text: "It hurts just to be alive.", author: "Hitchcock" },
+  { text: "And you turn into words.", author: "Evening Calm, Somewhere, Fireworks" },
+  { text: "Even when the rain pours down, it's sunny above the clouds.", author: "Sunny" },
+  { text: "Only you are my music", author: "Deep Indigo" },
+  { text: "I've forgotten your voice long ago.", author: "Liar" },
+  { text: "Ah, sunset. Isn't it beautiful?", author: "Chinokate" },
+  { text: "Even such sad goodbyes, in time they will be forgotten.", author: "Dry Flower" },
+  { text: "Stop playing hide and seek. Hurry up and say 'I'm ready.'", author: "Kakurenbo" },
+  { text: "I'm stuck alone with loneliness, it's suffocating.", author: "Kakurenbo" },
+  { text: "When we shine, we'll do it together, so we promised.", author: "Betelgeuse" },
+  { text: "Life doesn't have a take two.", author: "Peter Pan" },
+  { text: "I captured you in that single moment and fell in love.", author: "Shutter" },
+  { text: "I should have spent all my time with you.", author: "Shutter" },
+  { text: "My name is Leo, please call my name.", author: "Leo" },
+  { text: "Don't forget me, I'm content with that.", author: "Leo" },
+  { text: "Let's go it together, together with you.", author: "Infinity" },
+  { text: "We give each other strength.", author: "Infinity" },
+  { text: "On this Christmas Eve that won't reach you.", author: "Christmas Eve" },
+  { text: "What does it mean to fall in love?", author: "Merry-Go-Round" },
+  { text: "Only loneliness remains in my heart", author: "Merry-Go-Round" },
+  { text: "Kagome, Kagome. Who is right behind you?", author: "Kagome" },
+  { text: "What is the bare minimum required just to live?", author: "Kagome" },
+  { text: "I hear the sound of summer ending", author: "Natsune" },
+  { text: "I wanted to stay by your side forever", author: "Natsune" },
+  { text: "You aren't here, you aren't here.", author: "The World Has Ended" },
+  { text: "I will not leave you alone", author: "Koibito Janaku Natta Hi" },
 ];
 function todaysQuote() {
   const pool = FRAME_QUOTES.map(q => ({ text: q.text, by: q.author })).concat(data.quotes.map(q => ({ text: q.text, by: q.author })));
@@ -1597,16 +2032,20 @@ function todaysQuote() {
 function frame() {
   const q = todaysQuote();
   if (!q) return '<div class="frame none"><span class="fq">Save quotes in your Journal to fill this frame.</span></div>';
-  return `<button class="frame" id="frame" aria-expanded="${quoteOpen}"><span class="fq ${quoteOpen ? '' : 'clamp'}">&ldquo;${esc(q.text)}&rdquo;</span>${q.by ? `<span class="fa">${esc(q.by)}</span>` : ''}</button>`;
+  return `<button class="frame" id="frame"><span class="fq clamp">&ldquo;${esc(q.text)}&rdquo;</span>${q.by ? `<span class="fa">${esc(q.by)}</span>` : ''}</button>`;
 }
-app.addEventListener('click', e => { if (e.target.closest('#frame')) { quoteOpen = !quoteOpen; render(); } });
 let tabOpen = false;
 const TIMERICON = '<svg class="tic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 3h5M12 3v3"/></svg>';
 const timerBook = () => data.books.filter(b => b.status === 'reading').length ? ([...data.sessions].sort((x, y) => y.createdAt - x.createdAt).map(x => data.books.find(b => b.id === x.bookId)).find(b => b && b.status === 'reading') || data.books.find(b => b.status === 'reading')) : null;
 function tablet() {
   const xp = totalXp(), lv = levelOf(xp), need = lvNeed(lv), inLv = xp - lvStart(lv), lp = lv >= MAXLV ? 100 : Math.round(inLv / need * 100);
   const yr = String(new Date().getFullYear()), g = data.settings.goal;
-  const done = data.books.filter(b => b.status === 'finished' && (b.finishedAt || '').startsWith(yr)).length, gp = Math.min(100, Math.round(done / g * 100));
+  const done = data.books.filter(b => b.status === 'finished' && (b.finishedAt || '').startsWith(yr)).length;
+  const gg = Number.isFinite(Number(g)) && Number(g) >= 1 ? Math.floor(Number(g)) : 12;
+  const SHELF_N = 20;
+  const gSafe = Number.isFinite(Number(g)) && Number(g) >= 1 ? Number(g) : 12;
+  const filled = Math.max(0, Math.min(SHELF_N, Math.round(done / gSafe * SHELF_N)));
+  const spines = Array.from({ length: SHELF_N }, (_, i) => i < filled ? `<i class="filled c${i % 3}"></i>` : '<i></i>').join('');
   const mc = {}; data.sessions.forEach(x => { if (x.mood) mc[x.mood] = (mc[x.mood] || 0) + 1; });
   const top = Object.keys(mc).sort((x, y) => mc[y] - mc[x])[0] || 'none yet';
   const total = data.sessions.reduce((a, x) => a + x.pages, 0);
@@ -1616,7 +2055,7 @@ function tablet() {
   const trow = timer.finishing ? `<button class="tbtn" data-tt="finish">${TIMERICON}<span>Save session</span></button>`
     : idle ? (timerBook() ? `<button class="tbtn" data-tt="start">${TIMERICON}<span>Timer</span></button>` : `<button class="tbtn" data-tt="pick">${TIMERICON}<span>Choose a book</span></button>`)
     : `<span class="tline"><span class="tclk" id="tclk">${fmt(elapsed())}</span><span class="trow"><button class="tbtn sm" data-tt="${timer.since ? 'pause' : 'resume'}">${timer.since ? 'Pause' : 'Resume'}</button><button class="tbtn sm" data-tt="stop">Stop</button></span></span>`;
-  return `<div class="tablet"><div class="tinfo"><span class="tl"><b class="tlv">Lv ${lv}</b><span class="tt">${tierOf(lv)}</span></span><span class="bar"><i style="width:${lp}%"></i></span><span class="ts gp${done >= g ? ' full' : ''}" style="--p:${gp}%"><span>${done} of ${g} ${g === 1 ? 'book' : 'books'} in ${yr}</span></span></div><div class="ttimer">${trow}</div></div>`;
+  return `<div class="tablet"><div class="tinfo"><span class="tl"><b class="tlv">Lv ${lv}</b><span class="tt">${tierOf(lv)}</span></span><span class="bar"><i style="width:${lp}%"></i></span><div class="gshelf">${spines}</div><span class="glabel">${done} of ${gg} ${gg === 1 ? 'book' : 'books'} in ${yr}</span></div><div class="ttimer">${trow}</div></div>`;
 }
 app.addEventListener('click', e => {
   const t = e.target.closest('[data-tt]'); if (!t) return;
@@ -1986,29 +2425,25 @@ function goalDots(cls = '') {
   const t = data.settings.weeklyTarget, w = weekDays()[weekStart(new Date())], n = w ? Math.min(w.size, t) : 0;
   return `<div class="goalrow${cls ? ' ' + cls : ''}" role="img" aria-label="This week: ${w ? w.size : 0} of ${t} reading days">${Array.from({ length: t }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div>`;
 }
-// The last day a book with its own dates fills on the calendar
-function spanEnd(b) {
-  if (b.status === 'finished') return b.finishedAt || b.startedAt;
-  if (b.status === 'reading') return today();
-  const ls = data.sessions.filter(s => s.bookId === b.id).map(s => s.date).sort().pop(); // resting: up to its last session
-  return ls && ls > b.startedAt ? ls : b.startedAt;
-}
+// A book's cover appears on a calendar day only when that book has a logged session
+// on that exact date — never filled in across the days between sessions.
 function renderCalPage() {
   if (!data.calViewed) { data.calViewed = true; save(); }
   const now = new Date(), mo = now.getMonth() + calOff;
   const first = new Date(now.getFullYear(), mo, 1), fy = first.getFullYear(), fm = first.getMonth();
   const label = first.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
   const lead = (first.getDay() + 6) % 7, dim = new Date(fy, fm + 1, 0).getDate();
-  const spanBooks = data.books.filter(b => b.span && b.startedAt && b.status !== 'to-read'), spanned = new Set(spanBooks.map(b => b.id)), ends = new Map(spanBooks.map(b => [b.id, spanEnd(b)]));
-  const byDay = {}; data.sessions.forEach(x => { if (!spanned.has(x.bookId)) (byDay[x.date] = byDay[x.date] || []).push(x.bookId); });
+  const byDay = {}; data.sessions.forEach(x => { (byDay[x.date] = byDay[x.date] || []).push(x.bookId); });
+  const pagesByDay = {}; data.sessions.forEach(s => { pagesByDay[s.date] = (pagesByDay[s.date] || 0) + s.pages; }); // one combined number per day, across books
   let cells = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => `<em>${x}</em>`).join('');
   const ghost = '<div class="fc" style="visibility:hidden"></div>';
   for (let i = 0; i < lead; i++) cells += ghost;
   for (let n = 1; n <= dim; n++) {
-    const k = ymd(new Date(fy, fm, n)), ids = [...new Set([...(byDay[k] || []), ...spanBooks.filter(b => k >= b.startedAt && k <= ends.get(b.id)).map(b => b.id)])], bs = ids.map(i => data.books.find(x => x.id === i)).filter(Boolean);
+    const k = ymd(new Date(fy, fm, n)), ids = [...new Set(byDay[k] || [])], bs = ids.map(i => data.books.find(x => x.id === i)).filter(Boolean);
     const sh = bs.slice(0, 3), c = sh.length, LY = { 1: [[0, 0, 100, 100]], 2: [[0, 0, 66, 70], [34, 30, 66, 70]], 3: [[0, 0, 56, 60], [22, 20, 56, 60], [44, 40, 56, 60]] }[c];
     const inner = c ? `<span class="cvs">${sh.map((b, j) => `<span class="cv" data-bk="${b.id}" role="button" tabindex="0" aria-label="Open ${esc(b.title)}" style="left:${LY[j][0]}%;top:${LY[j][1]}%;width:${LY[j][2]}%;height:${LY[j][3]}%;z-index:${j + 1};background-color:${BOOKCOVERS[b.id % BOOKCOVERS.length]};${cvStyle(b.cover)}">${b.cover ? '' : `<span class="ct ${c > 1 ? 'sm' : ''}">${esc(b.title)}</span>`}</span>`).join('')}</span>${bs.length > 3 ? `<span class="cm">+${bs.length - 3}</span>` : ''}` : '';
-    cells += `<div class="fc ${k === today() ? 'now' : ''}"><small>${n}</small>${inner}</div>`;
+    const pg = pagesByDay[k] || 0;
+    cells += `<div class="fc ${k === today() ? 'now' : ''}"><small>${n}</small>${inner}${pg ? `<span class="cp">${pg} pages</span>` : ''}</div>`;
   }
   for (let i = lead + dim; i < 42; i++) cells += ghost;
   app.innerHTML = `<button class="link back" id="cb">Back to home</button>
@@ -2187,7 +2622,7 @@ function renderSettings() {
       <input type="file" id="bk-file" accept=".json,application/json" hidden>
       ${pb ? `<div class="note"><p>Backup from ${esc((pendingBackup.savedAt || '').slice(0, 10))}: ${pb.books.length} books, ${pb.sessions.length} sessions, ${(pb.notes || []).length} notes. Loading it replaces what is on this device.</p><button class="primary" id="bk-apply">Replace my data</button> <button class="link" id="bk-cancel">Cancel</button></div>` : ''}</section>
     <button class="link danger" id="clr">Erase all data</button>
-    <p class="ver">Version 0.64alpha30</p>`;
+    <p class="ver">Version 0.70alpha</p>`;
   app.querySelectorAll('[data-t]').forEach(el => el.onclick = () => { data.settings.weeklyTarget = Number(el.dataset.t); save(); render(); });
   document.getElementById('goal').onchange = e => { const v = Number(e.target.value); if (v >= 1) { data.settings.goal = v; save(); } };
   document.getElementById('nm').oninput = e => { data.settings.name = e.target.value.trim(); save(); };
@@ -2321,6 +2756,7 @@ app.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') r
 function backAction() {
   const wel = document.getElementById('welcome');
   if ((wel && !wel.hidden) || trStep >= 0) return null;
+  if (sumShow) return () => { sumShow = null; render(); };
   if (sheetOpen) return () => { sheetOpen = false; render(); };
   if (view === 'add') return addStep === 'find' ? () => go('library') : () => { addStep = 'find'; render(); };
   if (view === 'book') return () => go(bookFrom === 'calendar' ? 'calendar' : 'library');
@@ -2366,6 +2802,36 @@ document.addEventListener('keydown', e => {
 
 loadLiveWx();
 render();
+// A spine or cover saved by an older version can be a file the phone cannot show
+// (a format it cannot decode, or a damaged file) — it would sit there as a broken
+// image forever. A stored photo should be a small resized JPEG (a spine ~9KB, a
+// cover ~50KB); an oversized one is an unresized original from an older version,
+// so shrink it to the size it should have been, or drop it if it cannot be read.
+(async function healPhotos() {
+  let healed = false;
+  for (const b of data.books) {
+    for (const key of ['spine', 'cover']) {
+      const u = b[key];
+      if (typeof u !== 'string' || !u.startsWith('data:image/')) continue;
+      const W = key === 'spine' ? 96 : 240, H = key === 'spine' ? 0 : 360, q = key === 'spine' ? 0.55 : 0.82;
+      if (u.length > 500000) {
+        const small = await tryResize(u, W, H, q);
+        if (small) {
+          b[key] = small; healed = true;
+          const im = await loadImg(small).catch(() => null);
+          if (im && key === 'spine') { b.spineW = im.naturalWidth; b.spineH = im.naturalHeight; }
+        }
+        else { delete b[key]; if (key === 'cover') delete b.col; if (key === 'spine') { delete b.spineW; delete b.spineH; } healed = true; }
+        continue;
+      }
+      const im = await loadImg(u).catch(() => null);
+      if (!im || im.naturalWidth <= 0) { delete b[key]; if (key === 'cover') delete b.col; if (key === 'spine') { delete b.spineW; delete b.spineH; } healed = true; }
+      else if (key === 'spine' && (!b.spineW || !b.spineH)) { b.spineW = im.naturalWidth; b.spineH = im.naturalHeight; healed = true; }
+    }
+  }
+  if (healed) { save(); render(); }
+})();
+window.addEventListener('resize', () => { if (view === 'home') requestAnimationFrame(fitFlatBook); });
 if (needsWelcome()) showWelcome();
 </script>
 <script>
