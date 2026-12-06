@@ -66,7 +66,8 @@ select option{color:#3a2a1e;background:#f1e8d9}
 .link{background:none;border:0;color:var(--muted);cursor:pointer;text-decoration:underline;padding:0}
 .danger{margin-top:2rem}
 .back{margin-bottom:.5rem}
-nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);max-width:36rem;margin:0 auto;padding:.5rem .75rem calc(.5rem + env(safe-area-inset-bottom,0px));background:var(--soft);border-top:1px solid var(--line);border-radius:20px 20px 0 0}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:7;display:grid;grid-template-columns:repeat(4,1fr);max-width:36rem;margin:0 auto;padding:.5rem .75rem calc(.5rem + env(safe-area-inset-bottom,0px));background:var(--soft);border-top:1px solid var(--line);border-radius:20px 20px 0 0;transition:transform .2s ease,opacity .2s ease}
+body.kb nav{transform:translateY(110%);opacity:0;pointer-events:none}
 nav button{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;border-radius:14px;color:var(--muted);font-size:.72rem;font-weight:600;padding:.4rem 0;cursor:pointer}
 nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 nav button.on{color:var(--marker);background:var(--line)}
@@ -329,6 +330,10 @@ textarea{font:inherit;font-size:16px;padding:.6rem .7rem;border:1px solid var(--
 
 
 .cgrid{display:grid;grid-template-columns:repeat(7,.86rem);gap:.2rem;justify-content:center;text-align:center;font-size:.58rem}
+.calfoot{display:flex;justify-content:center;align-items:center;gap:.45rem;margin-top:.4rem;padding-top:.35rem;border-top:1px solid var(--line);font-size:.72rem;font-weight:600;color:var(--ink)}
+.calfoot span{display:inline-flex;align-items:center;gap:.2rem}
+.calfoot svg{width:.72rem;height:.72rem}
+.calfoot .cfd{color:var(--muted);font-weight:400}
 .cgrid em{font-style:normal;color:var(--muted);margin-bottom:1px}
 .cgrid .sq{width:.86rem;height:.86rem;justify-self:center;border-radius:3px;background:var(--line)}
 .cgrid .sq.on{background:var(--marker)}
@@ -625,7 +630,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--marker)}
 #toast{position:fixed;left:50%;bottom:calc(4.9rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,8px);background:var(--marker);color:#2a1d15;font-size:.76rem;font-weight:600;line-height:1.25;padding:.32rem .8rem;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:min(86%,19rem);text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:5}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 .fcard input.bad{outline:2px solid var(--marker);border-radius:8px}
-.prog .mini{justify-content:space-around}
+.prog .estline{text-align:center;margin-top:.45rem}
+.mini{justify-content:space-around}
 .dts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.9rem}
 .dts label{display:grid;gap:.25rem;font-size:.72rem;color:var(--muted)}
 .dts input{border:1px solid var(--line)}
@@ -659,6 +665,149 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--marker)}
 .qk button{border:0;background:var(--soft);border-radius:99px;padding:.4rem .9rem;font-weight:600;font-size:.82rem;cursor:pointer}
 .sheetbg.top{align-items:flex-start}
 .sheetbg.top .sheet{border-radius:0 0 22px 22px;padding:calc(env(safe-area-inset-top,0px) + .8rem) 1.1rem 1.2rem;max-height:100%;overflow:auto;animation:dropin .28s cubic-bezier(.2,.8,.2,1)}
+/* Monthly summary card + calendar (0.75alpha23) */
+#msbg[hidden]{display:none}
+#pnbg[hidden]{display:none}
+#msbg .sheet{max-height:94dvh;overflow:auto}
+.mscard{position:relative;background:#fbf5e8;background-image:radial-gradient(circle,rgba(160,120,60,.10) 1px,transparent 1.4px);background-size:14px 14px;border:1px solid #d9ccb6;border-radius:18px;padding:1.35rem 1.15rem 1.1rem;margin-top:.6rem;overflow:hidden;color:#3a2a1e;-webkit-tap-highlight-color:transparent}
+.mscard::before{content:'';position:absolute;inset:7px;border:1.5px dashed rgba(160,120,60,.45);border-radius:13px;pointer-events:none}
+.mscard.dark{background:#2e2016;background-image:radial-gradient(circle,rgba(220,190,140,.08) 1px,transparent 1.4px);border-color:#4a3628;color:#efe3d0}
+.mscard.dark::before{border-color:rgba(217,164,65,.3)}
+.mscard :focus{outline:none}
+.mslights{position:absolute;top:0;left:0;width:100%;height:64px;pointer-events:none;z-index:2}
+.mslights .mshit{pointer-events:all;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.mswin{display:block;width:92px;height:86px;margin:2px auto 4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mswave{display:block;width:180px;height:8px;margin:.7rem auto .1rem}
+.mskicker{font:600 .68rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#b9822a;text-align:center;margin:.35rem 0 0}
+.mstitle{font:700 2rem var(--serif);text-align:center;margin:.25rem 0 .1rem;line-height:1.05;color:#3a2a1e}
+.mswho{text-align:center;color:#7a6650;font:italic 400 .88rem var(--serif);margin:0 0 .9rem}
+.msgrid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.msstat{background:rgba(232,220,198,.65);border:1.5px dashed rgba(160,120,60,.4);border-radius:12px;padding:.6rem .7rem .5rem;text-align:center}
+.msstat svg{width:16px;height:16px;stroke:#a0763a;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.msstat b{display:block;font:700 1.55rem var(--serif);line-height:1.1;color:#3a2a1e}
+.msstat span{font-size:.72rem;color:#7a6650}
+.msribbon{text-align:center;margin:.75rem 0 .1rem;font:600 .92rem var(--serif);color:#3a2a1e}
+.msribbon small{display:block;font:400 .72rem var(--sans);color:#7a6650;margin-top:.15rem}
+.msshelflabel{text-align:center;font:italic 600 .85rem var(--serif);color:#7a6650;margin:.15rem 0 .5rem}
+.msscene{display:flex;align-items:flex-end;justify-content:space-between;padding:0 .1rem;margin-top:.5rem;min-height:100px}
+.msscene.spread{justify-content:space-evenly}
+.msspines{display:flex;align-items:flex-end}
+.msspine{position:relative;border-right:1px solid rgba(0,0,0,.18);border-radius:2px 2px 0 0;box-shadow:inset 2px 0 2px rgba(255,255,255,.18)}
+.msspine span{position:absolute;left:50%;top:8px;transform:translateX(-50%);writing-mode:vertical-rl;font:600 .5rem var(--sans);color:rgba(247,236,214,.92);white-space:nowrap;overflow:hidden;max-height:calc(100% - 14px)}
+.msrib{position:absolute;top:-6px;left:50%;margin-left:-2px;width:4px;height:14px;background:#b04a3a;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);z-index:2}
+.msfeat{position:relative;width:58px;height:87px;border-radius:3px 5px 5px 3px;box-shadow:0 4px 8px rgba(58,42,30,.35);flex:none;transform:rotate(-2deg)}
+.msfeat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:3px 5px 5px 3px}
+.msfeat .msrib{top:-7px;left:13px;margin:0;width:5px;height:17px}
+.mspile{display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.msslab{position:relative;border-radius:2px;box-shadow:0 1px 2px rgba(58,42,30,.3);display:flex;align-items:center;justify-content:center}
+.msslab span{font:600 .44rem var(--sans);color:rgba(247,236,214,.92);white-space:nowrap;overflow:hidden;padding:0 3px}
+.msslab .msrib{top:auto;bottom:-6px;left:auto;right:9px;margin:0;width:5px;height:11px}
+.mstrinket{flex:none;line-height:0}
+.mscov{position:relative;aspect-ratio:2/3;border-radius:3px 5px 5px 3px;box-shadow:0 4px 8px rgba(58,42,30,.35),inset 2px 0 3px rgba(255,255,255,.25);flex:none}
+.mscov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:3px 5px 5px 3px}
+.mscov .msrib{top:-7px;left:11px;margin:0;width:5px;height:16px}
+.msph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:.35rem;text-align:center;color:#f7ecd6}
+.msph b{font:700 .58rem var(--serif);line-height:1.25}
+.msph span{font-size:.44rem;opacity:.85;margin-top:.15rem}
+.msbar{height:9px;border-radius:3px;background:linear-gradient(#b07c44,#8a5a2e 55%,#6f4522);box-shadow:0 3px 5px rgba(58,42,30,.3)}
+.mscaption{text-align:center;font:italic 400 .8rem var(--serif);color:#7a6650;margin:.45rem 0 0}
+.mscaption i{color:#3a2a1e}
+.mslegend{text-align:center;font-size:.7rem;color:#7a6650;margin:.45rem 0 0}
+.mslegend .msribsw{display:inline-block;width:5px;height:12px;background:#b04a3a;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);vertical-align:-2px;margin-right:.3rem}
+.msfx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.mscf{position:absolute;width:7px;height:11px;border-radius:2px;will-change:transform,opacity}
+.msbl{position:absolute;will-change:transform,opacity}
+.mscard.dark .mstitle{color:#efe3d0}
+.mscard.dark .mswho{color:#b3a18a}
+.mscard.dark .msstat{background:rgba(74,54,40,.55);border-color:rgba(217,164,65,.35)}
+.mscard.dark .msstat b{color:#efe3d0}
+.mscard.dark .msstat span{color:#b3a18a}
+.mscard.dark .msstat svg{stroke:#d9a441}
+.mscard.dark .msribbon{color:#efe3d0}
+.mscard.dark .msribbon small{color:#b3a18a}
+.mscard.dark .msshelflabel{color:#b3a18a}
+.mscard.dark .msbar{background:linear-gradient(#8a5a2e,#6f4522 55%,#553517)}
+.mscard.dark .mscaption{color:#b3a18a}
+.mscard.dark .mscaption i{color:#efe3d0}
+.mscard.dark .mslegend{color:#b3a18a}
+.mscard.dark .msbest{color:#efe3d0}
+.mscard.dark .msclose{color:#a9b97a}
+.mscard.dark .msfoot{color:#b3a18a}
+.pnd{border:1px solid var(--line);border-radius:12px;margin:.55rem 0;background:var(--soft)}
+.pnd summary{padding:.7rem .9rem;font:600 .9rem var(--serif);color:var(--ink);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;-webkit-tap-highlight-color:transparent}
+.pnd summary::-webkit-details-marker{display:none}
+.pnd summary .pnv{font:600 .72rem var(--sans);color:var(--muted)}
+.pnd summary::after{content:'\203A';color:var(--muted);transition:transform .2s}
+.pnd[open] summary::after{transform:rotate(90deg)}
+.pnd ul{list-style:disc;margin:0;padding:0 1rem .8rem 1.9rem;color:var(--ink);font-size:.85rem;line-height:1.5}
+.pnd li::marker{color:var(--marker)}
+.pnd li{margin:.25rem 0}
+.msavg,
+.msavg b,
+.msavg span,
+.msup{color:#6b7d3f} .msdown{color:#a03a2a}
+
+.msbest{text-align:center;font:italic 400 .86rem var(--serif);color:#3a2a1e;margin:.85rem 0 0}
+.msclose{text-align:center;font:italic 600 .95rem var(--serif);color:#6b7d3f;margin:.45rem 0 0}
+
+
+.msfoot{text-align:center;font:600 .66rem var(--sans);color:#7a6650;letter-spacing:.3em;text-transform:uppercase;margin:.75rem 0 .1rem}
+.msbtns{display:flex;gap:.6rem;margin-top:.9rem}
+.msbtns .primary,.msbtns .ghost{flex:1}
+.mscalhead{display:flex;align-items:center;justify-content:space-between;padding:.2rem .2rem .7rem}
+.mscalhead b{font:700 1.3rem var(--serif)}
+.msarrow{background:none;border:0;font-size:1.5rem;color:var(--muted);padding:.2rem .7rem;cursor:pointer}
+.msarrow:disabled{opacity:.3;cursor:default}
+.mscal{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.msmon{text-align:center;padding:.7rem 0;border:1px solid var(--line);border-radius:12px;color:var(--muted);opacity:.55;font:400 1rem var(--sans);background:none}
+.msmon.has{border-color:var(--spine);background:var(--soft);color:var(--ink);opacity:1;font-weight:600;cursor:pointer}
+.msdot{display:block;font-size:.55rem;color:var(--spine);line-height:1.4}
+.msmon.now{border-style:dashed;border-color:var(--marker);color:var(--ink);opacity:1}
+.msnow{display:block;font-size:.62rem;color:var(--marker)}
+/* Cover search in the photo sheet (0.75alpha23) */
+#psbg .sheet{max-height:94dvh;overflow:auto}
+.csrow{display:flex;gap:.5rem;margin-top:.4rem}
+.csrow input{flex:1;min-width:0}
+.csgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:.8rem}
+.csres{background:none;border:0;padding:0;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+.csres .gcov{width:100%}
+.cstitle{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.78rem;font-weight:600;line-height:1.25;margin-top:.35rem}
+.csmeta{display:block;font-size:.7rem;color:var(--muted);margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.csspin{display:inline-block;width:1.1rem;height:1.1rem;border-radius:50%;border:3px solid var(--line);border-top-color:var(--spine);animation:csspin .8s linear infinite;vertical-align:-.2rem}
+@keyframes csspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.csspin{animation:none}}
+.csres{position:relative}
+.csres:disabled{cursor:default}
+.csres.picking .gcov{outline:3px solid var(--spine);outline-offset:2px}
+.csgrid.busy .csres:not(.picking){opacity:.45}
+.cspick{position:absolute;top:.45rem;right:.45rem;width:1.5rem;height:1.5rem;border-radius:50%;background:rgba(20,16,10,.55);display:flex;align-items:center;justify-content:center}
+.cspick .csspin{width:.85rem;height:.85rem;border-width:2.5px;border-color:rgba(255,255,255,.35);border-top-color:#fff}
+/* Series (0.75alpha23) */
+.serchip{background:var(--soft);border:1.5px solid var(--spine);color:var(--ink);border-radius:999px;padding:.35rem .85rem;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+.drows{display:flex;gap:.6rem;margin-top:.7rem}
+.drow{flex:1;background:var(--soft);border:1.5px solid var(--line);border-radius:12px;padding:.55rem .7rem;font:inherit;cursor:pointer;text-align:left;color:var(--ink);min-width:0}
+.drow span{display:block;font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.drow b{display:block;font-size:.9rem;margin-top:.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bsf{display:block;margin-top:.7rem;text-align:left}
+.bsf span{display:block;font-size:.75rem;color:var(--muted);margin-bottom:.3rem}
+.bsf input{width:100%}
+.serhead{text-align:center;margin:.6rem 0 1rem}
+.serhead h1{font-size:1.6rem;margin:.4rem 0 .2rem}
+.serlist{display:flex;flex-direction:column;gap:.55rem}
+.serrow{display:flex;align-items:center;gap:.7rem;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:.55rem .7rem;font:inherit;color:var(--ink);cursor:pointer;text-align:left;width:100%}
+.serrow.static{cursor:default;margin-top:.55rem}
+.serrow .gcov{width:2.2rem;flex:none}
+.sern{font-weight:700;color:var(--spine);min-width:2.1rem;text-align:center}
+.sermain{flex:1;min-width:0}
+.sermain b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sermain small{display:block;color:var(--muted);font-size:.75rem;margin-top:.1rem}
+.serst{font-size:.72rem;font-weight:700;color:var(--muted);text-align:right;flex:none}
+.serst em{display:block;color:var(--marker);font-style:normal;letter-spacing:.08em}
+.serst.finished{color:var(--spine)}
+.serst.reading{color:var(--marker)}
+.serf{display:flex;gap:.5rem}
+.serf input:first-child{flex:1;min-width:0}
+.serf input:last-child{width:5.5rem;flex:none}
 .celeb{margin-top:.9rem;border:1px solid var(--marker);background:linear-gradient(160deg,rgba(217,164,65,.18),rgba(217,164,65,.05));border-radius:14px;padding:.8rem .9rem;text-align:center}
 .celeb-t{font-family:var(--serif);font-weight:700;font-size:1.05rem;margin:0}
 .celeb-s{margin:.25rem 0 0;font-size:.85rem;opacity:.88}
@@ -818,7 +967,7 @@ html.bg *,html.bg *::before,html.bg *::after{animation-play-state:paused!importa
 .lcard.lc-now .lcn b{color:var(--marker)}
 .lcbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:.45rem 0 .25rem}
 .lcbar i{display:block;height:100%;background:var(--marker)}
-/* ---- Rewind (0.75alpha): a Spotify-Wrapped-style year in review. Fanciful on purpose — a deliberate departure from the cosy palette. Every rule is scoped under #rewind and uses rw- classes, so nothing leaks into the app. ---- */
+/* ---- Rewind (0.75alpha23): a Spotify-Wrapped-style year in review. Fanciful on purpose — a deliberate departure from the cosy palette. Every rule is scoped under #rewind and uses rw- classes, so nothing leaks into the app. ---- */
 #rewind{position:fixed;inset:0;z-index:70}
 #rewind[hidden]{display:none}
 #rewind *{margin:0;padding:0;box-sizing:border-box}
@@ -941,6 +1090,8 @@ function migrate(src) {
   // Yearly-goal milestones already celebrated, per year (e.g. { 2026: [5, 25] }).
   // Kept as a plain object of number arrays; anything else is reset.
   d.celebrated = (d.celebrated && typeof d.celebrated === 'object' && !Array.isArray(d.celebrated)) ? d.celebrated : {};
+  // Monthly summaries already shown on a month's first launch (e.g. ['2026-11']).
+  d.monthlySeen = Array.isArray(d.monthlySeen) ? d.monthlySeen.filter(x => typeof x === 'string') : [];
   const top = Math.max(0, ...[...d.books, ...d.sessions, ...d.notes, ...d.quotes].map(x => Number(x.id) || 0));
   d.nextId = Math.max(Number(d.nextId) || 1, top + 1);
   d.v = Math.max(from, SCHEMA);
@@ -1031,9 +1182,10 @@ let view = 'home', tab = 'reading', openId = null;
 const app = document.getElementById('app');
 const go = (v, id) => {
   const prev = view; setNote = '';
-  sheetOpen = false; editSess = null; sumShow = null; stopConfetti(); photoSheet = null; addPhoto = null; xpSheet = null; plantInfo = false; bookTab = 'sessions'; setPanel = null; clearInterval(tick); view = v; openId = id ?? null;
+  sheetOpen = false; editSess = null; sumShow = null; stopConfetti(); photoSheet = null; addPhoto = null; coverSearch = null; bookSheet = null; seriesFind = null; xpSheet = null; plantInfo = false; bookTab = 'sessions'; setPanel = null; clearInterval(tick); view = v; openId = id ?? null;
   const fromCal = v === 'book' && (prev === 'calendar' || (prev === 'book' && bookFrom === 'calendar'));
-  bookFrom = fromCal ? 'calendar' : '';
+  const fromSer = v === 'book' && (prev === 'series' || (prev === 'book' && bookFrom === 'series'));
+  bookFrom = fromCal ? 'calendar' : fromSer ? 'series' : '';
   if (v !== 'calendar' && !fromCal) calOff = 0; // leaving the calendar puts it back on the current month (a book opened from it keeps the month)
   editTotal = false; render(); window.scrollTo(0, 0);
 };
@@ -1042,7 +1194,7 @@ function render() {
   fwStop(); // fireworks stop the moment we leave Home (renderHome restarts them)
   saveTimer();
   applyCosmetics();
-  const t = ['book', 'add', 'journal'].includes(view) ? 'library' : view === 'calendar' || view === 'timer' ? 'home' : view;
+  const t = ['book', 'add', 'journal', 'series'].includes(view) ? 'library' : view === 'calendar' || view === 'timer' ? 'home' : view;
   ['home', 'library', 'awards', 'settings'].forEach(v => document.getElementById('n-' + (v === 'library' ? 'lib' : v)).className = v === t ? 'on' : '');
   if (view === 'home') return renderHome();
   if (view === 'add') return renderAdd();
@@ -1052,6 +1204,7 @@ function render() {
   if (view === 'calendar') return renderCalPage();
   if (view === 'settings') return renderSettings();
   if (view === 'book') return renderBook();
+  if (view === 'series') return renderSeries();
   renderLibrary();
 }
 
@@ -1061,6 +1214,9 @@ let sumShow = null; // id of the book whose finish summary sheet is open
 let photoSheet = null; // 'spine' or 'cover' while a photo action sheet is open on the book page
 let addPhoto = null; // 'spine' or 'cover' while a photo action sheet is open in the manual add form
 let bookTab = 'sessions'; // 'sessions' | 'notes' — the active tab on the book page
+let bookSheet = null; // 'series' or 'year' while a book-details editor sheet is open
+let seriesFrom = null; // book id that opened the series page, for its back button
+let seriesFind = null; // { busy, err, results } for the series page's Open Library lookup
 const shortDate = k => parse(k).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 const dayLabel = k => parse(k).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
 // Year-inclusive forms for the book page: the date inputs already store YYYY-MM-DD,
@@ -1085,7 +1241,7 @@ const GRIDICON = '<svg viewBox="0 0 24 24"><rect x="5" y="5" width="6" height="6
 const EMPTY = { reading: ['Nothing on your reading shelf', 'Tap the + button to add what you are reading.'], 'to-read': ['Your list is empty', 'Add books you want to read next.'], finished: ['No finished books yet', 'Books you finish will line up here.'], resting: ['Nothing paused', 'Books you set aside will wait here.'] };
 function libBooks() {
   const q = lq.trim().toLowerCase();
-  let l = q ? data.books.filter(b => (b.title + ' ' + (b.authors || '')).toLowerCase().includes(q)) : data.books.filter(b => b.status === tab);
+  let l = q ? data.books.filter(b => (b.title + ' ' + (b.authors || '') + ' ' + (b.series || '')).toLowerCase().includes(q)) : data.books.filter(b => b.status === tab);
   if (lsort === 'az') return [...l].sort((a, b) => a.title.localeCompare(b.title));
   if (lsort === 'rating') return [...l].sort((a, b) => (b.rating || 0) - (a.rating || 0));
   return [...l].sort((a, b) => recentKey(b) - recentKey(a) || b.id - a.id);
@@ -1152,7 +1308,7 @@ function renderLibrary() {
   document.getElementById('addb').onclick = () => { addStep = 'find'; draft = null; go('add'); };
 }
 function renderAdd() {
-  if (!draft) draft = { title: '', authors: '', pages: '', format: 'print', status: 'reading', cover: '', spine: '' };
+  if (!draft) draft = { title: '', authors: '', pages: '', format: 'print', status: 'reading', cover: '', spine: '', year: '', series: '', seriesN: '' };
   if (addStep === 'details') return addDetails();
   app.innerHTML = `<button class="link back" id="abk">&lsaquo; Library</button><h1>Add a book</h1><p class="by">Search for it, or enter the details yourself.</p>
     <div class="finder2"><label class="search big">${SRCH}<input id="q" type="search" placeholder="Title, author or ISBN"></label><button class="cta" id="qgo">Search</button></div>
@@ -1165,13 +1321,14 @@ function renderAdd() {
     box.innerHTML = '<p class="by" style="margin:1rem 0">Searching...</p>';
     try {
       const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 8000);
-      const r = await fetch('https://openlibrary.org/search.json?q=' + encodeURIComponent(q) + '&limit=8&fields=title,author_name,number_of_pages_median,cover_i', { signal: ctl.signal });
+      const r = await fetch('https://openlibrary.org/search.json?q=' + encodeURIComponent(q) + '&limit=8&fields=title,author_name,number_of_pages_median,cover_i,first_publish_year', { signal: ctl.signal });
       clearTimeout(tm);
       const docs = (await r.json()).docs || [];
       box.innerHTML = docs.length ? docs.map((d, i) => `<button type="button" class="res" data-i="${i}"><span class="gcov sm img" style="${cvStyle(d.cover_i ? 'https://covers.openlibrary.org/b/id/' + d.cover_i + '-S.jpg' : '')}background-color:var(--line)"></span><span class="lt"><b>${esc(d.title)}</b><small>${esc((d.author_name || [])[0] || '')}${d.number_of_pages_median ? ' &middot; ' + d.number_of_pages_median + ' pages' : ''}</small></span></button>`).join('') : '<div class="emptyc"><b>No matches</b><span>Try different words, or enter it manually.</span></div>';
       box.querySelectorAll('.res').forEach(h => h.onclick = () => {
         const d = docs[Number(h.dataset.i)];
-        draft = { title: d.title, authors: (d.author_name || [])[0] || '', pages: d.number_of_pages_median || '', format: 'print', status: 'reading', cover: d.cover_i ? 'https://covers.openlibrary.org/b/id/' + d.cover_i + '-M.jpg' : '', spine: '' };
+        const ps = parseSeriesTitle(d.title);
+        draft = { title: d.title, authors: (d.author_name || [])[0] || '', pages: d.number_of_pages_median || '', format: 'print', status: 'reading', cover: d.cover_i ? 'https://covers.openlibrary.org/b/id/' + d.cover_i + '-M.jpg' : '', spine: '', year: d.first_publish_year || '', series: ps ? ps.series : '', seriesN: ps ? ps.n : '' };
         addStep = 'details'; render();
       });
     } catch (x) { box.innerHTML = '<div class="emptyc"><b>Search is not available here</b><span>It works in the GitHub version. You can still add the book yourself.</span></div>'; }
@@ -1193,12 +1350,20 @@ function addDetails() {
     <p class="lab">Shelf</p>${pills('dst', SHELVES.map(s => [s, SHELF_LABEL[s]]), d.status)}
     <p class="lab" id="dpl">${d.format === 'audio' ? 'Length in minutes' : 'Number of pages'} <span>(optional)</span></p>
     <input id="dp" type="number" inputmode="numeric" min="1" value="${d.pages || ''}" placeholder="e.g. 320">
+    <p class="lab">Series <span>(optional)</span></p>
+    <div class="serf"><input id="dser" type="text" list="sernames" placeholder="Series name" value="${esc(d.series || '')}"><input id="dsern" type="number" inputmode="decimal" step="0.5" min="0" placeholder="#" value="${d.seriesN ?? ''}"></div>
+    <datalist id="sernames">${allSeriesNames().map(x => `<option value="${esc(x)}">`).join('')}</datalist>
+    <p class="lab">Published <span>(optional)</span></p>
+    <input id="dyr" type="number" inputmode="numeric" min="1000" max="2100" placeholder="e.g. 2020" value="${d.year || ''}">
     <button class="cta wide" id="dsave">Add to library</button>${addPhoto ? photoSheetHtml(d, addPhoto) : ''}`;
   const upd = () => { document.getElementById('dcov').innerHTML = covHtml(d, 'lg', col); document.getElementById('dspv').outerHTML = spineHtml(); };
   document.getElementById('abk').onclick = () => { addStep = 'find'; render(); };
   document.getElementById('dt').oninput = e => { d.title = e.target.value; upd(); };
   document.getElementById('da').oninput = e => { d.authors = e.target.value; upd(); };
   document.getElementById('dp').oninput = e => { d.pages = e.target.value; };
+  document.getElementById('dser').oninput = e => { d.series = e.target.value; };
+  document.getElementById('dsern').oninput = e => { d.seriesN = e.target.value; };
+  document.getElementById('dyr').oninput = e => { d.year = e.target.value; };
   const wire = (id, key, after) => document.querySelectorAll('#' + id + ' button').forEach(bn => bn.onclick = () => { d[key] = bn.dataset.v; document.querySelectorAll('#' + id + ' button').forEach(x => x.classList.toggle('on', x === bn)); if (after) after(); });
   wire('dfm', 'format', () => { document.getElementById('dpl').firstChild.textContent = d.format === 'audio' ? 'Length in minutes ' : 'Number of pages '; });
   wire('dst', 'status');
@@ -1219,11 +1384,14 @@ function addDetails() {
   };
   if (addPhoto) {
     const isSpine = addPhoto === 'spine';
-    const closePs = () => { addPhoto = null; render(); };
+    const closePs = () => { addPhoto = null; coverSearch = null; render(); };
+    const backPs = () => { coverSearch = null; const sh = document.querySelector('#psbg .sheet'); if (sh) { sh.innerHTML = photoSheetInnerHtml(d, 'cover'); sh.setAttribute('aria-label', 'Cover photo'); wirePs(); } else render(); };
+    const wirePs = () => {
     document.getElementById('psbg').onclick = e => { if (e.target.id === 'psbg') closePs(); };
     document.getElementById('psx').onclick = closePs;
     document.getElementById('pscan').onclick = closePs;
-    document.getElementById('pschg').onclick = () => {
+    const chg = document.getElementById('pschg');
+    if (chg) chg.onclick = () => {
       // Dismiss the sheet without a full re-render (which would replace the file
       // input while the picker is open), then open the picker from this tap.
       const bg = document.getElementById('psbg'); if (bg) bg.remove();
@@ -1236,6 +1404,11 @@ function addDetails() {
       if (isSpine) { delete d.spine; delete d.spineW; delete d.spineH; } else { delete d.cover; delete d.col; }
       addPhoto = null; render();
     };
+    const srch = document.getElementById('pssrch');
+    if (srch) srch.onclick = () => openCoverSearch(csDefaultQ(d), (url, col) => { d.cover = url; d.col = col || ''; addPhoto = null; coverSearch = null; render(); }, d.title, closePs, backPs);
+    if (coverSearch && !isSpine) wireCoverSearchPanel();
+    };
+    wirePs();
   }
   document.getElementById('dsave').onclick = () => {
     if (!d.title.trim()) { const dt = document.getElementById('dt'); dt.classList.add('bad'); dt.focus(); dt.addEventListener('input', () => dt.classList.remove('bad'), { once: true }); return; }
@@ -1245,6 +1418,8 @@ function addDetails() {
     if (d.spine) b.spine = d.spine;
     if (d.spineW) b.spineW = d.spineW;
     if (d.spineH) b.spineH = d.spineH;
+    if ((d.series || '').trim()) { b.series = d.series.trim(); const nv = parseFloat(d.seriesN); if (Number.isFinite(nv) && nv >= 0) b.seriesN = nv; }
+    const yv = Math.round(Number(d.year)); if (yv >= 1000 && yv <= 2100) b.year = yv;
     if (b.status === 'reading') b.startedAt = today();
     if (b.status === 'finished') b.finishedAt = today();
     data.books.push(b); draft = null; addStep = 'find'; save(); go('book', b.id);
@@ -1267,6 +1442,24 @@ function readTimeFields() {
   if (durSec <= 0) return { ok: false, text: 'Enter a time, or leave the time blank.' };
   return { ok: true, durSec };
 }
+// How many more reading days this book needs at her pace so far: pages read
+// over distinct reading days. `add` projects a session being logged today.
+// Null when there is nothing sensible to estimate (no total, no reading yet,
+// already done, or not on the reading shelf).
+function finishEstimate(b, add) {
+  const total = b.totalPages || 0;
+  if (!total || b.status !== 'reading') return null;
+  const sess = data.sessions.filter(x => x.bookId === b.id);
+  const read = readOf(b.id) + (add || 0);
+  const remaining = total - read;
+  if (remaining <= 0 || read <= 0) return null;
+  const daySet = new Set(sess.map(x => x.date));
+  if (add) daySet.add(today());
+  if (!daySet.size) return null;
+  const pace = read / daySet.size;
+  return { days: Math.max(1, Math.ceil(remaining / pace)), pace: Math.round(pace) };
+}
+const estDaysText = e => 'About ' + e.days + (e.days === 1 ? ' more day' : ' more days') + ' at your pace';
 function logCalc(b, mode, v) {
   const read = readOf(b.id), total = b.totalPages || 0, audio = b.format === 'audio', w = audio ? 'minute' : 'page', u = unitOf(b);
   if (total && read >= total) return { ok: false, text: 'Already at the last ' + w + '.' };
@@ -1283,9 +1476,11 @@ function logCalc(b, mode, v) {
   const n = target - read;
   if (n < 1) return { ok: false, text: mode === 'pct' ? 'You\u2019re at ' + Math.round(read / total * 100) + '% already. Enter a higher percentage.' : mode === 'at' ? 'You\u2019re at ' + w + ' ' + read + ' already. Enter a later ' + w + '.' : 'Enter at least 1.' };
   const reachesEnd = !!total && target >= total;
+  const est = reachesEnd ? null : finishEstimate(b, n);
   const text = 'That\u2019s ' + n + ' ' + (n === 1 && !audio ? 'page' : u) + ', taking you to ' + w + ' ' + target + (total ? ' of ' + total + ' (' + Math.round(target / total * 100) + '%)' : '') + '.'
     + (capped ? ' Capped at the last ' + w + '.' : '')
-    + (reachesEnd && b.status !== 'finished' ? ' That finishes the book.' : '');
+    + (reachesEnd && b.status !== 'finished' ? ' That finishes the book.' : '')
+    + (est ? ' ' + estDaysText(est) + '.' : '');
   return { ok: true, n, target, capped, reachesEnd, text };
 }
 // ---- Small confirmation popups (one short line, gone after a moment) ----
@@ -1301,7 +1496,10 @@ function xpText(before) {
 // One popup for a change: what happened, then what it earned
 function toast(note, before) { const m = [note, before === undefined ? '' : xpText(before)].filter(Boolean).join(' \u00b7 '); if (m) say(m); }
 const announce = before => toast('', before);
-function sessionToast(b, n, capped, finished, before) { toast([capped ? 'Capped at the last ' + (b.format === 'audio' ? 'minute' : 'page') : '', finished ? 'Finished' : ''].filter(Boolean).join(' \u00b7 '), before); }
+function sessionToast(b, n, capped, finished, before) {
+  const est = finished ? null : finishEstimate(b);
+  toast([capped ? 'Capped at the last ' + (b.format === 'audio' ? 'minute' : 'page') : '', finished ? 'Finished' : '', est ? estDaysText(est) : ''].filter(Boolean).join(' \u00b7 '), before);
+}
 // Reaching the last page marks the book finished (on the day of the session), just like pressing Finished
 function finishIfDone(b, c, date) {
   if (!c.reachesEnd || b.status === 'finished') return false;
@@ -1380,13 +1578,186 @@ function sheetHtml(b) {
 }
 // The photo actions live behind the + badge on a photo, not as a link in the corner:
 // tapping + opens this small sheet with Change and (when a photo is set) Remove.
-function photoSheetHtml(b, kind) {
+function photoSheetInnerHtml(b, kind) {
   const isSpine = kind === 'spine', has = isSpine ? !!b.spine : !!b.cover;
   const label = isSpine ? 'Spine photo' : 'Cover photo';
-  return `<div class="sheetbg" id="psbg"><div class="sheet" role="dialog" aria-label="${label}"><div class="sh"><h3>${label}</h3><button class="x" id="psx" aria-label="Close">&times;</button></div><p class="by">${esc(b.title)}</p>
+  return `<div class="sh"><h3>${label}</h3><button class="x" id="psx" aria-label="Close">&times;</button></div><p class="by">${esc(b.title)}</p>
     <button class="cta wide" id="pschg">${has ? 'Change' : 'Add'} ${label.toLowerCase()}</button>
+    ${!isSpine ? '<button class="ghostwide" id="pssrch">Search online for a cover</button>' : ''}
     ${has ? `<button class="ghostwide" id="psrm">Remove ${label.toLowerCase()}</button>` : ''}
-    <div style="text-align:center;margin-top:.9rem"><button class="link" id="pscan">Cancel</button></div></div></div>`;
+    <div style="text-align:center;margin-top:.9rem"><button class="link" id="pscan">Cancel</button></div>`;
+}
+function photoSheetHtml(b, kind) {
+  const isSpine = kind === 'spine';
+  const label = isSpine ? 'Spine photo' : 'Cover photo';
+  if (!isSpine && coverSearch) return `<div class="sheetbg" id="psbg"><div class="sheet" role="dialog" aria-label="Search for a cover">${csPanelHtml()}</div></div>`;
+  return `<div class="sheetbg" id="psbg"><div class="sheet" role="dialog" aria-label="${label}">${photoSheetInnerHtml(b, kind)}</div></div>`;
+}
+// ---- Cover search (0.75alpha23): pick a cover from Open Library instead of uploading ----
+// The chosen cover is stored as its Open Library URL, exactly like the Settings
+// bulk finder stores it. Only the search words are sent.
+let coverSearch = null; // { q, busy, err, results, picking, apply }
+const csDefaultQ = x => ((x.title || '') + ' ' + String(x.authors || '').split(/,|;|&| and /)[0]).trim();
+function csFootHtml() {
+  // One exit is enough: Back returns to the upload options, and the sheet's
+  // own x and backdrop still close everything.
+  return '<button class="link" id="psback">Back</button>';
+}
+function csPanelHtml() {
+  const cs = coverSearch;
+  const locked = cs.busy || cs.picking != null;
+  return `<div class="sh"><h3>Find a cover</h3><button class="x" id="psx" aria-label="Close">&times;</button></div><p class="by">${esc(cs.title)}</p>
+    <div class="csrow"><input id="psq" type="search" value="${esc(cs.q)}" placeholder="Title, author or ISBN" aria-label="Search for a cover"${locked ? ' disabled' : ''}><button class="primary" id="psgo"${locked ? ' disabled' : ''}>${cs.busy ? 'Searching\u2026' : 'Search'}</button></div>
+    <p class="by" style="margin:.5rem 0 0">Searches Open Library. Only the words above are sent.</p>
+    <div id="csbody">${csBodyHtml()}</div>
+    <div style="text-align:center;margin-top:.9rem" id="csfoot">${csFootHtml()}</div>`;
+}
+// Repaint only the search panel's moving parts — the page behind the sheet
+// is left untouched, so searching and picking never flash the whole screen.
+function csPaint() {
+  const body = document.getElementById('csbody');
+  if (!body || !coverSearch) { render(); return; }
+  body.innerHTML = csBodyHtml();
+  const foot = document.getElementById('csfoot');
+  if (foot) foot.innerHTML = csFootHtml();
+  const go = document.getElementById('psgo'), q = document.getElementById('psq');
+  const locked = coverSearch.busy || coverSearch.picking != null;
+  if (go) { go.disabled = locked; go.textContent = coverSearch.busy ? 'Searching\u2026' : 'Search'; }
+  if (q) q.disabled = locked;
+  wireCoverSearchPanel();
+}
+function csBodyHtml() {
+  const cs = coverSearch;
+  if (!cs) return '';
+  if (cs.busy) return '<p class="by" style="margin-top:.9rem"><span class="csspin"></span> Searching Open Library\u2026</p>';
+  if (cs.err) return `<p class="by" style="margin-top:.8rem">${esc(cs.err)}</p>`;
+  if (!cs.results) return '';
+  if (!cs.results.length) return '<p class="by" style="margin-top:.8rem">No covers found. Try fewer words, or the ISBN.</p>';
+  return `<div class="csgrid${cs.picking != null ? ' busy' : ''}">${cs.results.map((r, i) => `<button type="button" class="csres${cs.picking === i ? ' picking' : ''}" data-csr="${i}"${cs.picking != null ? ' disabled' : ''}><span class="gcov img" style="${cvStyle('https://covers.openlibrary.org/b/id/' + r.id + '-M.jpg')}background-color:var(--line)"></span>${cs.picking === i ? '<span class="cspick"><span class="csspin"></span></span>' : ''}<span class="cstitle">${esc(r.title)}</span><span class="csmeta">${esc(r.author)}${r.year ? ' &middot; ' + r.year : ''}</span></button>`).join('')}</div>`;
+}
+function openCoverSearch(q, apply, title, close, back) {
+  coverSearch = { q, title: title || '', busy: false, err: '', results: null, picking: null, apply, close, back };
+  const sheet = document.querySelector('#psbg .sheet');
+  if (sheet) { sheet.innerHTML = csPanelHtml(); sheet.setAttribute('aria-label', 'Search for a cover'); wireCoverSearchPanel(); }
+  else render();
+  runCoverSearch();
+}
+async function csFetch(q) {
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
+  try {
+    const r = await fetch('https://openlibrary.org/search.json?q=' + encodeURIComponent(q) + '&limit=24&fields=title,author_name,cover_i,first_publish_year,number_of_pages_median', { signal: ctl.signal, referrerPolicy: 'no-referrer' });
+    if (r.status === 429 || r.status === 503) { const e = new Error('slow'); e.kind = 'slow'; throw e; }
+    if (!r.ok) { const e = new Error('http ' + r.status); e.kind = 'http'; e.status = r.status; throw e; }
+    return (await r.json()).docs || [];
+  } catch (e) {
+    if (!e.kind) e.kind = e.name === 'AbortError' ? 'timeout' : 'network';
+    throw e;
+  } finally { clearTimeout(to); }
+}
+async function runCoverSearch() {
+  const cs = coverSearch;
+  if (!cs || cs.busy) return;
+  cs.busy = true; cs.err = ''; cs.results = null; cs.picking = null; csPaint();
+  try {
+    let docs;
+    try { docs = await csFetch(cs.q); }
+    catch (e) {
+      if (e.kind === 'slow' || (e.kind === 'http' && e.status < 500)) throw e;
+      await sleep(800); // one quiet retry for a flaky connection or a slow answer
+      docs = await csFetch(cs.q);
+    }
+    const seen = new Set();
+    cs.results = docs.filter(d => d.cover_i && !seen.has(d.cover_i) && seen.add(d.cover_i)).slice(0, 12)
+      .map(d => ({ id: d.cover_i, title: d.title || 'Untitled', author: (d.author_name || [])[0] || '', year: d.first_publish_year || '' }));
+  } catch (e) {
+    cs.err = e.kind === 'slow' ? 'Open Library asked us to slow down. Try again in a few minutes.'
+      : e.kind === 'timeout' ? 'Open Library took too long to answer. Try again.'
+      : e.kind === 'http' ? 'Open Library answered with an error (' + e.status + '). Try again in a bit.'
+      : 'Could not reach Open Library. Check your connection and try again.';
+    cs.results = [];
+  } finally { cs.busy = false; if (coverSearch === cs) csPaint(); }
+}
+const avgOrTimeout = url => Promise.race([coverAvg(url), sleep(6000).then(() => { throw new Error('timeout'); })]);
+async function pickCoverResult(i) {
+  const cs = coverSearch;
+  if (!cs || cs.picking != null || !cs.results || !cs.results[i]) return;
+  cs.picking = i;
+  // Highlight the pick and show it loading in place — a full re-render would
+  // repaint the whole screen behind the sheet just for this.
+  const grid = document.querySelector('.csgrid');
+  if (grid) {
+    grid.classList.add('busy');
+    grid.querySelectorAll('.csres').forEach((el, j) => {
+      el.disabled = true;
+      if (j === i) {
+        el.classList.add('picking');
+        const bd = document.createElement('span');
+        bd.className = 'cspick'; bd.innerHTML = '<span class="csspin"></span>';
+        el.insertBefore(bd, el.querySelector('.cstitle'));
+      }
+    });
+    const go = document.getElementById('psgo'), q = document.getElementById('psq');
+    if (go) go.disabled = true;
+    if (q) q.disabled = true;
+  } else render();
+  const url = 'https://covers.openlibrary.org/b/id/' + cs.results[i].id + '-M.jpg';
+  let col = '';
+  try { col = await avgOrTimeout(url); } catch (e) { col = ''; } // loads the cover image, so it shows at once when the sheet closes
+  if (coverSearch !== cs) return; // cancelled while loading
+  cs.apply(url, col);
+}
+function wireCoverSearchPanel() {
+  const q = document.getElementById('psq');
+  if (!q) return;
+  q.oninput = () => { if (coverSearch) coverSearch.q = q.value; };
+  q.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); if (coverSearch) coverSearch.q = q.value; runCoverSearch(); } };
+  document.getElementById('psgo').onclick = () => { if (coverSearch) coverSearch.q = q.value; runCoverSearch(); };
+  document.getElementById('psback').onclick = () => { if (coverSearch && coverSearch.back) coverSearch.back(); else { coverSearch = null; render(); } };
+  const x = document.getElementById('psx');
+  if (x) x.onclick = () => { if (coverSearch && coverSearch.close) coverSearch.close(); };
+  document.querySelectorAll('[data-csr]').forEach(el => el.onclick = () => pickCoverResult(Number(el.dataset.csr)));
+}
+window.coverSearchState = () => coverSearch ? { busy: coverSearch.busy, err: coverSearch.err, picking: coverSearch.picking, n: coverSearch.results ? coverSearch.results.length : null } : null;
+
+// ---- Series (0.75alpha23): a book can belong to a named series, with an
+// optional position number and publish year. The series chip on the book
+// page opens the series page: every book of hers in that series, in order.
+const seriesOf = b => (b.series || '').trim();
+const seriesBooks = name => data.books.filter(b => seriesOf(b) === name)
+  .sort((x, y) => (x.seriesN ?? 999) - (y.seriesN ?? 999) || (x.year || 9999) - (y.year || 9999) || x.title.localeCompare(y.title));
+const allSeriesNames = () => [...new Set(data.books.map(seriesOf).filter(Boolean))].sort();
+// Goodreads-style "Title (Series, #1)" — the one title pattern safe to parse.
+function parseSeriesTitle(t) {
+  const m = String(t || '').match(/^(.*?)\s*\(([^()]+?)[,\s]+#(\d+(?:\.\d+)?)\)\s*$/);
+  return m ? { title: m[1].trim(), series: m[2].trim(), n: parseFloat(m[3]) } : null;
+}
+// A prefill hint for the series editor (never applied silently): also
+// recognises "Nightmare Book 1" style titles.
+function suggestSeries(b) {
+  const p = parseSeriesTitle(b.title);
+  if (p) return p;
+  const m = String(b.title || '').match(/^(.*?)[\s:,-]+(?:book|vol\.?|volume|#)\s*(\d+(?:\.\d+)?)\s*$/i);
+  return m ? { series: m[1].trim(), n: parseFloat(m[2]) } : null;
+}
+window.seriesParse = parseSeriesTitle;
+function seriesSheetHtml(b) {
+  const sug = !b.series ? suggestSeries(b) : null;
+  const name = b.series || (sug ? sug.series : ''), n = b.seriesN != null ? b.seriesN : (sug ? sug.n : '');
+  return `<div class="sheetbg" id="bsbg"><div class="sheet" role="dialog" aria-label="Series"><div class="sh"><h3>Series</h3><button class="x" id="bsx" aria-label="Close">&times;</button></div><p class="by">${esc(b.title)}</p>
+  <label class="bsf"><span>Series name</span><input id="bsname" type="text" list="sernames" value="${esc(name)}" placeholder="e.g. Nightmare"></label>
+  <datalist id="sernames">${allSeriesNames().map(x => `<option value="${esc(x)}">`).join('')}</datalist>
+  <label class="bsf"><span>Book number</span><input id="bsn" type="number" inputmode="decimal" step="0.5" min="0" value="${n}" placeholder="e.g. 1"></label>
+  ${sug ? '<p class="by" style="margin-top:.5rem">Filled in from the title \u2014 check it before saving.</p>' : ''}
+  <button class="cta wide" id="bssave" style="margin-top:.8rem">Save series</button>
+  ${b.series ? '<button class="ghostwide" id="bsrm">Remove from series</button>' : ''}
+  <div style="text-align:center;margin-top:.9rem"><button class="link" id="bscan">Cancel</button></div></div></div>`;
+}
+function yearSheetHtml(b) {
+  return `<div class="sheetbg" id="bsbg"><div class="sheet" role="dialog" aria-label="Published year"><div class="sh"><h3>Published</h3><button class="x" id="bsx" aria-label="Close">&times;</button></div><p class="by">${esc(b.title)}</p>
+  <label class="bsf"><span>Year published</span><input id="bsy" type="number" inputmode="numeric" min="1000" max="2100" value="${b.year || ''}" placeholder="e.g. 2020"></label>
+  <button class="cta wide" id="bssave" style="margin-top:.8rem">Save year</button>
+  ${b.year ? '<button class="ghostwide" id="bsrm">Clear year</button>' : ''}
+  <div style="text-align:center;margin-top:.9rem"><button class="link" id="bscan">Cancel</button></div></div></div>`;
 }
 // ---- Logged pages never go past a book's total ----
 // When a total drops below what is logged, the newest sessions give back the extra pages (a session that reaches 0 is removed)
@@ -1453,7 +1824,7 @@ function summaryRowsHtml(b) {
 function summarySheetHtml(b) {
   return `<div class="sheetbg top" id="sumbg"><div class="sheet" role="dialog" aria-label="Finished book summary"><div class="sh"><h3>You finished it!</h3><button class="x" id="sumx" aria-label="Close">&times;</button></div><p class="by">${esc(b.title)}</p>${summaryRowsHtml(b)}${pendingCeleb ? celebHtml(pendingCeleb) : ''}<button class="cta wide" id="sumdone" style="margin-top:.9rem">Done</button></div></div>`;
 }
-// ---- Yearly-goal celebrations (0.75alpha) ----
+// ---- Yearly-goal celebrations (0.75alpha23) ----
 // When a finish crosses a milestone of the yearly goal (5, 10, 25, 50, 75
 // and 100%), the finish sheet celebrates: a small win for the milestones, a
 // proper moment (confetti + a heartfelt line) for reaching the goal. Each
@@ -1574,27 +1945,109 @@ function stopConfetti() {
   if (celebCv) { celebCv.remove(); celebCv = null; }
 }
 window.celebState = () => ({ pending: pendingCeleb, canvas: !!celebCv, parts: celebParts.length, sparks: celebSparks.length, bursts: celebBursts, reduced: celebReduced() });
+function serFindHtml() {
+  const f = seriesFind;
+  if (!f) return '<button class="ghostwide" id="serfindgo" style="margin-top:1rem">Find more in this series</button>';
+  if (f.busy) return '<p class="by" style="margin-top:1rem"><span class="csspin"></span> Searching Open Library\u2026</p>';
+  if (f.err) return `<p class="by" style="margin-top:1rem">${esc(f.err)}</p><button class="ghostwide" id="serfindgo">Try again</button>`;
+  if (!f.results.length) return '<p class="by" style="margin-top:1rem">No more books in this series found on Open Library.</p>';
+  const have = new Set(data.books.map(x => titleKey(x.title)));
+  return `<h2>More in this series</h2><p class="by">From Open Library. Only the series name and author are sent.</p>` + f.results.map((r, i) => {
+    const inLib = have.has(titleKey(r.title));
+    return `<div class="serrow static"><span class="gcov sm img" style="${cvStyle(r.cover ? 'https://covers.openlibrary.org/b/id/' + r.cover + '-S.jpg' : '')}background-color:var(--line)"></span><span class="sermain"><b>${esc(r.title)}</b><small>${esc(r.author)}${r.year ? ' &middot; ' + r.year : ''}${r.pages ? ' &middot; ' + r.pages + ' pages' : ''}</small></span>${inLib ? '<span class="serst finished">In your library</span>' : `<button class="cta sm" data-seradd="${i}">Add</button>`}</div>`;
+  }).join('');
+}
+function serFindPaint() { const el = document.getElementById('serfind'); if (el) { el.innerHTML = serFindHtml(); wireSerFind(); } }
+function wireSerFind() {
+  const g = document.getElementById('serfindgo');
+  if (g) g.onclick = runSerFind;
+  document.querySelectorAll('[data-seradd]').forEach(el => el.onclick = () => serAdd(Number(el.dataset.seradd)));
+}
+async function runSerFind() {
+  const name = openId, books = seriesBooks(name);
+  const author = (books[0] && String(books[0].authors || '').split(/,|;|&| and /)[0].trim()) || '';
+  seriesFind = { busy: true, err: '', results: null }; serFindPaint();
+  try {
+    let docs;
+    try { docs = await csFetch(name + (author ? ' ' + author : '')); }
+    catch (e) {
+      if (e.kind === 'slow' || (e.kind === 'http' && e.status < 500)) throw e;
+      await sleep(800);
+      docs = await csFetch(name + (author ? ' ' + author : ''));
+    }
+    const sn = normT(name), atoks = normT(author).split(' ').filter(w => w.length >= 3);
+    const seen = new Set();
+    seriesFind.results = docs.filter(d => {
+      const t = normT(d.title), a = normT((d.author_name || []).join(' ')), k = titleKey(d.title);
+      if (!t || seen.has(k)) return false;
+      const authorOk = !atoks.length || atoks.some(w => a.includes(w));
+      const titleOk = t.includes(sn) || sn.split(' ').filter(w => w.length >= 4).some(w => t.includes(w));
+      if (!authorOk || !titleOk) return false;
+      seen.add(k); return true;
+    }).slice(0, 12).map(d => ({ title: d.title, author: (d.author_name || [])[0] || '', cover: d.cover_i || 0, year: d.first_publish_year || '', pages: d.number_of_pages_median || 0 }));
+  } catch (e) {
+    seriesFind.err = e.kind === 'slow' ? 'Open Library asked us to slow down. Try again in a few minutes.'
+      : e.kind === 'timeout' ? 'Open Library took too long to answer. Try again.'
+      : e.kind === 'http' ? 'Open Library answered with an error (' + e.status + '). Try again in a bit.'
+      : 'Could not reach Open Library. Check your connection and try again.';
+    seriesFind.results = [];
+  } finally { seriesFind.busy = false; serFindPaint(); }
+}
+function serAdd(i) {
+  const r = seriesFind && seriesFind.results && seriesFind.results[i];
+  if (!r) return;
+  const p = parseSeriesTitle(r.title);
+  const m = !p && r.title.match(/(?:book|vol\.?|volume|#)\s*(\d+(?:\.\d+)?)\s*$/i);
+  const b = { id: data.nextId++, title: p ? p.title : r.title, authors: r.author, format: 'print', status: 'to-read', series: openId };
+  const n = p ? p.n : m ? parseFloat(m[1]) : null;
+  if (n != null) b.seriesN = n;
+  if (r.year) b.year = r.year;
+  if (r.pages) b.totalPages = r.pages;
+  if (r.cover) b.cover = 'https://covers.openlibrary.org/b/id/' + r.cover + '-M.jpg';
+  data.books.push(b); save(); say('Added to To read'); render();
+}
+function renderSeries() {
+  const name = openId;
+  const books = seriesBooks(name);
+  if (!books.length) return go('library');
+  const fin = books.filter(x => x.status === 'finished').length;
+  const totP = books.reduce((a, x) => a + (x.totalPages || 0), 0);
+  const readP = books.reduce((a, x) => a + readOf(x.id), 0);
+  const authors = [...new Set(books.map(x => x.authors).filter(Boolean))].join(', ');
+  const nextUp = books.some(x => x.status === 'reading') ? null : books.find(x => x.status === 'to-read' || x.status === 'resting');
+  app.innerHTML = `<div class="bnav"><button class="link back" id="serback">&lsaquo; ${seriesFrom ? 'Book' : 'Library'}</button></div>
+    <div class="serhead"><h1>${esc(name)}</h1>${authors ? `<p class="by">${esc(authors)}</p>` : ''}
+    <p class="by">${books.length} ${books.length === 1 ? 'book' : 'books'} &middot; ${fin} finished${totP ? ` &middot; ${readP.toLocaleString()} of ${totP.toLocaleString()} pages` : ''}</p>
+    <div class="bar big"><i style="width:${Math.round(fin / books.length * 100)}%"></i></div></div>
+    <div class="serlist">${books.map(x => `<button class="serrow" data-seropen="${x.id}">${covHtml(x, 'sm')}<span class="sern">${x.seriesN != null ? '#' + x.seriesN : '\u2013'}</span><span class="sermain"><b>${esc(x.title)}</b><small>${x.year ? x.year + ' &middot; ' : ''}${x.totalPages ? x.totalPages + ' pages' : ''}</small>${x.status === 'reading' && x.totalPages ? `<span class="gpb"><i style="width:${pctOf(x)}%"></i></span>` : ''}</span><span class="serst ${x.status}">${nextUp && x.id === nextUp.id ? 'Next up' : SHELF_LABEL[x.status]}${x.rating ? `<em>${'&#9733;'.repeat(Math.round(x.rating))}</em>` : ''}</span></button>`).join('')}</div>
+    <div id="serfind">${serFindHtml()}</div>`;
+  document.getElementById('serback').onclick = () => seriesFrom ? go('book', seriesFrom) : go('library');
+  app.querySelectorAll('[data-seropen]').forEach(el => el.onclick = () => go('book', Number(el.dataset.seropen)));
+  wireSerFind();
+}
 function renderBook() {
   const b = data.books.find(x => x.id === openId);
   if (!b) return go('library');
   const sess = data.sessions.filter(s => s.bookId === b.id).sort((x, y) => y.date.localeCompare(x.date) || y.createdAt - x.createdAt);
   const u = unitOf(b), notes = data.notes.filter(n => n.bookId === b.id).sort((x, y) => y.createdAt - x.createdAt);
   const read = readOf(b.id), pct = pctOf(b), days = new Set(sess.map(s => s.date)).size, scol = spineCol(b), timedSec = sess.reduce((a, s) => a + (s.durationSec || 0), 0);
-  app.innerHTML = `<div class="bnav"><button class="link back" id="back">&lsaquo; ${bookFrom === 'calendar' ? 'Calendar' : 'Library'}</button></div><p class="tpw" id="cvmsg" hidden></p><p class="tpw" id="spmsg" hidden></p><input type="file" id="chf" accept="image/jpeg,image/png,image/webp" hidden><input type="file" id="spf" accept="image/jpeg,image/png,image/webp" hidden>
+  app.innerHTML = `<div class="bnav"><button class="link back" id="back">&lsaquo; ${bookFrom === 'calendar' ? 'Calendar' : bookFrom === 'series' ? 'Series' : 'Library'}</button></div><p class="tpw" id="cvmsg" hidden></p><p class="tpw" id="spmsg" hidden></p><input type="file" id="chf" accept="image/jpeg,image/png,image/webp" hidden><input type="file" id="spf" accept="image/jpeg,image/png,image/webp" hidden>
     <div class="bhero"><div class="bhero2"><span class="imgw"><span class="bspv" style="background-color:${scol};${b.spine ? cvStyle(b.spine) : ''}">${b.spine ? '' : `<span${lum(scol) > .6 ? ' style="color:#2a2018;text-shadow:none"' : ''}>${esc(b.title)}</span>`}</span><button class="plus" id="psp" type="button" aria-label="Spine photo options">${PLUS}</button></span><span class="imgw">${covHtml(b, 'lg')}<button class="plus" id="pch" type="button" aria-label="Cover photo options">${PLUS}</button></span></div><h1>${esc(b.title)}</h1><p class="by">${esc(b.authors || '')}</p>
+      ${b.series ? `<div style="margin-top:.4rem"><button class="serchip" id="serchip" type="button">${esc(b.series)}${b.seriesN != null ? ' &middot; #' + b.seriesN : ''} <span aria-hidden="true">&rsaquo;</span></button></div>` : ''}
       <div class="stars">${[1, 2, 3, 4, 5].map(i => `<button data-star="${i}" class="${b.rating && i <= Math.round(b.rating) ? 'on' : ''}" aria-label="${i} stars">&#9733;</button>`).join('')}</div></div>
     <div class="pills center" id="bst">${SHELVES.map(s => `<button data-s="${s}" class="${s === b.status ? 'on' : ''}">${SHELF_LABEL[s]}</button>`).join('')}</div>
     <section class="card prog"><div class="pgt"><b>${read}</b><span>${b.totalPages ? ' of ' + b.totalPages : ''} ${u}</span><button class="pen" id="tpe" aria-label="Edit total ${u}" title="Edit total ${u}">${PEN}</button>${b.totalPages ? `<em>${pct}%</em>` : ''}</div>${editTotal ? `<div class="tpe"><label>Total ${u}<input id="tpi" type="number" inputmode="numeric" min="1" max="99999" value="${b.totalPages || ''}"></label><button class="cta sm" id="tps">Save</button><button class="link" id="tpc">Cancel</button></div><p class="tpw" id="tpw" hidden></p>` : ''}${b.totalPages ? `<div class="bar big"><i style="width:${pct}%"></i></div>` : ''}
-      <div class="mini"><span><b>${sess.length}</b>sessions</span><span><b>${days}</b>days</span>${timedSec ? `<span><b>${durHm(timedSec)}</b>timed</span>` : ''}</div>
-      <div class="dts"><label>Started<input type="date" id="dst" max="${today()}" value="${esc(b.startedAt || '')}"${b.status === 'to-read' ? ' disabled' : ''}></label><label>Finished<input type="date" id="dfn" max="${today()}" value="${b.status === 'finished' ? esc(b.finishedAt || '') : ''}"${b.status === 'finished' ? '' : ' disabled'}></label></div><p class="tpw" id="dtw" hidden></p></section>
+      <div class="mini"><span><b>${sess.length}</b>sessions</span><span><b>${days}</b>days</span>${timedSec ? `<span><b>${durHm(timedSec)}</b>timed</span>` : ''}</div>${(() => { const est = finishEstimate(b); return est ? `<p class="by estline">${estDaysText(est)}.</p>` : ''; })()}
+      <div class="dts"><label>Started<input type="date" id="dst" max="${today()}" value="${esc(b.startedAt || '')}"${b.status === 'to-read' ? ' disabled' : ''}></label><label>Finished<input type="date" id="dfn" max="${today()}" value="${b.status === 'finished' ? esc(b.finishedAt || '') : ''}"${b.status === 'finished' ? '' : ' disabled'}></label></div><p class="tpw" id="dtw" hidden></p>
+      <div class="drows"><button type="button" class="drow" id="serrow"><span>Series</span><b>${b.series ? esc(b.series) + (b.seriesN != null ? ' &middot; #' + b.seriesN : '') : 'Add series'}</b></button><button type="button" class="drow" id="yrrow"><span>Published</span><b>${b.year || 'Add year'}</b></button></div></section>
     <div class="row"><button class="cta" id="logb">Log reading</button><button class="ghostwide" id="tmr">Start timer</button></div>
     ${b.status === 'finished' ? `<h2>How it went</h2><section class="card">${summaryRowsHtml(b)}</section>` : ''}
     <div class="seg" id="btab"><button type="button" data-t="sessions" class="${bookTab === 'sessions' ? 'on' : ''}">Sessions <span class="n">${sess.length}</span></button><button type="button" data-t="notes" class="${bookTab === 'notes' ? 'on' : ''}">Notes <span class="n">${notes.length}</span></button></div>
     <div id="tab-sessions"${bookTab === 'notes' ? ' hidden' : ''}>${sess.length ? sess.slice(0, showAllSess ? 9999 : 6).map(s => `<div class="sr"><span class="sd">${dayLabelY(s.date)}</span><span class="spg">${s.pages} ${u}${s.estimated ? ' <em>est.</em>' : ''}${s.adjusted ? ' <em>adjusted</em>' : ''}</span><button class="pen" data-edit="${s.id}" aria-label="Edit session">${PEN}</button><button class="x" data-del="${s.id}" aria-label="Delete session">&times;</button></div>`).join('') + (sess.length > 6 ? `<button class="link" id="sall" style="margin-top:.6rem">${showAllSess ? 'Show fewer' : 'Show all ' + sess.length}</button>` : '') : '<div class="emptyc"><b>No sessions yet</b><span>Tap Log reading to add your first.</span></div>'}</div>
     <div id="tab-notes"${bookTab === 'sessions' ? ' hidden' : ''}><div class="card comp"><div class="pills sm" id="nt"><button type="button" data-v="quote" class="on">Quote</button><button type="button" data-v="reflection">Reflection</button></div><textarea id="nx" placeholder="A line you loved, or what you are thinking"></textarea><div class="rt"><button class="cta sm" id="nsave">Save note</button></div></div>
     ${notes.map(n => `<div class="note ${n.type}"><p>${esc(n.text)}</p><button class="link" data-nd="${n.id}">Delete</button></div>`).join('')}</div>
-    <button class="link danger" id="rm">Delete book</button>${sheetOpen ? sheetHtml(b) : ''}${sumShow === b.id ? summarySheetHtml(b) : ''}${photoSheet ? photoSheetHtml(b, photoSheet) : ''}`;
-  document.getElementById('back').onclick = () => go(bookFrom === 'calendar' ? 'calendar' : 'library');
+    <button class="link danger" id="rm">Delete book</button>${sheetOpen ? sheetHtml(b) : ''}${sumShow === b.id ? summarySheetHtml(b) : ''}${photoSheet ? photoSheetHtml(b, photoSheet) : ''}${bookSheet === 'series' ? seriesSheetHtml(b) : ''}${bookSheet === 'year' ? yearSheetHtml(b) : ''}`;
+  document.getElementById('back').onclick = () => bookFrom === 'calendar' ? go('calendar') : bookFrom === 'series' && b.series ? go('series', b.series) : go('library');
   // The dates are the book's own record (shown on its page and in its finish summary); the calendar only ever shows days with a logged session.
   const dateEdit = (which, el) => () => {
     const v = el.value, prev = which === 'start' ? (b.startedAt || '') : (b.finishedAt || '');
@@ -1656,11 +2109,14 @@ function renderBook() {
   document.getElementById('pch').onclick = () => { photoSheet = 'cover'; render(); };
   if (photoSheet) {
     const isSpine = photoSheet === 'spine';
-    const closePs = () => { photoSheet = null; render(); };
+    const closePs = () => { photoSheet = null; coverSearch = null; render(); };
+    const backPs = () => { coverSearch = null; const sh = document.querySelector('#psbg .sheet'); if (sh) { sh.innerHTML = photoSheetInnerHtml(b, 'cover'); sh.setAttribute('aria-label', 'Cover photo'); wirePs(); } else render(); };
+    const wirePs = () => {
     document.getElementById('psbg').onclick = e => { if (e.target.id === 'psbg') closePs(); };
     document.getElementById('psx').onclick = closePs;
     document.getElementById('pscan').onclick = closePs;
-    document.getElementById('pschg').onclick = () => {
+    const chg = document.getElementById('pschg');
+    if (chg) chg.onclick = () => {
       // Dismiss the sheet without a full re-render (which would replace the file
       // input while the picker is open), then open the picker from this tap.
       const bg = document.getElementById('psbg'); if (bg) bg.remove();
@@ -1673,6 +2129,39 @@ function renderBook() {
       if (isSpine) { delete b.spine; delete b.spineW; delete b.spineH; } else { delete b.cover; delete b.col; }
       photoSheet = null; save(); render();
     };
+    const srch = document.getElementById('pssrch');
+    if (srch) srch.onclick = () => openCoverSearch(csDefaultQ(b), (url, col) => { b.cover = url; if (col) b.col = col; else delete b.col; photoSheet = null; coverSearch = null; save(); render(); say('Cover updated'); }, b.title, closePs, backPs);
+    if (coverSearch && !isSpine) wireCoverSearchPanel();
+    };
+    wirePs();
+  }
+  const serchip = document.getElementById('serchip');
+  if (serchip) serchip.onclick = () => { seriesFrom = b.id; go('series', b.series); };
+  document.getElementById('serrow').onclick = () => { bookSheet = 'series'; render(); const i = document.getElementById('bsname'); if (i) i.focus(); };
+  document.getElementById('yrrow').onclick = () => { bookSheet = 'year'; render(); const i = document.getElementById('bsy'); if (i) { i.focus(); i.select(); } };
+  if (bookSheet) {
+    const closeBs = () => { bookSheet = null; render(); };
+    document.getElementById('bsbg').onclick = e => { if (e.target.id === 'bsbg') closeBs(); };
+    document.getElementById('bsx').onclick = closeBs;
+    document.getElementById('bscan').onclick = closeBs;
+    const rmB = document.getElementById('bsrm');
+    if (bookSheet === 'series') {
+      document.getElementById('bssave').onclick = () => {
+        const name = document.getElementById('bsname').value.trim();
+        const nv = parseFloat(document.getElementById('bsn').value);
+        if (name) { b.series = name; if (Number.isFinite(nv) && nv >= 0) b.seriesN = nv; else delete b.seriesN; }
+        else { delete b.series; delete b.seriesN; }
+        bookSheet = null; save(); render(); say(name ? 'Series saved' : 'Series cleared');
+      };
+      if (rmB) rmB.onclick = () => { delete b.series; delete b.seriesN; bookSheet = null; save(); render(); say('Removed from series'); };
+    } else {
+      document.getElementById('bssave').onclick = () => {
+        const yv = Math.round(Number(document.getElementById('bsy').value));
+        if (yv >= 1000 && yv <= 2100) b.year = yv; else delete b.year;
+        bookSheet = null; save(); render(); say(b.year ? 'Year saved' : 'Year cleared');
+      };
+      if (rmB) rmB.onclick = () => { delete b.year; bookSheet = null; save(); render(); say('Year cleared'); };
+    }
   }
   app.querySelectorAll('[data-star]').forEach(el => el.onclick = () => { const v = Number(el.dataset.star); b.rating = Math.round(b.rating || 0) === v ? 0 : v; if (!b.rating) delete b.rating; save(); render(); });
   app.querySelectorAll('#bst [data-s]').forEach(el => el.onclick = () => {
@@ -1829,6 +2318,16 @@ function weekDays() {
     return m;
   });
 }
+// Consecutive reading days ending today (or yesterday, if today has no
+// session yet) — the calendar's day streak, distinct from the weekly one.
+function dayStreak() {
+  const read = new Set(data.sessions.map(s => s.date));
+  const d = new Date();
+  if (!read.has(ymd(d))) d.setDate(d.getDate() - 1);
+  let n = 0;
+  while (read.has(ymd(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
 function streak() {
   const m = weekDays(), t = data.settings.weeklyTarget;
   const hit = k => (m[k] ? m[k].size : 0) >= t;
@@ -1909,6 +2408,11 @@ function renderTimer() {
       <section class="card">${logFieldHtml(b, pre)}<button class="cta wide" id="tsave" style="margin-top:.4rem">Save session</button></section>
       <div style="text-align:center;margin-top:1rem"><button class="link danger" id="disc">Discard</button></div>`;
     const inp = wireLogField(b);
+    // Land straight in the pages field, keyboard up, so saving a session
+    // takes no extra taps. Synchronous within the stop tap, which is what
+    // lets iOS raise the keyboard.
+    inp.focus();
+    inp.select();
     document.getElementById('tsave').onclick = () => {
       const c = logCalc(b, logMode, Number(inp.value));
       if (!c.ok) return logWarn(c);
@@ -2002,7 +2506,14 @@ function calendar() {
     html += `<span class="sq ${read.has(k) ? 'on' : ''} ${k === today() ? 'now' : ''}" title="${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}"></span>`;
   }
   for (let i = lead + dim; i < 42; i++) html += '<span class="sq e"></span>';
-  return `<div class="cal"><div class="calh"><button data-cm="-1" aria-label="Previous month">${CHEVL}</button><b>${label}</b><button data-cm="1" aria-label="Next month">${CHEVR}</button></div>${goalDots('mini')}<div class="cgrid">${html}</div></div>`;
+  const isCur = fy === now.getFullYear() && fm === now.getMonth();
+  const isFuture = fy > now.getFullYear() || (fy === now.getFullYear() && fm > now.getMonth());
+  const denom = isFuture ? 0 : isCur ? now.getDate() : dim;
+  let readDays = 0;
+  read.forEach(k => { const d = parse(k); if (d.getFullYear() === fy && d.getMonth() === fm && k <= today()) readDays++; });
+  const pct = denom ? Math.round(readDays / denom * 100) : null;
+  const foot = `<div class="calfoot"><span title="Current streak of reading days">${ICONS.streak}${dayStreak()}</span><span class="cfd">|</span><span title="Share of days read">${pct == null ? '\u2013' : pct + '%'}</span></div>`;
+  return `<div class="cal"><div class="calh"><button data-cm="-1" aria-label="Previous month">${CHEVL}</button><b>${label}</b><button data-cm="1" aria-label="Next month">${CHEVR}</button></div>${goalDots('mini')}<div class="cgrid">${html}</div>${foot}</div>`;
 }
 const SPINES = ['#7d4f3a', '#5f6f45', '#8a6a3c', '#4f5d6b', '#8c4b4b', '#6b5a7a', '#a47a3f', '#3f6b63', '#6f3d4e', '#2f4a6b', '#7b6a2f', '#3d5a4a', '#5a3a2a', '#8a4a2a'];
 const hsh = n => { let x = Math.imul(Math.floor(n) + 1, 2654435761) >>> 0; x = Math.imul(x ^ (x >>> 15), 2246822519) >>> 0; x = Math.imul(x ^ (x >>> 13), 3266489917) >>> 0; return ((x ^ (x >>> 16)) >>> 0) / 4294967296; };
@@ -2186,55 +2697,102 @@ async function wxSearch() {
 // Started from Settings. Only titles, authors and ISBNs are sent. Looks up the ISBN first, then the title and author.
 let coverRun = null, coverSummary = '';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const coverTodo = () => data.books.filter(b => b.imported && !b.cover);
+const coverTodo = () => data.books.filter(b => b.imported && (!b.cover || !b.year || !b.totalPages || b.estPages));
 const isbnOf = b => { const s = String(b.isbn || '').replace(/[^0-9Xx]/g, ''); return s.length === 10 || s.length === 13 ? s : ''; };
 const normT = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/\(.*?\)|\[.*?\]/g, ' ').split(/[:;]|\s[-\u2013\u2014]\s/)[0].replace(/[^a-z0-9]+/g, ' ').trim();
+// Identity key for "is this the same book": like normT but keeps the part
+// after a colon, so "Ghostlight: First Light" and "Ghostlight: Second Dawn"
+// stay distinct books instead of collapsing into one.
+const titleKey = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/\(.*?\)|\[.*?\]/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
 async function olSearch(params) {
   const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 8000);
   try {
-    const r = await fetch('https://openlibrary.org/search.json?fields=title,author_name,cover_i&limit=5&' + params, { signal: ctl.signal, referrerPolicy: 'no-referrer' });
+    const r = await fetch('https://openlibrary.org/search.json?fields=title,author_name,cover_i,first_publish_year,number_of_pages_median&limit=5&' + params, { signal: ctl.signal, referrerPolicy: 'no-referrer' });
     if (r.status === 429 || r.status === 503) { const e = new Error('slow'); e.slow = true; throw e; }
     if (!r.ok) throw new Error('http ' + r.status);
     return (await r.json()).docs || [];
+  } finally { clearTimeout(to); }
+}
+const yearOfDoc = d => { const y = d && d.first_publish_year; return y >= 1000 && y <= 2100 ? y : 0; };
+const pagesOfDoc = d => { const n = d && d.number_of_pages_median; return n >= 1 && n <= 99999 ? n : 0; };
+// The exact page count of her edition, from its ISBN record. The search
+// median is the fallback when there is no ISBN or the record has no count.
+async function olEditionPages(isbn) {
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 8000);
+  try {
+    const r = await fetch('https://openlibrary.org/isbn/' + isbn + '.json', { signal: ctl.signal, referrerPolicy: 'no-referrer' });
+    if (r.status === 429 || r.status === 503) { const e = new Error('slow'); e.slow = true; throw e; }
+    if (!r.ok) return 0;
+    const n = (await r.json()).number_of_pages;
+    return n >= 1 && n <= 99999 ? n : 0;
   } finally { clearTimeout(to); }
 }
 async function findCover(b) {
   const isbn = isbnOf(b);
   if (isbn) {
     const docs = await olSearch('isbn=' + isbn);
-    if (docs.length) return (docs.find(x => x.cover_i) || {}).cover_i || 0;
+    if (docs.length) {
+      const d = docs.find(x => x.cover_i) || docs[0];
+      let pages = 0;
+      if (!b.totalPages || b.estPages) { try { pages = await olEditionPages(isbn); } catch (e) { if (e && e.slow) throw e; } }
+      return { cover: d.cover_i || 0, year: yearOfDoc(d), pages: pages || pagesOfDoc(d) };
+    }
     await sleep(800);
   }
   const want = normT(b.title), first = String(b.authors || '').split(/,|;|&| and /)[0].trim();
-  if (want.length < 3) return 0;
+  if (want.length < 3) return { cover: 0, year: 0, pages: 0 };
   const docs = await olSearch('title=' + encodeURIComponent(b.title) + (first ? '&author=' + encodeURIComponent(first) : ''));
   const toks = normT(first).split(' ').filter(w => w.length >= 3);
   const d = docs.find(x => {
-    if (!x.cover_i) return false;
     const t = normT(x.title), a = normT((x.author_name || []).join(' '));
     const same = t === want || (Math.min(t.length, want.length) >= 4 && (t.startsWith(want) || want.startsWith(t)));
     return same && (!toks.length || toks.some(w => a.includes(w)));
   });
-  return d ? d.cover_i : 0;
+  return d ? { cover: d.cover_i || 0, year: yearOfDoc(d), pages: pagesOfDoc(d) } : { cover: 0, year: 0, pages: 0 };
+}
+// When an estimated page count is replaced by a real one, stretch the
+// estimated sessions to match, so a finished book stays finished.
+function rescaleEstimated(b, oldTotal, newTotal) {
+  const sess = data.sessions.filter(x => x.bookId === b.id && x.estimated);
+  if (!sess.length || !oldTotal) return;
+  let acc = 0;
+  sess.forEach((x, i) => {
+    if (i === sess.length - 1) x.pages = Math.max(1, newTotal - acc);
+    else { x.pages = Math.max(1, Math.round(x.pages * newTotal / oldTotal)); acc += x.pages; }
+    x.xp = x.pages;
+  });
 }
 async function runCovers() {
   if (coverRun) return;
   const list = coverTodo();
-  if (!list.length) return;
-  const r = coverRun = { done: 0, total: list.length, found: 0, miss: 0, stop: false };
+  const scan = seriesScanGroups();
+  if (!list.length && !scan.groups.length && !scan.lone.length) return;
+  const undo = [];
+  const local = applySeriesGroups(scan.groups, undo);
+  if (local.nb) save();
+  const r = coverRun = { done: 0, total: list.length + scan.lone.length, found: 0, years: 0, pages: 0, miss: 0, stop: false, serBooks: local.nb, serGroups: local.ng };
   let errs = 0, why = '';
   coverSummary = '';
   drawCovers();
   for (const b of list) {
     if (r.stop) break;
     try {
-      const id = await findCover(b);
+      const got = await findCover(b);
       errs = 0;
-      if (id && !b.cover) {
-        b.cover = 'https://covers.openlibrary.org/b/id/' + id + '-M.jpg';
+      let gained = false;
+      if (got.cover && !b.cover) {
+        b.cover = 'https://covers.openlibrary.org/b/id/' + got.cover + '-M.jpg';
         try { b.col = await coverAvg(b.cover); } catch (e) { /* the average colour is a bonus; some servers do not allow reading it */ }
-        save(); r.found++;
-      } else r.miss++;
+        r.found++; gained = true;
+      }
+      if (got.year && !b.year) { b.year = got.year; r.years++; gained = true; }
+      if (got.pages && (!b.totalPages || b.estPages)) {
+        const oldTotal = b.totalPages || 0;
+        b.totalPages = got.pages; delete b.estPages;
+        if (oldTotal && oldTotal !== got.pages) rescaleEstimated(b, oldTotal, got.pages);
+        r.pages++; gained = true;
+      }
+      if (gained) save(); else r.miss++;
     } catch (e) {
       if (e && e.slow) { why = 'slow'; break; }
       if (++errs >= 3) { why = 'offline'; break; }
@@ -2242,24 +2800,151 @@ async function runCovers() {
     r.done++; drawCovers();
     await sleep(800);
   }
+  if (!why && !r.stop) {
+    for (const cand of scan.lone) {
+      if (r.stop) break;
+      try {
+        if (await verifyLoneSeries(cand)) {
+          const got = applySeriesGroups([cand], undo);
+          r.serBooks += got.nb; r.serGroups += got.ng;
+          if (got.nb) save();
+        }
+      } catch (e) {
+        why = e.kind === 'slow' ? 'slow' : 'offline';
+        break;
+      }
+      r.done++; drawCovers();
+      await sleep(800);
+    }
+  }
   coverRun = null;
-  coverSummary = (r.found ? 'Found ' + r.found + (r.found === 1 ? ' cover.' : ' covers.') : 'No new covers found.')
-    + (r.miss ? ' ' + r.miss + (r.miss === 1 ? ' book' : ' books') + ' had no confident match.' : '')
+  serUndoList = undo.length ? undo : null;
+  const foundPart = (r.found || r.years || r.pages) ? 'Found ' + [r.found ? r.found + (r.found === 1 ? ' cover' : ' covers') : '', r.years ? r.years + (r.years === 1 ? ' publish year' : ' publish years') : '', r.pages ? r.pages + (r.pages === 1 ? ' page count' : ' page counts') : ''].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' and $1') + '.' : '';
+  const serPart = r.serBooks ? 'Tagged ' + r.serBooks + (r.serBooks === 1 ? ' book' : ' books') + ' in ' + r.serGroups + (r.serGroups === 1 ? ' series.' : ' series.') : '';
+  coverSummary = [foundPart, serPart].filter(Boolean).join(' ') || 'Nothing new found.';
+  coverSummary += (r.miss ? ' ' + r.miss + (r.miss === 1 ? ' book' : ' books') + ' had no confident match.' : '')
     + (why === 'slow' ? ' Open Library asked us to slow down, so try again in a few minutes.' : why === 'offline' ? ' Open Library could not be reached. Try again later.' : r.stop ? ' Stopped.' : '');
   drawCovers();
 }
 function coverCardHtml() {
-  const r = coverRun, todo = coverTodo().length;
+  const r = coverRun, todo = coverTodo().length, serTodo = seriesCandidateCount();
   let body;
-  if (r) body = `<p class="by">Searching\u2026 ${r.done} of ${r.total}. Found ${r.found} so far.</p><div class="cvbar"><i style="width:${Math.round(r.done / r.total * 100)}%"></i></div><div style="margin-top:.6rem"><button class="ghost" id="cv-stop">Stop</button></div>`;
-  else body = (coverSummary ? `<p class="by">${esc(coverSummary)}</p>` : '') + (todo ? `<p class="by">${todo} imported ${todo === 1 ? 'book has' : 'books have'} no cover yet.</p><div style="margin-top:.6rem"><button class="ghost" id="cv-go">Find covers</button></div>` : '<p class="by">No imported books are waiting for a cover.</p>');
-  return `<p class="by">Looks up covers for your imported books on Open Library. Only titles, authors and ISBNs are sent, never your notes or reading.</p>${body}`;
+  if (r) body = `<p class="by">Searching\u2026 ${r.done} of ${r.total}. Found ${r.found + r.years + r.pages + r.serBooks} so far.</p><div class="cvbar"><i style="width:${r.total ? Math.round(r.done / r.total * 100) : 100}%"></i></div><div style="margin-top:.6rem"><button class="ghost" data-cvstop>Stop</button></div>`;
+  else {
+    body = coverSummary ? `<p class="by">${esc(coverSummary)}${serUndoList ? ' <button class="link" data-serundo>Undo series tags</button>' : ''}</p>` : '';
+    const lines = [];
+    if (todo) lines.push(`${todo} imported ${todo === 1 ? 'book is' : 'books are'} missing a cover, a publish year or a page count.`);
+    if (serTodo) lines.push(`${serTodo} ${serTodo === 1 ? 'book looks' : 'books look'} like part of a series.`);
+    body += lines.length ? lines.map(t => `<p class="by">${t}</p>`).join('') + '<div style="margin-top:.6rem"><button class="ghost" data-cvgo>Find details</button></div>' : '<p class="by">Every imported book has a cover, a publish year and a page count, and no new series were found.</p>';
+  }
+  return `<p class="by">Looks up covers, publish years and page counts for your imported books on Open Library, and tags series it finds. Page counts already in your file are kept. Only titles, authors and ISBNs are sent, never your notes or reading.</p>${body}`;
 }
-function drawCovers() { const el = document.getElementById('cvcard'); if (el) { el.innerHTML = coverCardHtml(); wireCovers(); } }
+function drawCovers() {
+  const el = document.getElementById('cvcard'); if (el) el.innerHTML = coverCardHtml();
+  const f = document.getElementById('impfind'); if (f) f.innerHTML = coverCardHtml();
+  wireCovers();
+}
 function wireCovers() {
-  const g = document.getElementById('cv-go'), s = document.getElementById('cv-stop');
-  if (g) g.onclick = runCovers;
-  if (s) s.onclick = () => { if (coverRun) coverRun.stop = true; s.disabled = true; };
+  document.querySelectorAll('[data-cvgo]').forEach(g => g.onclick = runCovers);
+  document.querySelectorAll('[data-cvstop]').forEach(s => s.onclick = () => { if (coverRun) coverRun.stop = true; s.disabled = true; });
+  document.querySelectorAll('[data-serundo]').forEach(un => un.onclick = () => {
+    (serUndoList || []).forEach(u => {
+      const b = data.books.find(x => x.id === u.id);
+      if (!b) return;
+      if (u.series) b.series = u.series; else delete b.series;
+      if (u.seriesN != null) b.seriesN = u.seriesN; else delete b.seriesN;
+    });
+    serUndoList = null; save();
+    coverSummary = 'Series tags undone.';
+    drawCovers(); say('Series tags undone');
+  });
+}
+
+// Series finder: one button checks every untagged book for series signals —
+// "(Series, #n)" in the title, "Nightmare Book 1" style numbering, or a
+// shared name before a colon. Groups are shown for review before anything
+// is tagged, titles are never changed, and a lone "Book 1" is not enough
+// evidence on its own (it needs a sibling, or an existing series to join).
+let serTidySummary = '', serScan = null;
+const authorKey = b => normT(String(b.authors || '').split(/,|;|&| and /)[0]);
+function seriesScanGroups() {
+  const existing = new Map();
+  allSeriesNames().forEach(n => existing.set(normT(n), { name: n, authors: new Set(seriesBooks(n).map(authorKey)) }));
+  const groups = new Map();
+  const add = (name, b, n, safe) => {
+    const nk = normT(name);
+    const key = safe ? nk + '|*' : nk + '|' + authorKey(b);
+    if (!groups.has(key)) groups.set(key, { name: (existing.get(nk) || {}).name || name, nk, safe, books: [] });
+    const g = groups.get(key);
+    g.books.push({ id: b.id, title: b.title, n });
+    if (safe) g.safe = true;
+  };
+  data.books.filter(b => !b.series).forEach(b => {
+    const ps = parseSeriesTitle(b.title);
+    if (ps) return add(ps.series, b, ps.n, true);
+    const sug = suggestSeries(b);
+    if (sug) return add(sug.series, b, sug.n, false);
+    const m = String(b.title || '').match(/^(.{3,}?):\s+\S/);
+    if (m) add(m[1].trim(), b, null, false);
+  });
+  // Fold stem groups into a same-named safe group, then keep only groups
+  // with real evidence: an explicit "(Series, #n)", two or more siblings,
+  // or a match with a series already in the library (same author).
+  const safeByName = new Map([...groups.values()].filter(g => g.safe).map(g => [g.nk, g]));
+  const out = [];
+  groups.forEach(g => {
+    if (!g.safe && safeByName.has(g.nk)) { safeByName.get(g.nk).books.push(...g.books); return; }
+    const ex = existing.get(g.nk);
+    const joinsExisting = ex && g.books.some(x => ex.authors.has(authorKey(data.books.find(b => b.id === x.id))));
+    if (g.safe || g.books.length >= 2 || joinsExisting) out.push(g);
+  });
+  out.forEach(g => g.books.sort((x, y) => (x.n ?? 999) - (y.n ?? 999) || x.title.localeCompare(y.title)));
+  const qualified = new Set(out.map(g => g.nk + '|' + g.books.map(x => x.id).join(',')));
+  const lone = [...groups.values()].filter(g => !g.safe && !out.includes(g) && !safeByName.has(g.nk))
+    .map(g => ({ name: g.name, nk: g.nk, author: (data.books.find(b => b.id === g.books[0].id) || {}).authors || '', books: g.books }));
+  return { groups: out.sort((a, b) => a.name.localeCompare(b.name)), lone };
+}
+// Series tagging rides along with the details run below: titles that prove
+// a series are tagged at once, then lone candidates ("Nightmare Book 1"
+// with no sibling logged) are verified on Open Library — tagged only when
+// Open Library shows more books in that series by that author.
+let serUndoList = null;
+const seriesCandidateCount = () => { const { groups, lone } = seriesScanGroups(); return groups.reduce((a, g) => a + g.books.length, 0) + lone.reduce((a, g) => a + g.books.length, 0); };
+function applySeriesGroups(groups, undo) {
+  let nb = 0, ng = 0;
+  groups.forEach(g => {
+    let n = 0;
+    g.books.forEach(xb => {
+      const b = data.books.find(y => y.id === xb.id);
+      if (!b || b.series) return;
+      undo.push({ id: b.id, series: b.series || '', seriesN: b.seriesN ?? null });
+      b.series = g.name;
+      if (xb.n != null) b.seriesN = xb.n;
+      n++;
+    });
+    if (n) { nb += n; ng++; }
+  });
+  return { nb, ng };
+}
+async function verifyLoneSeries(cand) {
+  const q = cand.name + (cand.author ? ' ' + String(cand.author).split(/,|;|&| and /)[0].trim() : '');
+  let docs;
+  try { docs = await csFetch(q); }
+  catch (e) {
+    if (e.kind === 'slow' || (e.kind === 'http' && e.status < 500)) throw e;
+    await sleep(800);
+    docs = await csFetch(q);
+  }
+  const atoks = normT(cand.author).split(' ').filter(w => w.length >= 3);
+  const seen = new Set();
+  docs.forEach(d => {
+    const t = normT(d.title), a = normT((d.author_name || []).join(' ')), k = titleKey(d.title);
+    if (!t || seen.has(k)) return;
+    const authorOk = !atoks.length || atoks.some(w => a.includes(w));
+    const titleOk = t.includes(cand.nk) || cand.nk.split(' ').filter(w => w.length >= 4).some(w => t.includes(w));
+    if (authorOk && titleOk) seen.add(k);
+  });
+  return seen.size >= 2;
 }
 
 const WX = {
@@ -2329,7 +3014,7 @@ function windowHtml() {
   const name = wx === 'clear' ? (phase === 'night' ? 'Clear night' : 'Clear') : wx[0].toUpperCase() + wx.slice(1);
   return `<div class="winwrap"><div class="winbox"><div class="win" role="img" aria-label="Window: ${name}, ${season}, Germany">${windowSvg()}${fwCanvasHtml()}</div><div class="blindwrap" id="blindw"><div class="blind ${data.blind ? 'down' : ''}"></div></div>${plantHtml()}</div><span class="sill"></span></div>`;
 }
-// ---- New Year fireworks (0.75alpha) ----
+// ---- New Year fireworks (0.75alpha23) ----
 // Fireworks outside the window, 31 Dec 2026 – 2 Jan 2027, only when it's
 // dark — the same isNight() the room uses (19:00–06:00 local time), so the
 // fireworks agree with the lamp and the night sky. A lightweight canvas
@@ -3573,11 +4258,11 @@ function renderAwards() {
     return;
   }
   const cur = data.plant.type || 'blossom', nxt = data.plant.next;
-  app.innerHTML = `<h1>Progress</h1>${seg}<p class="by">A new seed unlocks with each reader tier. Tap an unlocked seed to plant it after your next harvest.</p><div class="seeds" style="margin-top:.75rem">${PLANTS.map(p => {
+  app.innerHTML = `<h1>Progress</h1>${seg}${previewHtml()}<p class="by" style="margin-top:1.3rem">A new seed unlocks with each reader tier. Tap an unlocked seed to plant it after your next harvest.</p><div class="seeds" style="margin-top:.75rem">${PLANTS.map(p => {
     const un = isUnlocked(p), cnt = data.plant.harvested.filter(h => h.type === p.id).length;
     const sub = !un ? 'Unlocks at ' + TIERS[p.tier][1] : cur === p.id ? 'Growing now' : nxt === p.id ? 'Planted next' : cnt ? 'Harvested ' + cnt : 'Not harvested yet';
     return `<button class="seed ${un ? '' : 'locked'} ${cnt ? 'got' : ''}" ${un ? `data-seed="${p.id}"` : 'disabled'}>${plantSvg(10, p.id)}<b>${un ? p.name : '???'}</b><small>${sub}</small></button>`;
-  }).join('')}</div>${previewHtml()}${cosHtml()}${decorHtml()}`;
+  }).join('')}</div>${cosHtml()}${decorHtml()}`;
   pvFit();
 }
 app.addEventListener('click', e => {
@@ -3684,7 +4369,7 @@ function parseCSV(text) {
   if (f !== '' || row.length) { row.push(f); rows.push(row); }
   return rows.filter(r => r.some(x => x.trim() !== ''));
 }
-const IMP_ALIASES = { title: ['title'], authors: ['authors', 'author'], isbn: ['isbn/uid', 'isbn13', 'isbn'], format: ['format', 'binding'], status: ['read status', 'exclusive shelf'], added: ['date added'], range: ['dates read'], date: ['date read', 'last date read'], rating: ['star rating', 'my rating'], pages: ['number of pages'] };
+const IMP_ALIASES = { title: ['title'], authors: ['authors', 'author'], isbn: ['isbn/uid', 'isbn13', 'isbn'], format: ['format', 'binding'], status: ['read status', 'exclusive shelf'], added: ['date added'], range: ['dates read'], date: ['date read', 'last date read'], rating: ['star rating', 'my rating'], pages: ['number of pages'], year: ['original publication year', 'year published'] };
 function buildImport(rows) {
   const head = rows[0].map(h => h.trim().toLowerCase()), ix = {};
   Object.keys(IMP_ALIASES).forEach(k => { ix[k] = -1; for (const a of IMP_ALIASES[k]) { const i = head.indexOf(a); if (i >= 0) { ix[k] = i; break; } } });
@@ -3698,10 +4383,11 @@ function buildImport(rows) {
     const ds = (get(r, 'range').match(/\d{4}[\/-]\d{1,2}[\/-]\d{1,2}/g) || []).map(iso), one = iso(get(r, 'date'));
     const start = ds[0] || one, end = ds[1] || ds[0] || one;
     const isbn = get(r, 'isbn').replace(/[^0-9Xx]/g, '').toUpperCase(), pg = parseInt(get(r, 'pages'), 10);
-    return { title, authors: get(r, 'authors'), isbn: isbn.length === 10 || isbn.length === 13 ? isbn : '', format: fmt[get(r, 'format').toLowerCase()] || 'print', status: st[get(r, 'status').toLowerCase()] || (end ? 'finished' : 'to-read'), start, end, added: iso(get(r, 'added')), rating: parseFloat(get(r, 'rating')) || 0, pages: pg > 0 ? pg : 0 };
+    const ps = parseSeriesTitle(title), yr = parseInt(get(r, 'year'), 10);
+    return { title, series: ps ? ps.series : '', seriesN: ps ? ps.n : null, year: yr >= 1000 && yr <= 2100 ? yr : 0, authors: get(r, 'authors'), isbn: isbn.length === 10 || isbn.length === 13 ? isbn : '', format: fmt[get(r, 'format').toLowerCase()] || 'print', status: st[get(r, 'status').toLowerCase()] || (end ? 'finished' : 'to-read'), start, end, added: iso(get(r, 'added')), rating: parseFloat(get(r, 'rating')) || 0, pages: pg > 0 ? pg : 0 };
   }).filter(Boolean);
   const key = (t, a) => (t + '|' + a).toLowerCase();
-  const have = new Set(data.books.map(b => key(b.title, b.authors))), haveI = new Set(data.books.filter(b => b.isbn).map(b => b.isbn));
+  const have = new Set(data.books.map(b => key((parseSeriesTitle(b.title) || {}).title || b.title, b.authors))), haveI = new Set(data.books.filter(b => b.isbn).map(b => b.isbn));
   // Duplicates inside this one file count too: the sets above only know the
   // library as it was before the import, so the same row twice in one CSV
   // used to create two identical books (and the Rewind could then pick the
@@ -3714,6 +4400,7 @@ function buildImport(rows) {
   return { items };
 }
 let pendingImport = null;
+let impDone = null;
 function loadImportFile(file) {
   const r = new FileReader();
   r.onload = () => { try { pendingImport = buildImport(parseCSV(String(r.result))); if (!pendingImport.items.length) throw new Error('empty'); } catch (e) { pendingImport = null; setNote = 'Could not read books from that file.'; } render(); };
@@ -3727,6 +4414,8 @@ function applyImport() {
     if (it.isbn) b.isbn = it.isbn;
     if (it.rating) b.rating = it.rating;
     if (it.pages) b.totalPages = it.pages;
+    if (it.series) { b.series = it.series; if (it.seriesN != null) b.seriesN = it.seriesN; }
+    if (it.year) b.year = it.year;
     const s0 = it.start || it.added;
     if (s0 && it.status !== 'to-read') b.startedAt = s0;
     if (it.status === 'finished' && it.end) b.finishedAt = it.end;
@@ -3739,10 +4428,14 @@ function applyImport() {
     }
     data.books.push(b); nb++;
   });
-  pendingImport = null; save(); go('home'); say('Imported ' + nb + (nb === 1 ? ' book' : ' books')); if (tourDue) { tourDue = false; startTour(); }
+  pendingImport = null; save();
+  if (tourDue) { tourDue = false; go('home'); say('Imported ' + nb + (nb === 1 ? ' book' : ' books')); startTour(); }
+  else if (nb > 0) { impDone = { n: nb, finding: false }; setPanel = 'im'; render(); say('Imported ' + nb + (nb === 1 ? ' book' : ' books')); }
+  else { go('home'); say('Imported ' + nb + (nb === 1 ? ' book' : ' books')); }
 }
 function undoImport() {
   if (!confirm('Remove every imported book and its sessions?')) return;
+  impDone = null;
   const ids = new Set(data.books.filter(b => b.imported).map(b => b.id));
   data.books = data.books.filter(b => !ids.has(b.id));
   data.sessions = data.sessions.filter(x => !ids.has(x.bookId) && !x.estimated);
@@ -3866,6 +4559,8 @@ function renderSettings() {
     </div>
     ` : '';
   const open = k => panel === k ? ' open' : '';
+  const msCount = msSummaryCount();
+  const msCountVal = msCount ? msCount + (msCount === 1 ? ' month' : ' months') : 'None yet';
   const hid = k => panel === k ? '' : ' hidden';
   app.innerHTML = `<h1>Settings</h1>${setNote ? `<p class="tpw" role="alert">${esc(setNote)}</p>` : ''}
     <p class="sec">Your reading</p>
@@ -3889,9 +4584,12 @@ function renderSettings() {
         <div style="margin-top:.6rem"><button class="ghost" id="im-pick">Choose CSV file</button></div>
         <input type="file" id="im-file" accept=".csv,text/csv" hidden>
         ${pendingImport ? (() => { const pi = pendingImport.items, fr = pi.filter(i => !i.dup), c = k => fr.filter(i => i.status === k).length; return `<div class="note"><p>${pi.length} books in the file: ${c('finished')} finished, ${c('reading')} reading, ${c('to-read')} to read, ${pi.length - fr.length} already in your library. ${fr.filter(i => !i.isbn).length} have no ISBN.</p><label class="check"><input type="checkbox" id="im-est-on" checked> Fill my calendar with estimated sessions</label><label class="goal">Estimated pages per book (used when the file has no page counts)<input id="im-ppb" type="number" min="20" value="250"></label><p class="by" style="margin:.5rem 0">Estimated sessions add reading days and pages, so your streaks, stats, and level will jump.</p><button class="primary" id="im-go">Import ${fr.length} books</button> <button class="link" id="im-cancel">Cancel</button></div>`; })() : ''}
+        ${impDone ? (impDone.finding
+          ? `<div class="note"><p>Imported ${impDone.n} ${impDone.n === 1 ? 'book' : 'books'}.</p><div id="impfind">${coverCardHtml()}</div><div style="margin-top:.6rem"><button class="primary" id="imp-done">Done</button></div></div>`
+          : (() => { const work = coverTodo().length + seriesCandidateCount(); return `<div class="note"><p>Imported ${impDone.n} ${impDone.n === 1 ? 'book' : 'books'}.</p>${work ? '<p>Find their covers, publish years, page counts and series on Open Library?</p><button class="primary" id="imp-find">Find details</button>' : '<button class="primary" id="imp-done">Done</button>'}</div>`; })()) : ''}
         ${data.books.some(b => b.imported) ? '<p class="by" style="margin-top:.8rem"><button class="link" id="im-est">Remove estimated sessions</button> <button class="link" id="im-undo">Undo import</button></p>' : ''}
       </div>
-      <div class="lrow${open('cv')}" data-panel="cv" role="button" tabindex="0"><div class="lab">Book covers</div><span class="val">Find missing covers</span><span class="chev">›</span></div>
+      <div class="lrow${open('cv')}" data-panel="cv" role="button" tabindex="0"><div class="lab">Book details</div><span class="val">Covers, years &amp; pages</span><span class="chev">›</span></div>
       <div class="subpanel" id="cvcard"${hid('cv')}>${coverCardHtml()}</div>
       <div class="lrow${open('bk')}" data-panel="bk" role="button" tabindex="0"><div class="lab">Backup</div><span class="val">${bkVal}</span><span class="chev">›</span></div>
       <div class="subpanel" id="bkpanel"${hid('bk')}>
@@ -3902,10 +4600,15 @@ function renderSettings() {
         ${pb ? `<div class="note"><p>Backup from ${esc((pendingBackup.savedAt || '').slice(0, 10))}: ${pb.books.length} books, ${pb.sessions.length} sessions, ${(pb.notes || []).length} notes. Loading it replaces what is on this device.</p><button class="primary" id="bk-apply">Replace my data</button> <button class="link" id="bk-cancel">Cancel</button></div>` : ''}
       </div>
     </div>
-    ${rwSec}<p class="sec">About</p>
+    ${rwSec}<p class="sec">Monthly summaries</p>
+    <div class="list">
+      <div class="lrow" id="ms-go" role="button" tabindex="0"><div class="lab">Browse by month</div><span class="val">${msCountVal}</span><span class="chev">›</span></div>
+    </div>
+    <p class="sec">About</p>
     <div class="list">
       <div class="lrow" id="tour-go" role="button" tabindex="0"><div class="lab">Welcome tour</div><span class="chev">›</span></div>
-      <div class="lrow"><div class="lab">Version</div><span class="val">0.75alpha</span></div>
+      <div class="lrow" id="pn-go" role="button" tabindex="0"><div class="lab">Patch notes</div><span class="val">What\u2019s new</span><span class="chev">›</span></div>
+      <div class="lrow"><div class="lab">Version</div><span class="val">0.80alpha</span></div>
     </div>
     <button class="link danger" id="clr">Erase all data</button>`;
   app.querySelectorAll('[data-t]').forEach(el => el.onclick = () => { data.settings.weeklyTarget = Number(el.dataset.t); save(); render(); });
@@ -3919,14 +4622,19 @@ function renderSettings() {
   document.getElementById('uj').onchange = e => { data.settings.useJournalQuotes = e.target.checked; save(); };
   document.getElementById('fws').onchange = e => { data.settings.fwSound = e.target.checked; save(); };
   const tg = document.getElementById('tour-go'); tg.onclick = startTour;
+  const pnGo = document.getElementById('pn-go'); if (pnGo) { pnGo.onclick = openPatchNotes; pnGo.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPatchNotes(); } }; }
   tg.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); startTour(); } };
   app.querySelectorAll('[data-rw-year]').forEach(el => { const open = () => openRewind(Number(el.dataset.rwYear)); el.onclick = open; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } }; });
+  const msg = document.getElementById('ms-go');
+  if (msg) { const openCal = () => openMonthlyCalendar(new Date().getFullYear()); msg.onclick = openCal; msg.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCal(); } }; }
   wireWx();
   wireCovers();
   document.getElementById('im-pick').onclick = () => document.getElementById('im-file').click();
   document.getElementById('im-file').onchange = e => { const f = e.target.files[0]; if (f) loadImportFile(f); };
   const ig = document.getElementById('im-go'); if (ig) ig.onclick = applyImport;
   const ic = document.getElementById('im-cancel'); if (ic) ic.onclick = () => { pendingImport = null; setPanel = null; render(); };
+  const ifd = document.getElementById('imp-find'); if (ifd) ifd.onclick = () => { impDone.finding = true; render(); runCovers(); };
+  const idn = document.getElementById('imp-done'); if (idn) idn.onclick = () => { impDone = null; setPanel = null; go('home'); };
   const iu = document.getElementById('im-undo'); if (iu) iu.onclick = undoImport;
   const ie = document.getElementById('im-est'); if (ie) ie.onclick = removeEstimated;
   document.getElementById('bk-save').onclick = saveBackup;
@@ -3961,6 +4669,16 @@ window.addEventListener('pageshow', e => { if (e.persisted) refreshIfStale(); })
 window.addEventListener('focus', refreshIfStale);
 // Safari ignores user-scalable=no, so block pinch zoom at the gesture level too.
 document.addEventListener('gesturestart', e => e.preventDefault());
+// While the on-screen keyboard is up, the fixed bottom nav would ride up
+// with it and cover the content (the Save button, on the timer's finish
+// screen). Slide it away while typing, bring it back after.
+const coarsePointer = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
+const kbCheck = () => {
+  const a = document.activeElement;
+  document.body.classList.toggle('kb', coarsePointer && !!a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable));
+};
+document.addEventListener('focusin', kbCheck);
+document.addEventListener('focusout', () => setTimeout(kbCheck, 0));
 setInterval(() => { if (!document.hidden) { refreshIfStale(); loadLiveWx(); } }, 60000);
 
 // Pause looping animations while the app is hidden or in the background (see html.bg in the style block)
@@ -4036,7 +4754,7 @@ function placeTour() {
   card.innerHTML = `<h2>${s.t}</h2><p>${s.d}</p><div class="tour-foot"><span>${trStep + 1} of ${TOUR.length} · Tap anywhere to ${last ? 'finish' : 'continue'}</span>${last ? '' : '<button class="link" id="tour-skip">Skip</button>'}</div>`;
   card.style.bottom = (window.innerHeight - r.top + p + 12) + 'px';
 }
-function endTour() { trStep = -1; document.getElementById('tour').hidden = true; data.toured = true; save(); go('home'); }
+function endTour() { trStep = -1; document.getElementById('tour').hidden = true; data.toured = true; save(); go('home'); setTimeout(maybeMonthlyPopup, 600); }
 document.getElementById('tour').addEventListener('click', e => {
   if (trStep < 0) return;
   if (e.target.closest('#tour-skip')) return endTour();
@@ -4057,7 +4775,8 @@ function backAction() {
   if (sumShow) return () => { sumShow = null; pendingCeleb = null; stopConfetti(); render(); };
   if (sheetOpen) return () => { sheetOpen = false; render(); };
   if (view === 'add') return addStep === 'find' ? () => go('library') : () => { addStep = 'find'; render(); };
-  if (view === 'book') return () => go(bookFrom === 'calendar' ? 'calendar' : 'library');
+  if (view === 'series') return () => seriesFrom ? go('book', seriesFrom) : go('library');
+  if (view === 'book') return () => { if (bookFrom === 'calendar') return go('calendar'); if (bookFrom === 'series') { const bk = data.books.find(x => x.id === openId); return bk && bk.series ? go('series', bk.series) : go('library'); } return go('library'); };
   if (view === 'calendar' || view === 'timer' || view === 'library' || view === 'awards' || view === 'settings') return () => go('home');
   return null;
 }
@@ -4098,7 +4817,7 @@ document.addEventListener('keydown', e => {
   const a = backAction(); if (a) a();
 });
 
-// ---- Rewind: year in review (0.75alpha) ----
+// ---- Rewind: year in review (0.75alpha23) ----
 // A Spotify-Wrapped-style full-screen story event, fanciful on purpose — a
 // deliberate departure from the cosy palette for this one feature.
 // 0.70alpha22 fix (Alson: the top-book cover STILL showed as an empty flat
@@ -4510,6 +5229,817 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'ArrowLeft') { e.preventDefault(); rwBack(); }
 });
 
+// ---- Patch notes ----
+const PATCH_NOTES = [
+  { date: '2026-12-07', version: '0.80alpha', notes: [
+    'Monthly summaries are here: on the first launch of each month, a card sums up last month — hours read, reading days, books finished, pages. Share it as an image, or browse past months under Settings \u2192 Monthly summaries.',
+    'The monthly card has fairy lights (tap the middle light to switch paper, the second for confetti, the far-right for balloons), a window that changes with the seasons — tap it, an owl may visit — and a shelf with your most-read book front and centre.',
+    'Series support: books can belong to a series, with a series page and a way to find the rest of the series.',
+    'Adding a cover? Search Open Library for one instead of uploading. \u201cFind details\u201d in Settings now finds covers, publish years, page counts and series together.',
+    'After each session, books show \u201cAbout N more days at your pace.\u201d The home calendar shows your reading-day streak.',
+    'Stopping a timer puts the cursor straight into the pages field, and the menu slides away while you type.',
+    'Patch notes live in Settings from now on (this page).',
+  ] },
+  { date: '2026-12-07', version: '0.75alpha23', notes: [
+    'Monthly summary card redesigned: fairy lights across the top — tap the middle light to switch between cream and dark brown paper, the second light for confetti, the far-right light for balloons.',
+    'The window now changes with the seasons (snow, blossom, fireflies, falling leaves\u2026). Tap the window — an owl may visit.',
+    'Your month\u2019s books now stand on one shelf: your most-read book front and centre, ribbons on books you are still reading. Quiet months show every cover.',
+    'Patch notes added to Settings (this page).',
+  ] },
+  { date: '2026-12-07', version: '0.75alpha19\u201322', notes: [
+    'After each session, books show an estimate: \u201cAbout N more days at your pace.\u201d',
+    'The home calendar now shows your reading-day streak and the share of days read this month.',
+    'Monthly summaries count hours read, and show the covers of every book read that month.',
+    'The decor preview in Progress stays pinned while you scroll.',
+  ] },
+  { date: '2026-12-06', version: '0.75alpha15\u201318', notes: [
+    'After importing a CSV, Everquinn now offers to find covers, years, page counts and series right away.',
+    'Stopping a timer puts the cursor straight into the pages field, keyboard ready.',
+    'The bottom menu slides away while you type, so it never covers the Save button.',
+  ] },
+  { date: '2026-12-06', version: '0.75alpha6\u201314', notes: [
+    'Series support: books can belong to a series, with a series page showing every book, your progress, and what is next up.',
+    '\u201cFind more in this series\u201d looks up the rest of a series on Open Library.',
+    'One \u201cFind details\u201d button now finds covers, publish years, page counts and series tags together — page counts are exact when your file has an ISBN.',
+  ] },
+  { date: '2026-12-06', version: '0.75alpha2\u20135', notes: [
+    'Adding a cover? You can now search Open Library for one instead of uploading your own image.',
+  ] },
+  { date: '2026-12-06', version: '0.75alpha1', notes: [
+    'Monthly summaries: on the first launch of each month, a card sums up last month — hours, reading days, books, pages. Share it as an image, or browse past months in Settings.',
+  ] },
+  { date: '2026-12-06', version: '0.75alpha', notes: [
+    'Rewind: a year-in-review story for 2026, opening on 1 January and living in Settings afterwards.',
+    'New Year fireworks in the home window from 31 Dec to 2 Jan, with gentle sounds (can be muted in Settings).',
+    'Yearly-goal celebrations at 5%, 10%, 25%, 50%, 75% and a big one at 100%.',
+    'XP and levels, with an XP log showing where your points came from.',
+    'Brag-ables: playful all-time stats in Progress.',
+    'Finished books group by year in the Library; shelf counts show in full.',
+    'Tap the plant pot to see its growth stage.',
+    'Decor preview now shows each item on its own; the Classic wallpaper has a pattern.',
+  ] },
+];
+let pnState = null;
+function pnOverlay() {
+  let bg = document.getElementById('pnbg');
+  if (!bg) {
+    bg = document.createElement('div');
+    bg.className = 'sheetbg'; bg.id = 'pnbg'; bg.hidden = true;
+    bg.innerHTML = '<div class="sheet" role="dialog" aria-label="Patch notes" id="pnsheet"></div>';
+    document.body.appendChild(bg);
+    bg.addEventListener('click', e => { if (e.target === bg) closePatchNotes(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && pnState) closePatchNotes(); });
+  }
+  return bg;
+}
+function closePatchNotes() { const bg = document.getElementById('pnbg'); if (bg) bg.hidden = true; pnState = null; }
+function openPatchNotes() {
+  pnState = true;
+  const bg = pnOverlay();
+  const fmt = d => { const [y, m, dd] = d.split('-').map(Number); return dd + ' ' + MS_SHORT[m - 1] + ' ' + y; };
+  document.getElementById('pnsheet').innerHTML = `
+    <div class="sh"><h3>Patch notes</h3><button class="x" id="pnx" aria-label="Close">&times;</button></div>
+    <p class="by">What changed in Everquinn, newest first. Tap a date to expand it.</p>
+    ${PATCH_NOTES.map((e, i) => `<details class="pnd"${i === 0 ? ' open' : ''}><summary><span>${fmt(e.date)}</span><span class="pnv">v${e.version}</span></summary><ul>${e.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></details>`).join('')}
+    <div class="msbtns"><button class="ghost" id="pnclose">Close</button></div>`;
+  bg.hidden = false;
+  document.getElementById('pnx').onclick = closePatchNotes;
+  document.getElementById('pnclose').onclick = closePatchNotes;
+}
+window.patchNotesOpen = openPatchNotes;
+
+// ---- Monthly summaries (0.75alpha23) ----
+// On the first launch of a new month, last month's reading gets a summary
+// card (sessions, reading days, books finished, pages, pages/day, pages vs
+// the month before). The card can be shared as an image. Past months live
+// in Settings behind a year calendar. Stats are worked out from sessions
+// when viewed, the same way Rewind does it; monthlySeen only records which
+// months have already had their first-launch moment.
+const MS_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const MS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const msKey = (y, m) => y + '-' + String(m + 1).padStart(2, '0');
+const msCurKey = () => { const n = new Date(); return msKey(n.getFullYear(), n.getMonth()); };
+const msPrevKeyOf = (y, m) => { const d = new Date(y, m - 1, 1); return msKey(d.getFullYear(), d.getMonth()); };
+function computeMonthly(key) {
+  const y = Number(key.slice(0, 4)), m = Number(key.slice(5, 7)) - 1;
+  const sess = data.sessions.filter(x => (x.date || '').startsWith(key));
+  const days = new Set(sess.map(x => x.date));
+  const pages = sess.reduce((a, x) => a + (Number(x.pages) || 0), 0);
+  const byDay = {};
+  sess.forEach(x => { byDay[x.date] = (byDay[x.date] || 0) + (Number(x.pages) || 0); });
+  let best = null;
+  Object.keys(byDay).forEach(d => { if (!best || byDay[d] > best.pages || (byDay[d] === best.pages && d > best.date)) best = { date: d, pages: byDay[d] }; });
+  const finished = data.books.filter(b => (b.finishedAt || '').startsWith(key)).sort((a, b) => (a.finishedAt || '') < (b.finishedAt || '') ? -1 : 1);
+  const minutes = Math.round(sess.reduce((a, x) => a + (Number(x.durationSec) || 0), 0) / 60);
+  const byBook = {};
+  sess.forEach(x => { byBook[x.bookId] = (byBook[x.bookId] || 0) + (Number(x.pages) || 0); });
+  const finIds = new Set(finished.map(b => b.id));
+  const shelf = [...new Set([...Object.keys(byBook).map(Number), ...finIds])]
+    .map(id => data.books.find(b => b.id === id)).filter(Boolean)
+    .map(b => ({ b, pages: byBook[b.id] || 0, finished: finIds.has(b.id) }))
+    .sort((a, c) => c.pages - a.pages || String(a.b.title || '').localeCompare(String(c.b.title || '')));
+  const dim = new Date(y, m + 1, 0).getDate();
+  const prevKey = msPrevKeyOf(y, m);
+  const prevPages = data.sessions.filter(x => (x.date || '').startsWith(prevKey)).reduce((a, x) => a + (Number(x.pages) || 0), 0);
+  const pct = prevPages > 0 ? Math.round((pages - prevPages) / prevPages * 100) : null;
+  return { key, y, m, sessions: sess.length, days: days.size, pages, minutes, books: finished.length, titles: finished.map(b => b.title), shelf, avg: pages / dim, avgDay: days.size ? pages / days.size : 0, best, prevPages, pct, has: sess.length > 0 };
+}
+const msDayLabel = d => Number(d.slice(8, 10)) + ' ' + MS_SHORT[Number(d.slice(5, 7)) - 1];
+const msHours = st => st.minutes >= 60 ? { v: (Math.round(st.minutes / 6) / 10).toString().replace(/\.0$/, ''), l: 'hours read' } : { v: String(st.minutes), l: st.minutes === 1 ? 'minute read' : 'minutes read' };
+const msClosing = st => st.books >= 3 ? 'A shelf well filled.' : st.pages >= 1500 ? 'A deep-reading month.' : st.days >= 20 ? 'Almost every day, a few pages.' : st.pct > 0 ? 'More pages than last month.' : 'Every page counts.';
+function msHash(str) { let h = 2166136261; for (const c of str) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function msRng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const MS_WINM = [
+  { sky: ['#1d2a4a', '#31456e', '#5a6f96'], cel: 'fullmoon', fall: 'snow', sill: 'evergreen', branch: 'snowy' },
+  { sky: ['#3a3f5e', '#6e5a6e', '#b08a7a'], cel: 'crescent', fall: 'snow', sill: 'snowdrop', branch: 'bare' },
+  { sky: ['#7fa8c9', '#b8cfe0', '#f2d8c9'], cel: 'sunlow', fall: 'petals', sill: 'sprout', branch: 'blossom' },
+  { sky: ['#5a708c', '#8296ad', '#b9c4c4'], cel: 'none', fall: 'rain', sill: 'tulip', branch: 'leafy' },
+  { sky: ['#8fb8d8', '#cfe3d8', '#f7e3ae'], cel: 'sun', fall: 'petals', sill: 'daisies', branch: 'blossom' },
+  { sky: ['#2e5a6e', '#4a8a7a', '#e8b96a'], cel: 'sunlow', fall: 'fireflies', sill: 'leafy', branch: 'leafy' },
+  { sky: ['#16264a', '#24386a', '#3a4a7a'], cel: 'fullmoon', fall: 'fireflies', sill: 'leafy', branch: 'leafy' },
+  { sky: ['#4a3a6e', '#9a5a6e', '#e89a5a'], cel: 'shooting', fall: 'fireflies', sill: 'sunflower', branch: 'leafy' },
+  { sky: ['#7a8a5a', '#c9a85a', '#f2d8a8'], cel: 'sunlow', fall: 'leaves', sill: 'grass', branch: 'turning' },
+  { sky: ['#5a3a4a', '#a85a3a', '#e88a4a'], cel: 'crescent', fall: 'leaves', sill: 'pumpkin', branch: 'turning' },
+  { sky: ['#3a3f52', '#6e5a52', '#b08a5a'], cel: 'crescent', fall: 'leaves', sill: 'evergreen', branch: 'bare' },
+  { sky: ['#1a2440', '#2e3a5c', '#54688c'], cel: 'fullmoon', fall: 'snow', sill: 'lantern', branch: 'pine' },
+];
+function msSillItem(kind) {
+  const pot = '<path d="M67 70h9l-1.2 7h-6.6z" fill="#b0623a"/><rect x="66.2" y="68.2" width="10.6" height="2.4" rx="1" fill="#96502e"/>';
+  switch (kind) {
+    case 'evergreen': return pot + '<path d="M71.5 52l4.5 8h-9zM71.5 57l5.5 9h-11z" fill="#3f6038"/>';
+    case 'snowdrop': return pot + '<path d="M71 68q0-7-3-9M72.5 68q.5-8 3-10" stroke="#5f7a3a" stroke-width="1.4" fill="none"/><path d="M68 59q-1.6 3 0 4.6q1.6-1.6 0-4.6zM75.5 58q-1.6 3 0 4.6q1.6-1.6 0-4.6z" fill="#f4f7ee"/>';
+    case 'sprout': return pot + '<path d="M71.5 68v-6" stroke="#5f7a3a" stroke-width="1.4"/><path d="M71.5 62q-5-1-6-5q4 0 6 3zM71.5 62q5-1 6-5q-4 0-6 3z" fill="#6b8f47"/>';
+    case 'tulip': return pot + '<path d="M71.5 68V58" stroke="#5f7a3a" stroke-width="1.4"/><path d="M68.5 52q0 6 3 6q3 0 3-6l-1.8 2-1.2-2.4-1.2 2.4z" fill="#c24a4a"/>';
+    case 'daisies': return pot + '<path d="M69 68q-1-6-3-8M73 68q1-7 3-9" stroke="#5f7a3a" stroke-width="1.3" fill="none"/><g fill="#f7f2e2"><circle cx="66" cy="59" r="2.4"/><circle cx="76" cy="58" r="2.4"/></g><circle cx="66" cy="59" r="1" fill="#e8b13a"/><circle cx="76" cy="58" r="1" fill="#e8b13a"/>';
+    case 'leafy': return pot + '<path d="M71.5 68q-5-4-4-9M71.5 68q0-7 2-11M71.5 68q4-3 6-8" stroke="#5f7a3a" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="67" cy="58" r="2.6" fill="#6b8f47"/><circle cx="74" cy="56" r="2.6" fill="#74985a"/><circle cx="78" cy="59" r="2.2" fill="#5f8444"/>';
+    case 'sunflower': return pot + '<path d="M71.5 68V56" stroke="#5f7a3a" stroke-width="1.5"/><circle cx="71.5" cy="51" r="4.6" fill="#e8b13a"/><circle cx="71.5" cy="51" r="2.2" fill="#6b4522"/>';
+    case 'grass': return pot + '<path d="M69 68q-2-8-5-11M71.5 68V55M74 68q2-8 5-11" stroke="#c9a85a" stroke-width="1.4" fill="none" stroke-linecap="round"/>';
+    case 'pumpkin': return '<ellipse cx="71.5" cy="72" rx="6.4" ry="5" fill="#d97e2e"/><path d="M68 68q1 4 0 8M71.5 67.4v9.2M75 68q-1 4 0 8" stroke="#b9621f" stroke-width="1" fill="none"/><path d="M71.5 67q0-2.4 2-3.4" stroke="#5f7a3a" stroke-width="1.4" fill="none"/>';
+    case 'lantern': return '<circle cx="71.5" cy="66" r="8" fill="rgba(255,196,96,.3)"/><rect x="67.5" y="59" width="8" height="13" rx="1.6" fill="#3a2a1e"/><rect x="69" y="61.4" width="5" height="8" rx="1" fill="#ffd970"/><path d="M68 59q3.5-3.4 7 0" stroke="#3a2a1e" stroke-width="1.3" fill="none"/>';
+  }
+  return pot;
+}
+function msWindowSvg(m) {
+  const w = MS_WINM[m], r = msRng(msHash('win:' + m));
+  let cel = '';
+  if (w.cel === 'fullmoon') cel = '<circle cx="60" cy="24" r="7.5" fill="#f7e8b8"/><circle cx="57.5" cy="22" r="1.4" fill="#e8d5a0"/><circle cx="62.5" cy="26.5" r="1" fill="#e8d5a0"/>';
+  else if (w.cel === 'crescent') cel = `<circle cx="62" cy="26" r="7" fill="#f7e8b8"/><circle cx="59" cy="24" r="6" fill="${w.sky[1]}"/>`;
+  else if (w.cel === 'sun') cel = '<circle cx="62" cy="24" r="11" fill="rgba(255,217,112,.35)"/><circle cx="62" cy="24" r="6.5" fill="#ffd970"/>';
+  else if (w.cel === 'sunlow') cel = '<circle cx="60" cy="64" r="13" fill="rgba(255,190,90,.4)"/><circle cx="60" cy="64" r="7.5" fill="#ffbe5a"/>';
+  else if (w.cel === 'shooting') cel = '<path d="M28 16l14 8" stroke="#ffeec2" stroke-width="1.6" stroke-linecap="round"/><circle cx="43" cy="24.6" r="1.8" fill="#ffeec2"/><circle cx="62" cy="20" r="1.2" fill="#ffeec2"/><circle cx="70" cy="34" r="1" fill="#ffeec2"/>';
+  else cel = '<circle cx="30" cy="20" r="1.1" fill="#dfe8f2" opacity=".7"/><circle cx="58" cy="15" r="1" fill="#dfe8f2" opacity=".6"/>';
+  let fall = '';
+  for (let i = 0; i < 14; i++) {
+    const fx = 17 + r() * 58, fy = 12 + r() * 60;
+    if (w.fall === 'snow') fall += `<circle cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" r="${(0.9 + r() * 0.9).toFixed(1)}" fill="#f4f7fc" opacity=".9"/>`;
+    else if (w.fall === 'rain') fall += `<path d="M${fx.toFixed(1)} ${fy.toFixed(1)}l-2.4 5" stroke="#cfe0ee" stroke-width="1" opacity=".75"/>`;
+    else if (w.fall === 'petals') fall += `<ellipse cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" rx="1.9" ry="1.2" fill="#f2b8c6" opacity=".9" transform="rotate(${(r() * 80 - 40).toFixed(0)} ${fx.toFixed(1)} ${fy.toFixed(1)})"/>`;
+    else if (w.fall === 'leaves') fall += `<path d="M0 0 Q 2.4 -1.6 4 0 Q 2.4 1.6 0 0Z" fill="${['#d97e2e', '#c95a2e', '#e8a13a'][i % 3]}" transform="translate(${fx.toFixed(1)} ${fy.toFixed(1)}) rotate(${(r() * 160).toFixed(0)})"/>`;
+    else if (w.fall === 'fireflies') fall += `<circle cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" r="2.6" fill="rgba(255,232,140,.35)"/><circle cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" r="1.1" fill="#ffe88c"/>`;
+  }
+  let branch = '<path d="M14 30 Q 26 22 40 20 M26 24 Q 30 16 38 13 M32 22 Q 38 26 44 26" stroke="#4a3524" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+  const dots = [[22, 25], [30, 20], [38, 20], [42, 24], [35, 14], [27, 23]];
+  if (w.branch === 'snowy') branch += dots.map(([x, y]) => `<circle cx="${x}" cy="${y - 1.4}" r="1.7" fill="#f4f7fc"/>`).join('');
+  if (w.branch === 'blossom') branch += dots.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${(2 + r() * 1.4).toFixed(1)}" fill="${i % 2 ? '#f2b8c6' : '#f7cdd8'}"/>`).join('');
+  if (w.branch === 'leafy') branch += dots.map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="2.8" ry="1.8" fill="${['#5f8444', '#74985a'][i % 2]}" transform="rotate(${i * 35} ${x} ${y})"/>`).join('');
+  if (w.branch === 'turning') branch += dots.map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="2.8" ry="1.8" fill="${['#d97e2e', '#c95a2e', '#e8a13a'][i % 3]}" transform="rotate(${i * 40} ${x} ${y})"/>`).join('');
+  if (w.branch === 'pine') branch += dots.map(([x, y]) => `<path d="M${x - 3} ${y + 2}l3-4 3 4M${x - 3} ${y + 4}l3-4 3 4" stroke="#3f6038" stroke-width="1.2" fill="none"/>`).join('') + dots.map(([x, y]) => `<circle cx="${x}" cy="${y - 2}" r="1.4" fill="#f4f7fc"/>`).join('');
+  return `<svg class="mswin" viewBox="0 0 92 86" role="button" aria-label="Window"><defs><linearGradient id="ms-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${w.sky[0]}"/><stop offset=".65" stop-color="${w.sky[1]}"/><stop offset="1" stop-color="${w.sky[2]}"/></linearGradient><clipPath id="ms-arch"><path d="M14 78 L14 34 Q14 8 46 8 Q78 8 78 34 L78 78 Z"/></clipPath></defs><path d="M10 80 L10 34 Q10 4 46 4 Q82 4 82 34 L82 80 Z" fill="#8a5a2e"/><g clip-path="url(#ms-arch)"><rect x="14" y="8" width="64" height="70" fill="url(#ms-sky)"/>${cel}${branch}${fall}<rect x="44" y="8" width="4" height="70" fill="#8a5a2e"/><rect x="14" y="42" width="64" height="4" fill="#8a5a2e"/></g><rect x="6" y="78" width="80" height="5" rx="2" fill="#6f4522"/>${msSillItem(w.sill)}</svg>`;
+}
+function msLightsSvg(dark) {
+  const qp = t => { const u = 1 - t; return [u * u * 6 + 2 * u * t * 179 + t * t * 352, u * u * 8 + 2 * u * t * 50 + t * t * 8]; };
+  const spec = [[17, .17], [13, .12], [19, .19], [15, .14], [20, .20], [13.5, .13], [18, .17]];
+  const core = ['#e8a93c', '#f0b84a', '#dd9a2e', '#e8a93c', '#f0b84a', '#dd9a2e', '#e8a93c'];
+  const boost = dark ? 1.8 : 1;
+  let defs = '<defs>';
+  spec.forEach(([gr, op], i) => { const o = Math.min(.5, op * boost); defs += `<radialGradient id="ms-lg${i}"><stop offset="0" stop-color="rgba(242,193,78,${o.toFixed(2)})"/><stop offset=".35" stop-color="rgba(242,193,78,${(o * .55).toFixed(2)})"/><stop offset=".7" stop-color="rgba(242,193,78,${(o * .22).toFixed(2)})"/><stop offset="1" stop-color="rgba(242,193,78,0)"/></radialGradient>`; });
+  defs += '</defs>';
+  let bulbs = '<path d="M6 8 Q 179 50 352 8" stroke="#8a6a3e" stroke-width="1.4" fill="none"/>';
+  [.05, .19, .35, .5, .65, .81, .95].forEach((t, i) => {
+    const [x, y] = qp(t), [gr] = spec[i];
+    const hit = i === 3 ? 'paper' : i === 1 ? 'confetti' : i === 6 ? 'balloons' : '';
+    bulbs += `<circle cx="${x.toFixed(1)}" cy="${(y + 6.4).toFixed(1)}" r="${gr}" fill="url(#ms-lg${i})"/>`
+      + (hit ? `<circle class="mshit" data-msled="${hit}" cx="${x.toFixed(1)}" cy="${(y + 6.4).toFixed(1)}" r="14" fill="rgba(0,0,0,0)"/>` : '')
+      + `<rect x="${(x - 1.3).toFixed(1)}" y="${(y - .6).toFixed(1)}" width="2.6" height="3.6" fill="#8a6a3e"/>`
+      + `<path d="M${(x - 2.6).toFixed(1)} ${(y + 3).toFixed(1)} Q ${(x - 3.1).toFixed(1)} ${(y + 7.6).toFixed(1)} ${x.toFixed(1)} ${(y + 12).toFixed(1)} Q ${(x + 3.1).toFixed(1)} ${(y + 7.6).toFixed(1)} ${(x + 2.6).toFixed(1)} ${(y + 3).toFixed(1)} Z" fill="${core[i]}"/>`
+      + `<path d="M${x.toFixed(1)} ${(y + 3.6).toFixed(1)} L${x.toFixed(1)} ${(y + 10.6).toFixed(1)}" stroke="#fff3cf" stroke-width="1.3"/>`;
+  });
+  return `<svg class="mslights" viewBox="0 0 358 64" preserveAspectRatio="none" aria-hidden="true">${defs}${bulbs}</svg>`;
+}
+const MS_TRINKETS = {
+  plant: '<svg width="34" height="46" viewBox="0 0 34 46"><path d="M8 26h18l-2 14a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z" fill="#b0623a"/><rect x="6" y="22" width="22" height="5" rx="2" fill="#96502e"/><g stroke="#5f7a3a" stroke-width="2" fill="none" stroke-linecap="round"><path d="M17 22q-1-9-7-13"/><path d="M17 22q0-11 3-16"/><path d="M17 22q3-8 9-11"/></g><g fill="#6b8f47"><ellipse cx="9" cy="8" rx="4" ry="2.4" transform="rotate(-40 9 8)"/><ellipse cx="20" cy="5" rx="4" ry="2.4" transform="rotate(20 20 5)"/><ellipse cx="27" cy="10" rx="4" ry="2.4" transform="rotate(45 27 10)"/></g></svg>',
+  candle: '<svg width="30" height="46" viewBox="0 0 30 46"><circle cx="15" cy="12" r="10" fill="rgba(255,196,96,.35)"/><path d="M15 4q4 6 0 11q-4-5 0-11z" fill="#e8a13a"/><path d="M15 8q2 3.4 0 6.4q-2-3 0-6.4z" fill="#f7d774"/><rect x="7" y="17" width="16" height="25" rx="3" fill="#e9dcc0"/><rect x="7" y="17" width="16" height="6" rx="3" fill="#dcc9a4"/><path d="M11 23q1 5-1 7M19 23q-1 4 1 6" stroke="#dcc9a4" stroke-width="2" fill="none"/></svg>',
+  mug: '<svg width="36" height="46" viewBox="0 0 36 46"><g stroke="#b9a888" stroke-width="2" fill="none" stroke-linecap="round"><path d="M13 14q-3-5 0-9"/><path d="M21 14q-3-5 0-9"/></g><path d="M6 20h22v14a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" fill="#7d9bb3"/><path d="M28 23h3a5 5 0 0 1 0 10h-3" fill="none" stroke="#7d9bb3" stroke-width="3"/><ellipse cx="17" cy="20" rx="11" ry="2.6" fill="#5a3d26"/></svg>',
+  hourglass: '<svg width="30" height="46" viewBox="0 0 30 46"><rect x="4" y="2" width="22" height="5" rx="2" fill="#8a5a2e"/><rect x="4" y="39" width="22" height="5" rx="2" fill="#8a5a2e"/><path d="M8 7h14c0 7-7 8-7 16 0 8 7 9 7 16H8c0-7 7-8 7-16 0-8-7-9-7-16z" fill="rgba(190,215,225,.5)" stroke="#a0763a" stroke-width="1.5"/><path d="M10.5 10h9c-.6 4-3.4 5.6-4.5 8.4C13.9 15.6 11.1 14 10.5 10z" fill="#d9a441"/><path d="M15 23v6" stroke="#d9a441" stroke-width="1.6"/><path d="M11 36c1-4 3-5.4 4-5.4s3 1.4 4 5.4z" fill="#d9a441"/></svg>',
+  clock: '<svg width="34" height="46" viewBox="0 0 34 46"><circle cx="17" cy="24" r="14" fill="#f3e8d2" stroke="#8a5a2e" stroke-width="3"/><path d="M17 24V15M17 24l6 4" stroke="#3a2a1e" stroke-width="2.4" stroke-linecap="round"/><path d="M10 12L6 6M24 12l4-6" stroke="#8a5a2e" stroke-width="2.4" stroke-linecap="round"/><path d="M11 38l-2 5M23 38l2 5" stroke="#8a5a2e" stroke-width="2.4" stroke-linecap="round"/></svg>',
+};
+const MS_RIB = '<i class="msrib"></i>';
+const msColOf = b => b.col || BOOKCOVERS[b.id % BOOKCOVERS.length];
+function msShelfLayout(st) {
+  const r = msRng(msHash(st.key + ':shelf'));
+  const sorted = [...st.shelf].sort((a, b) => b.pages - a.pages);
+  const feat = sorted[0];
+  const trinket = Object.keys(MS_TRINKETS)[Math.floor(r() * 5)];
+  if (st.shelf.length < 6) {
+    const widths = { 1: 84, 2: 76, 3: 68, 4: 62, 5: 56 };
+    const order = [...st.shelf];
+    for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    return { mode: 'spread', feat, trinket, items: order.map(e => ({ e, w: widths[st.shelf.length] || 56, rot: r() * 3 - 1.5 })) };
+  }
+  const rest = sorted.slice(1);
+  const sh = [...rest];
+  for (let i = sh.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [sh[i], sh[j]] = [sh[j], sh[i]]; }
+  const stackN = rest.length >= 6 ? 4 + Math.floor(r() * 2) : (rest.length >= 3 ? rest.length - 1 : 0);
+  const stack = sh.slice(0, stackN), standing = sh.slice(stackN);
+  const splitAt = Math.ceil(standing.length / 2);
+  const spineW = standing.length > 10 ? 11 : 14;
+  const mkSpine = e => ({ e, w: spineW, h: 66 + Math.floor(r() * 22) });
+  return {
+    mode: 'scene', feat, trinket,
+    left: standing.slice(0, splitAt).map(mkSpine),
+    stack: stack.map(e => ({ e, w: 64 + Math.floor(r() * 14), h: 11 + Math.floor(r() * 4), dx: Math.floor(r() * 7) - 3, rot: r() * 2 - 1 })),
+    right: standing.slice(splitAt).map(mkSpine),
+  };
+}
+function msCoverInner(e) {
+  const b = e.b;
+  const au = String(b.authors || '').split(/,|;|&| and /)[0].trim();
+  return `<span class="msph"><b>${esc(b.title || 'Untitled')}</b>${au ? `<span>${esc(au)}</span>` : ''}</span>${b.cover ? `<img src="${esc(b.cover)}" alt="" loading="lazy" onerror="this.remove()">` : ''}${e.finished ? '' : MS_RIB}`;
+}
+function msShelfHtml(st) {
+  const L = msShelfLayout(st);
+  let scene = '';
+  if (L.mode === 'spread') {
+    scene = `<div class="msscene spread">${L.items.map(it => `<span class="mscov" style="width:${it.w}px;transform:rotate(${it.rot.toFixed(1)}deg);background:${msColOf(it.e.b)}">${msCoverInner(it.e)}</span>`).join('')}<span class="mstrinket">${MS_TRINKETS[L.trinket]}</span></div>`;
+  } else {
+    const spine = it => `<span class="msspine" style="width:${it.w}px;height:${it.h}px;background:linear-gradient(90deg,${msColOf(it.e.b)} 0%,${msColOf(it.e.b)} 70%,rgba(0,0,0,.14) 100%)" title="${esc(it.e.b.title || '')}">${it.e.finished ? '' : MS_RIB}<span>${esc(it.e.b.title || 'Untitled')}</span></span>`;
+    const slab = it => `<span class="msslab" style="width:${it.w}px;height:${it.h}px;background:${msColOf(it.e.b)};transform:translateX(${it.dx}px) rotate(${it.rot.toFixed(1)}deg)" title="${esc(it.e.b.title || '')}"><span>${esc(it.e.b.title || 'Untitled')}</span>${it.e.finished ? '' : MS_RIB}</span>`;
+    const parts = [];
+    if (L.left.length) parts.push(`<span class="msspines">${L.left.map(spine).join('')}</span>`);
+    parts.push(`<span class="msfeat" style="background:${msColOf(L.feat.b)}">${msCoverInner(L.feat)}</span>`);
+    if (L.stack.length) parts.push(`<span class="mspile">${L.stack.map(slab).join('')}</span>`);
+    parts.push(`<span class="mstrinket">${MS_TRINKETS[L.trinket]}</span>`);
+    if (L.right.length) parts.push(`<span class="msspines">${L.right.map(spine).join('')}</span>`);
+    scene = `<div class="msscene">${parts.join('')}</div>`;
+  }
+  return `${scene}<div class="msbar"></div><p class="mscaption">Most read: <i>${esc(L.feat.b.title || 'Untitled')}</i> &middot; ${L.feat.pages.toLocaleString('en-US')} pages</p>`;
+}
+function msPaperDark() {
+  if (data.settings.msPaper) return data.settings.msPaper === 'dark';
+  return getComputedStyle(document.documentElement).getPropertyValue('--paper').trim() === '#2a1d15';
+}
+let msFxBusy = false;
+const msReduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function msConfetti(card, fx) {
+  if (msReduced() || msFxBusy) return;
+  msFxBusy = true;
+  const W = card.clientWidth, H = card.clientHeight;
+  const cols = ['#b9822a', '#6b7d3f', '#b04a3a', '#5a7a8c', '#c9a85a', '#8c4b4b', '#74985a'];
+  const parts = [];
+  for (let i = 0; i < 70; i++) {
+    const fromLeft = i % 2 === 0;
+    const el = document.createElement('div'); el.className = 'mscf';
+    el.style.background = cols[i % cols.length];
+    if (i % 3 === 0) { el.style.borderRadius = '50%'; el.style.width = '8px'; el.style.height = '8px'; }
+    fx.appendChild(el);
+    parts.push({ el, x: fromLeft ? -10 : W + 10, y: H * (0.04 + Math.random() * 0.92), vx: (fromLeft ? 1 : -1) * (2.6 + Math.random() * 3.6), vy: -(2.4 + Math.random() * 3.4), rot: Math.random() * 360, vr: (Math.random() - 0.5) * 22, life: -Math.floor(Math.random() * 36), ttl: 120 + Math.random() * 60 });
+  }
+  (function tick() {
+    let alive = false;
+    for (const p of parts) {
+      p.life++;
+      if (p.life < 0) { alive = true; continue; }
+      if (p.life > p.ttl) { p.el.remove(); continue; }
+      alive = true;
+      p.vy += 0.055; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      p.el.style.transform = `translate(${p.x}px,${p.y}px) rotate(${p.rot}deg)`;
+      p.el.style.opacity = p.life > p.ttl - 25 ? (p.ttl - p.life) / 25 : 1;
+    }
+    if (alive) requestAnimationFrame(tick); else msFxBusy = false;
+  })();
+}
+function msBalloonSvg(c) {
+  return `<svg width="34" height="62" viewBox="0 0 34 62"><ellipse cx="17" cy="15" rx="14" ry="15" fill="${c}"/><ellipse cx="12" cy="10" rx="4.5" ry="6" fill="rgba(255,255,255,.35)"/><path d="M14 29 L20 29 L17 34 Z" fill="${c}"/><path d="M17 34 q-4 7 0 13 q4 6 0 13" stroke="rgba(122,102,80,.8)" stroke-width="1.3" fill="none"/></svg>`;
+}
+function msBalloons(card, fx) {
+  if (msReduced() || msFxBusy) return;
+  msFxBusy = true;
+  let remaining = 10;
+  const W = card.clientWidth, H = card.clientHeight;
+  const cols = ['#b04a3a', '#5a7a8c', '#c9a85a', '#74985a', '#8c4b4b'];
+  const order = Array.from({ length: 10 }, (_, i) => cols[i % 5]).sort(() => Math.random() - 0.5);
+  const slots = Array.from({ length: 10 }, (_, i) => 0.05 + i * 0.098).sort(() => Math.random() - 0.5);
+  order.forEach((c, idx) => {
+    const el = document.createElement('div'); el.className = 'msbl'; el.innerHTML = msBalloonSvg(c);
+    fx.appendChild(el);
+    const scale = (0.55 + Math.random() * 1.05) * 1.5;
+    const x0 = W * (slots[idx] + Math.random() * 0.04);
+    const dur = 5200 + Math.random() * 2200;
+    const yStart = H + 70 * scale + 12, yEnd = -80 * scale, t0 = performance.now() + Math.random() * 2200;
+    el.style.visibility = 'hidden';
+    (function tick(now) {
+      if (now < t0) { requestAnimationFrame(tick); return; }
+      el.style.visibility = 'visible';
+      const t = Math.min(1, Math.max(0, (now - t0) / dur));
+      const ease = t < 0.12 ? (t / 0.12) * (t / 0.12) * 0.12 : t;
+      const y = yStart + (yEnd - yStart) * ease;
+      const sway = Math.sin((now - t0) / 620 + idx * 2.1) * 8;
+      el.style.transform = `translate(${x0 + sway}px,${y}px) rotate(${Math.sin((now - t0) / 720 + idx) * 4}deg) scale(${scale})`;
+      if (t < 1) requestAnimationFrame(tick); else { el.remove(); if (--remaining <= 0) msFxBusy = false; }
+    })(performance.now());
+  });
+}
+function msOwl(card, fx) {
+  if (msFxBusy) return;
+  msFxBusy = true;
+  const win = card.querySelector('.mswin');
+  const wr = win.getBoundingClientRect(), cr = card.getBoundingClientRect();
+  const cx = wr.left - cr.left + wr.width / 2, sillY = wr.top - cr.top + wr.height - 6;
+  const el = document.createElement('div'); el.className = 'msbl';
+  el.innerHTML = '<svg width="46" height="52" viewBox="0 0 46 52"><path d="M10 8 L13 2 L17 7 M29 7 L33 2 L36 8" fill="#7a5a3a"/><ellipse cx="23" cy="26" rx="16" ry="19" fill="#8a6a44"/><ellipse cx="23" cy="33" rx="10" ry="11" fill="#e8dcc6"/><circle cx="16.5" cy="20" r="6" fill="#fbf5e8"/><circle cx="29.5" cy="20" r="6" fill="#fbf5e8"/><circle cx="16.5" cy="20.5" r="3" fill="#2e2016"/><circle cx="29.5" cy="20.5" r="3" fill="#2e2016"/><circle cx="17.5" cy="19.4" r="1" fill="#fff"/><circle cx="30.5" cy="19.4" r="1" fill="#fff"/><path class="msowllid" d="M10.5 20 a6 6 0 0 1 12 0 Z" fill="#8a6a44" opacity="0"/><path class="msowllid" d="M23.5 20 a6 6 0 0 1 12 0 Z" fill="#8a6a44" opacity="0"/><path d="M20.5 26 L25.5 26 L23 30 Z" fill="#d9a441"/><path d="M16 46 l-2 3 M19 46 l0 3 M27 46 l0 3 M30 46 l2 3" stroke="#d9a441" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  el.style.left = (cx - 23) + 'px';
+  el.style.top = (sillY - 46) + 'px';
+  el.style.transformOrigin = '50% 100%';
+  fx.appendChild(el);
+  const lids = el.querySelectorAll('.msowllid');
+  const reduced = msReduced();
+  const t0 = performance.now();
+  (function tick(now) {
+    const t = now - t0;
+    const pop = reduced ? 1 : Math.min(1, t / 320);
+    const popE = 1 - Math.pow(1 - pop, 3);
+    const tilt = reduced ? 0 : Math.sin(t / 700) * 4;
+    const duck = t > 4200 ? Math.min(1, (t - 4200) / 420) : 0;
+    el.style.transform = `scale(${0.4 + 0.6 * popE}) translateY(${(1 - popE) * 16 + duck * 20}px) rotate(${tilt}deg)`;
+    el.style.opacity = duck > 0 ? 1 - duck : 1;
+    const blink = (t % 2100) > 1960 ? 1 : 0;
+    lids.forEach(l => l.setAttribute('opacity', blink));
+    if (t < 4800) requestAnimationFrame(tick); else { el.remove(); msFxBusy = false; }
+  })(performance.now());
+}
+function wireMonthlyFx(st) {
+  const card = document.querySelector('.mscard');
+  if (!card) return;
+  const fx = card.querySelector('.msfx');
+  card.querySelectorAll('[data-msled]').forEach(el => {
+    el.addEventListener('click', () => {
+      const kind = el.dataset.msled;
+      if (kind === 'paper') { data.settings.msPaper = msPaperDark() ? 'cream' : 'dark'; save(); openMonthlyCard(st.key, msState.from); }
+      else if (kind === 'confetti') msConfetti(card, fx);
+      else if (kind === 'balloons') msBalloons(card, fx);
+    });
+  });
+  const win = card.querySelector('.mswin');
+  if (win) win.addEventListener('click', () => msOwl(card, fx));
+}
+const MSWAVE = '<svg class="mswave" viewBox="0 0 180 8" aria-hidden="true"><path d="M2 4 Q 12 0, 22 4 T 42 4 T 62 4 T 82 4 T 102 4 T 122 4 T 142 4 T 162 4 T 182 4" fill="none" stroke="#c9a86a" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const MSICONS = {
+  clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
+  cal: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg>',
+  mark: '<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/><path d="M9.5 9l2 2 3.5-3.5"/></svg>',
+  page: '<svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>',
+};
+function msCardHtml(st) {
+  const name = (data.settings.name || '').trim();
+  const who = name ? esc(name) + '\u2019s month in reading' : 'A month in reading';
+  const avgTxt = (st.avg >= 10 ? Math.round(st.avg) : Math.round(st.avg * 10) / 10) + ' pages a day';
+  const prevName = MS_MONTHS[(st.m + 11) % 12];
+  const vs = st.pct === null ? 'first month of reading'
+    : st.pct > 0 ? `<span class="msup">\u25b2 ${st.pct}%</span> vs ${prevName}`
+    : st.pct < 0 ? `<span class="msdown">\u25bc ${-st.pct}%</span> vs ${prevName}`
+    : `level with ${prevName}`;
+  const hrs = msHours(st);
+  const dark = msPaperDark();
+  const anyUnfin = st.shelf.some(e => !e.finished);
+  return `<div class="mscard${dark ? ' dark' : ''}">
+    ${msLightsSvg(dark)}
+    ${msWindowSvg(st.m)}
+    <p class="mskicker">Monthly summary</p>
+    <h3 class="mstitle">${MS_MONTHS[st.m]} ${st.y}</h3>
+    <p class="mswho">${who}</p>
+    <div class="msgrid">
+      <div class="msstat">${MSICONS.clock}<b>${hrs.v}</b><span>${hrs.l}</span></div>
+      <div class="msstat">${MSICONS.cal}<b>${st.days}</b><span>reading days</span></div>
+      <div class="msstat">${MSICONS.mark}<b>${st.books}</b><span>books finished</span></div>
+      <div class="msstat">${MSICONS.page}<b>${st.pages.toLocaleString('en-US')}</b><span>pages read</span></div>
+    </div>
+    <p class="msribbon">${avgTxt} &middot; ${vs}<small>${Math.round(st.avgDay)} pages on reading days</small></p>
+    ${MSWAVE}
+    <p class="msshelflabel">On the shelf this month</p>
+    ${msShelfHtml(st)}
+    ${anyUnfin ? '<p class="mslegend"><span class="msribsw"></span>still reading</p>' : ''}
+    ${st.best ? `<p class="msbest">Biggest day: ${st.best.pages} pages on ${msDayLabel(st.best.date)}</p>` : ''}
+    <p class="msclose">${msClosing(st)}</p>
+    <p class="msfoot">Everquinn</p>
+    <div class="msfx"></div>
+  </div>`;
+}
+let msState = null; // { mode:'card'|'cal', key, year, from }
+function msOverlay() {
+  let bg = document.getElementById('msbg');
+  if (!bg) {
+    bg = document.createElement('div');
+    bg.className = 'sheetbg'; bg.id = 'msbg'; bg.hidden = true;
+    bg.innerHTML = '<div class="sheet" role="dialog" aria-label="Monthly summary" id="mssheet"></div>';
+    document.body.appendChild(bg);
+    bg.addEventListener('click', e => { if (e.target === bg) closeMonthly(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && msState) closeMonthly(); });
+  }
+  return bg;
+}
+function closeMonthly() { const bg = document.getElementById('msbg'); if (bg) bg.hidden = true; msState = null; }
+function openMonthlyCard(key, from) {
+  const st = computeMonthly(key);
+  if (!st.has) return;
+  msState = { mode: 'card', key, from };
+  if (from === 'auto' && !data.monthlySeen.includes(key)) { data.monthlySeen.push(key); save(); }
+  const bg = msOverlay();
+  document.getElementById('mssheet').innerHTML = `
+    <div class="sh"><h3>Your ${MS_MONTHS[st.m]} in reading</h3><button class="x" id="msx" aria-label="Close">&times;</button></div>
+    ${from === 'calendar' ? '<button class="link" id="msback">‹ All months</button>' : ''}
+    ${msCardHtml(st)}
+    <div class="msbtns"><button class="primary" id="msshare">Share</button><button class="ghost" id="msclose">Close</button></div>`;
+  bg.hidden = false;
+  document.getElementById('msx').onclick = closeMonthly;
+  document.getElementById('msclose').onclick = closeMonthly;
+  document.getElementById('msshare').onclick = () => shareMonthly(st);
+  const back = document.getElementById('msback'); if (back) back.onclick = () => openMonthlyCalendar(st.y);
+  wireMonthlyFx(st);
+}
+function msMonthsWith(year) {
+  const s = new Set(), cur = msCurKey();
+  data.sessions.forEach(x => { const d = x.date || ''; if (d.startsWith(year + '-') && d.slice(0, 7) < cur) s.add(Number(d.slice(5, 7)) - 1); });
+  return s;
+}
+function msSummaryCount() {
+  const cur = msCurKey(), s = new Set();
+  data.sessions.forEach(x => { const k = (x.date || '').slice(0, 7); if (k && k < cur) s.add(k); });
+  return s.size;
+}
+function msEarliestYear() {
+  let y = new Date().getFullYear();
+  data.sessions.forEach(x => { const yy = Number((x.date || '').slice(0, 4)); if (yy && yy < y) y = yy; });
+  return y;
+}
+function openMonthlyCalendar(year) {
+  const now = new Date(), cy = now.getFullYear(), cm = now.getMonth();
+  year = Math.min(year, cy);
+  msState = { mode: 'cal', year };
+  const has = msMonthsWith(year);
+  const cells = MS_SHORT.map((nm, m) => {
+    if (has.has(m)) return `<button class="msmon has" data-msm="${m}">${nm}<span class="msdot">\u25cf</span></button>`;
+    if (year === cy && m === cm) return `<div class="msmon now">${nm}<span class="msnow">in progress</span></div>`;
+    return `<div class="msmon">${nm}</div>`;
+  }).join('');
+  const bg = msOverlay();
+  document.getElementById('mssheet').innerHTML = `
+    <div class="sh"><h3>Monthly summaries</h3><button class="x" id="msx" aria-label="Close">&times;</button></div>
+    <div class="mscalhead"><button class="msarrow" id="msprev" ${year <= msEarliestYear() ? 'disabled' : ''} aria-label="Previous year">‹</button><b>${year}</b><button class="msarrow" id="msnext" ${year >= cy ? 'disabled' : ''} aria-label="Next year">›</button></div>
+    <div class="mscal">${cells}</div>
+    <p class="by" style="text-align:center;margin-top:.7rem">Tap a highlighted month to open its summary.</p>`;
+  bg.hidden = false;
+  document.getElementById('msx').onclick = closeMonthly;
+  document.getElementById('msprev').onclick = () => openMonthlyCalendar(year - 1);
+  document.getElementById('msnext').onclick = () => openMonthlyCalendar(year + 1);
+  document.querySelectorAll('[data-msm]').forEach(el => el.onclick = () => openMonthlyCard(msKey(year, Number(el.dataset.msm)), 'calendar'));
+}
+function maybeMonthlyPopup() {
+  if (needsWelcome() || trStep >= 0 || msState) return;
+  const n = new Date(), pk = msPrevKeyOf(n.getFullYear(), n.getMonth());
+  if ((data.monthlySeen || []).includes(pk)) return;
+  if (!computeMonthly(pk).has) return;
+  openMonthlyCard(pk, 'auto');
+}
+// Share: draw the card to a canvas so the image travels with the numbers.
+function msShareText(st) {
+  const prevName = MS_MONTHS[(st.m + 11) % 12];
+  const hrs = msHours(st);
+  return `${MS_MONTHS[st.m]} ${st.y} in reading: ${hrs.v} ${hrs.l}, ${st.days} reading days, ${st.books} books finished, ${st.pages.toLocaleString('en-US')} pages${st.pct !== null ? ` (${st.pct >= 0 ? '\u25b2' : '\u25bc'} ${Math.abs(st.pct)}% vs ${prevName})` : ''}. \u2014 Everquinn`;
+}
+async function msCardPng(st) {
+  try { await document.fonts.ready; } catch (e) {}
+  const W = 1080, H = 2040, S = 3;
+  const dark = msPaperDark();
+  const P = dark
+    ? { paper: '#2e2016', dot: 'rgba(220,190,140,.08)', ink: '#efe3d0', muted: '#b3a18a', line: '#4a3628', stitch: 'rgba(217,164,65,.3)', tile: 'rgba(74,54,40,.55)', tileLine: 'rgba(217,164,65,.35)', icon: '#d9a441', up: '#a9b97a', down: '#e08a7a', marker: '#d9a441', wood: ['#8a5a2e', '#6f4522', '#553517'] }
+    : { paper: '#fbf5e8', dot: 'rgba(160,120,60,.10)', ink: '#3a2a1e', muted: '#7a6650', line: '#d9ccb6', stitch: 'rgba(160,120,60,.45)', tile: 'rgba(232,220,198,.65)', tileLine: 'rgba(160,120,60,.4)', icon: '#a0763a', up: '#6b7d3f', down: '#a03a2a', marker: '#b9822a', wood: ['#b07c44', '#8a5a2e', '#6f4522'] };
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const x = cv.getContext('2d');
+  const serif = w => `${w} %spx Newsreader, Georgia, serif`, sans = w => `${w} %spx Figtree, system-ui, sans-serif`;
+  const rr = (a, b, w, h, r) => { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); };
+  const ribbon = (rx, ry, w, h) => { x.fillStyle = '#b04a3a'; x.beginPath(); x.moveTo(rx, ry); x.lineTo(rx + w, ry); x.lineTo(rx + w, ry + h); x.lineTo(rx + w / 2, ry + h * 0.78); x.lineTo(rx, ry + h); x.closePath(); x.fill(); };
+  // paper + dots + borders
+  x.fillStyle = P.paper; x.fillRect(0, 0, W, H);
+  x.fillStyle = P.dot;
+  for (let dy = 18; dy < H; dy += 36) for (let dx = 18; dx < W; dx += 36) { x.beginPath(); x.arc(dx, dy, 2.2, 0, 7); x.fill(); }
+  x.strokeStyle = P.line; x.lineWidth = 3; rr(10, 10, W - 20, H - 20, 38); x.stroke();
+  x.setLineDash([10, 8]); x.strokeStyle = P.stitch; rr(24, 24, W - 48, H - 48, 30); x.stroke(); x.setLineDash([]);
+  // fairy lights
+  (() => {
+    const qp = t => { const u = 1 - t; return [(u * u * 6 + 2 * u * t * 179 + t * t * 352) * S, (u * u * 8 + 2 * u * t * 50 + t * t * 8) * S]; };
+    const spec = [[17, .17], [13, .12], [19, .19], [15, .14], [20, .20], [13.5, .13], [18, .17]];
+    const core = ['#e8a93c', '#f0b84a', '#dd9a2e', '#e8a93c', '#f0b84a', '#dd9a2e', '#e8a93c'];
+    const boost = dark ? 1.8 : 1;
+    x.strokeStyle = '#8a6a3e'; x.lineWidth = 4; x.beginPath();
+    x.moveTo(6 * S, 8 * S); x.quadraticCurveTo(179 * S, 50 * S, 352 * S, 8 * S); x.stroke();
+    [.05, .19, .35, .5, .65, .81, .95].forEach((t, i) => {
+      const [bx, by] = qp(t), [gr, op] = spec[i];
+      const o = Math.min(.5, op * boost);
+      const g = x.createRadialGradient(bx, by + 6.4 * S, 2, bx, by + 6.4 * S, gr * S);
+      g.addColorStop(0, `rgba(242,193,78,${o.toFixed(2)})`); g.addColorStop(.35, `rgba(242,193,78,${(o * .55).toFixed(2)})`); g.addColorStop(.7, `rgba(242,193,78,${(o * .22).toFixed(2)})`); g.addColorStop(1, 'rgba(242,193,78,0)');
+      x.fillStyle = g; x.beginPath(); x.arc(bx, by + 6.4 * S, gr * S, 0, 7); x.fill();
+      x.fillStyle = '#8a6a3e'; x.fillRect(bx - 1.3 * S, by - .6 * S, 2.6 * S, 3.6 * S);
+      x.fillStyle = core[i]; x.beginPath();
+      x.moveTo(bx - 2.6 * S, by + 3 * S);
+      x.quadraticCurveTo(bx - 3.1 * S, by + 7.6 * S, bx, by + 12 * S);
+      x.quadraticCurveTo(bx + 3.1 * S, by + 7.6 * S, bx + 2.6 * S, by + 3 * S);
+      x.closePath(); x.fill();
+      x.strokeStyle = '#fff3cf'; x.lineWidth = 3.5; x.beginPath(); x.moveTo(bx, by + 3.6 * S); x.lineTo(bx, by + 10.6 * S); x.stroke();
+    });
+  })();
+  // seasonal window
+  (() => {
+    const w = MS_WINM[st.m], r = msRng(msHash('win:' + st.m));
+    const wx = W / 2 - 138, wy = 110, ww = 276, wh = 258, u = ww / 92;
+    const arch = inset => { const a = wx + inset * u, b = wy + inset * u * .4, wd = ww - inset * 2 * u, h = wh - inset * 1.1 * u; x.beginPath(); x.moveTo(a, b + h); x.lineTo(a, b + h * .38); x.quadraticCurveTo(a, b, a + wd / 2, b); x.quadraticCurveTo(a + wd, b, a + wd, b + h * .38); x.lineTo(a + wd, b + h); x.closePath(); };
+    x.fillStyle = '#8a5a2e'; arch(0); x.fill();
+    x.save(); arch(4); x.clip();
+    const sky = x.createLinearGradient(0, wy, 0, wy + wh);
+    sky.addColorStop(0, w.sky[0]); sky.addColorStop(.65, w.sky[1]); sky.addColorStop(1, w.sky[2]);
+    x.fillStyle = sky; x.fillRect(wx, wy, ww, wh);
+    const C = (cx, cy, rad, fill) => { x.fillStyle = fill; x.beginPath(); x.arc(wx + cx * u, wy + cy * u, rad * u, 0, 7); x.fill(); };
+    if (w.cel === 'fullmoon') { C(60, 24, 7.5, '#f7e8b8'); C(57.5, 22, 1.4, '#e8d5a0'); C(62.5, 26.5, 1, '#e8d5a0'); }
+    else if (w.cel === 'crescent') { C(62, 26, 7, '#f7e8b8'); C(59, 24, 6, w.sky[1]); }
+    else if (w.cel === 'sun') { C(62, 24, 11, 'rgba(255,217,112,.35)'); C(62, 24, 6.5, '#ffd970'); }
+    else if (w.cel === 'sunlow') { C(60, 64, 13, 'rgba(255,190,90,.4)'); C(60, 64, 7.5, '#ffbe5a'); }
+    else if (w.cel === 'shooting') { x.strokeStyle = '#ffeec2'; x.lineWidth = 4.5; x.lineCap = 'round'; x.beginPath(); x.moveTo(wx + 28 * u, wy + 16 * u); x.lineTo(wx + 42 * u, wy + 24 * u); x.stroke(); C(43, 24.6, 1.8, '#ffeec2'); C(62, 20, 1.2, '#ffeec2'); C(70, 34, 1, '#ffeec2'); }
+    else { C(30, 20, 1.1, 'rgba(223,232,242,.7)'); C(58, 15, 1, 'rgba(223,232,242,.6)'); }
+    for (let i = 0; i < 14; i++) {
+      const fx = 17 + r() * 58, fy = 12 + r() * 60;
+      if (w.fall === 'snow') C(fx, fy, 0.9 + r() * 0.9, 'rgba(244,247,252,.9)');
+      else if (w.fall === 'rain') { x.strokeStyle = 'rgba(207,224,238,.75)'; x.lineWidth = 2.5; x.beginPath(); x.moveTo(wx + fx * u, wy + fy * u); x.lineTo(wx + (fx - 2.4) * u, wy + (fy + 5) * u); x.stroke(); }
+      else if (w.fall === 'petals') { const rot = r() * 80 - 40; x.save(); x.translate(wx + fx * u, wy + fy * u); x.rotate(rot * Math.PI / 180); x.fillStyle = 'rgba(242,184,198,.9)'; x.beginPath(); x.ellipse(0, 0, 1.9 * u, 1.2 * u, 0, 0, 7); x.fill(); x.restore(); }
+      else if (w.fall === 'leaves') { const rot = r() * 160; x.save(); x.translate(wx + fx * u, wy + fy * u); x.rotate(rot * Math.PI / 180); x.fillStyle = ['#d97e2e', '#c95a2e', '#e8a13a'][i % 3]; x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(2.4 * u, -1.6 * u, 4 * u, 0); x.quadraticCurveTo(2.4 * u, 1.6 * u, 0, 0); x.fill(); x.restore(); }
+      else if (w.fall === 'fireflies') { C(fx, fy, 2.6, 'rgba(255,232,140,.35)'); C(fx, fy, 1.1, '#ffe88c'); }
+    }
+    x.strokeStyle = '#4a3524'; x.lineWidth = 6; x.lineCap = 'round'; x.beginPath();
+    x.moveTo(wx + 14 * u, wy + 30 * u); x.quadraticCurveTo(wx + 26 * u, wy + 22 * u, wx + 40 * u, wy + 20 * u);
+    x.moveTo(wx + 26 * u, wy + 24 * u); x.quadraticCurveTo(wx + 30 * u, wy + 16 * u, wx + 38 * u, wy + 13 * u);
+    x.moveTo(wx + 32 * u, wy + 22 * u); x.quadraticCurveTo(wx + 38 * u, wy + 26 * u, wx + 44 * u, wy + 26 * u); x.stroke();
+    const dots = [[22, 25], [30, 20], [38, 20], [42, 24], [35, 14], [27, 23]];
+    if (w.branch === 'snowy') dots.forEach(([dx, dy]) => C(dx, dy - 1.4, 1.7, '#f4f7fc'));
+    if (w.branch === 'blossom') dots.forEach(([dx, dy], i) => C(dx, dy, 2 + r() * 1.4, i % 2 ? '#f2b8c6' : '#f7cdd8'));
+    if (w.branch === 'leafy') dots.forEach(([dx, dy], i) => { x.save(); x.translate(wx + dx * u, wy + dy * u); x.rotate(i * 35 * Math.PI / 180); x.fillStyle = ['#5f8444', '#74985a'][i % 2]; x.beginPath(); x.ellipse(0, 0, 2.8 * u, 1.8 * u, 0, 0, 7); x.fill(); x.restore(); });
+    if (w.branch === 'turning') dots.forEach(([dx, dy], i) => { x.save(); x.translate(wx + dx * u, wy + dy * u); x.rotate(i * 40 * Math.PI / 180); x.fillStyle = ['#d97e2e', '#c95a2e', '#e8a13a'][i % 3]; x.beginPath(); x.ellipse(0, 0, 2.8 * u, 1.8 * u, 0, 0, 7); x.fill(); x.restore(); });
+    if (w.branch === 'pine') { x.strokeStyle = '#3f6038'; x.lineWidth = 3.5; dots.forEach(([dx, dy]) => { x.beginPath(); x.moveTo(wx + (dx - 3) * u, wy + (dy + 2) * u); x.lineTo(wx + dx * u, wy + (dy - 2) * u); x.lineTo(wx + (dx + 3) * u, wy + (dy + 2) * u); x.moveTo(wx + (dx - 3) * u, wy + (dy + 4) * u); x.lineTo(wx + dx * u, wy + dy * u); x.lineTo(wx + (dx + 3) * u, wy + (dy + 4) * u); x.stroke(); C(dx, dy - 2, 1.4, '#f4f7fc'); }); }
+    x.fillStyle = '#8a5a2e'; x.fillRect(wx + ww / 2 - 5, wy, 10, wh); x.fillRect(wx, wy + wh * .5, ww, 10);
+    x.restore();
+    x.fillStyle = '#6f4522'; rr(wx - 12, wy + wh - 4, ww + 24, 13, 5); x.fill();
+    // sill item (simplified)
+    const sx = wx + 71.5 * u, sy = wy + 77 * u;
+    if (w.sill === 'pumpkin') { x.fillStyle = '#d97e2e'; x.beginPath(); x.ellipse(sx, sy - 5 * u, 6.4 * u, 5 * u, 0, 0, 7); x.fill(); x.strokeStyle = '#5f7a3a'; x.lineWidth = 3.5; x.beginPath(); x.moveTo(sx, sy - 10 * u); x.quadraticCurveTo(sx, sy - 12.4 * u, sx + 2 * u, sy - 13.4 * u); x.stroke(); }
+    else if (w.sill === 'lantern') { x.fillStyle = 'rgba(255,196,96,.3)'; x.beginPath(); x.arc(sx, sy - 11 * u, 8 * u, 0, 7); x.fill(); x.fillStyle = '#3a2a1e'; rr(sx - 4 * u, sy - 18 * u, 8 * u, 13 * u, 4); x.fill(); x.fillStyle = '#ffd970'; rr(sx - 2.5 * u, sy - 15.6 * u, 5 * u, 8 * u, 3); x.fill(); }
+    else {
+      x.fillStyle = '#b0623a'; x.beginPath(); x.moveTo(sx - 4.5 * u, sy - 7 * u); x.lineTo(sx + 4.5 * u, sy - 7 * u); x.lineTo(sx + 3.3 * u, sy); x.lineTo(sx - 3.3 * u, sy); x.closePath(); x.fill();
+      x.fillStyle = '#96502e'; rr(sx - 5.3 * u, sy - 8.8 * u, 10.6 * u, 2.4 * u, 3); x.fill();
+      x.strokeStyle = '#5f7a3a'; x.lineWidth = 4; x.lineCap = 'round';
+      if (w.sill === 'evergreen') { x.fillStyle = '#3f6038'; x.beginPath(); x.moveTo(sx, sy - 25 * u); x.lineTo(sx + 4.5 * u, sy - 17 * u); x.lineTo(sx - 4.5 * u, sy - 17 * u); x.closePath(); x.fill(); x.beginPath(); x.moveTo(sx, sy - 20 * u); x.lineTo(sx + 5.5 * u, sy - 11 * u); x.lineTo(sx - 5.5 * u, sy - 11 * u); x.closePath(); x.fill(); }
+      else if (w.sill === 'sunflower') { x.beginPath(); x.moveTo(sx, sy - 9 * u); x.lineTo(sx, sy - 21 * u); x.stroke(); x.fillStyle = '#e8b13a'; x.beginPath(); x.arc(sx, sy - 26 * u, 4.6 * u, 0, 7); x.fill(); x.fillStyle = '#6b4522'; x.beginPath(); x.arc(sx, sy - 26 * u, 2.2 * u, 0, 7); x.fill(); }
+      else if (w.sill === 'tulip') { x.beginPath(); x.moveTo(sx, sy - 9 * u); x.lineTo(sx, sy - 19 * u); x.stroke(); x.fillStyle = '#c24a4a'; x.beginPath(); x.moveTo(sx - 3 * u, sy - 25 * u); x.quadraticCurveTo(sx - 3 * u, sy - 19 * u, sx, sy - 19 * u); x.quadraticCurveTo(sx + 3 * u, sy - 19 * u, sx + 3 * u, sy - 25 * u); x.lineTo(sx + 1.2 * u, sy - 23 * u); x.lineTo(sx, sy - 25.4 * u); x.lineTo(sx - 1.2 * u, sy - 23 * u); x.closePath(); x.fill(); }
+      else if (w.sill === 'grass') { x.strokeStyle = '#c9a85a'; x.beginPath(); x.moveTo(sx - 2.5 * u, sy - 9 * u); x.quadraticCurveTo(sx - 4.5 * u, sy - 17 * u, sx - 7.5 * u, sy - 20 * u); x.moveTo(sx, sy - 9 * u); x.lineTo(sx, sy - 22 * u); x.moveTo(sx + 2.5 * u, sy - 9 * u); x.quadraticCurveTo(sx + 4.5 * u, sy - 17 * u, sx + 7.5 * u, sy - 20 * u); x.stroke(); }
+      else if (w.sill === 'daisies') { x.beginPath(); x.moveTo(sx - 2.5 * u, sy - 9 * u); x.quadraticCurveTo(sx - 3.5 * u, sy - 15 * u, sx - 5.5 * u, sy - 17 * u); x.moveTo(sx + 1.5 * u, sy - 9 * u); x.quadraticCurveTo(sx + 2.5 * u, sy - 16 * u, sx + 4.5 * u, sy - 18 * u); x.stroke(); x.fillStyle = '#f7f2e2'; x.beginPath(); x.arc(sx - 5.5 * u, sy - 18 * u, 2.4 * u, 0, 7); x.arc(sx + 4.5 * u, sy - 19 * u, 2.4 * u, 0, 7); x.fill(); x.fillStyle = '#e8b13a'; x.beginPath(); x.arc(sx - 5.5 * u, sy - 18 * u, u, 0, 7); x.arc(sx + 4.5 * u, sy - 19 * u, u, 0, 7); x.fill(); }
+      else if (w.sill === 'snowdrop') { x.beginPath(); x.moveTo(sx - .5 * u, sy - 9 * u); x.quadraticCurveTo(sx - .5 * u, sy - 16 * u, sx - 3.5 * u, sy - 18 * u); x.moveTo(sx + 1 * u, sy - 9 * u); x.quadraticCurveTo(sx + 1.5 * u, sy - 17 * u, sx + 4 * u, sy - 19 * u); x.stroke(); x.fillStyle = '#f4f7ee'; x.beginPath(); x.ellipse(sx - 3.5 * u, sy - 16 * u, 1.6 * u, 2.4 * u, 0, 0, 7); x.ellipse(sx + 4 * u, sy - 17 * u, 1.6 * u, 2.4 * u, 0, 0, 7); x.fill(); }
+      else { x.beginPath(); x.moveTo(sx, sy - 9 * u); x.quadraticCurveTo(sx - 5 * u, sy - 13 * u, sx - 4 * u, sy - 18 * u); x.moveTo(sx, sy - 9 * u); x.quadraticCurveTo(sx, sy - 16 * u, sx + 2 * u, sy - 20 * u); x.moveTo(sx, sy - 9 * u); x.quadraticCurveTo(sx + 4 * u, sy - 12 * u, sx + 6 * u, sy - 17 * u); x.stroke(); x.fillStyle = '#6b8f47'; x.beginPath(); x.arc(sx - 4.5 * u, sy - 19 * u, 2.6 * u, 0, 7); x.arc(sx + 2.5 * u, sy - 21 * u, 2.6 * u, 0, 7); x.arc(sx + 6.5 * u, sy - 18 * u, 2.2 * u, 0, 7); x.fill(); }
+    }
+  })();
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  try { x.letterSpacing = '9px'; } catch (e) {}
+  x.fillStyle = P.marker; x.font = sans(600).replace('%s', 34);
+  x.fillText('MONTHLY SUMMARY', W / 2, 448);
+  try { x.letterSpacing = '0px'; } catch (e) {}
+  x.fillStyle = P.ink; x.font = serif(700).replace('%s', 92);
+  x.fillText(`${MS_MONTHS[st.m]} ${st.y}`, W / 2, 524);
+  const name = (data.settings.name || '').trim();
+  x.fillStyle = P.muted; x.font = 'italic ' + serif(400).replace('%s', 38);
+  x.fillText(name ? name + '\u2019s month in reading' : 'A month in reading', W / 2, 584);
+  const hrs = msHours(st);
+  const tiles = [[hrs.v, hrs.l, 'clock'], [String(st.days), 'reading days', 'cal'], [String(st.books), 'books finished', 'mark'], [st.pages.toLocaleString('en-US'), 'pages read', 'page']];
+  const icon = (kind, cx, cy) => {
+    x.strokeStyle = P.icon; x.lineWidth = 4; x.lineCap = 'round'; x.lineJoin = 'round';
+    if (kind === 'clock') { x.beginPath(); x.arc(cx, cy, 20, 0, 7); x.stroke(); x.beginPath(); x.moveTo(cx, cy - 11); x.lineTo(cx, cy); x.lineTo(cx + 8, cy + 5); x.stroke(); }
+    else if (kind === 'cal') { rr(cx - 20, cy - 16, 40, 36, 4); x.stroke(); x.beginPath(); x.moveTo(cx - 20, cy - 4); x.lineTo(cx + 20, cy - 4); x.moveTo(cx - 9, cy - 22); x.lineTo(cx - 9, cy - 12); x.moveTo(cx + 9, cy - 22); x.lineTo(cx + 9, cy - 12); x.moveTo(cx - 7, cy + 8); x.lineTo(cx - 2, cy + 13); x.lineTo(cx + 8, cy + 3); x.stroke(); }
+    else if (kind === 'mark') { x.beginPath(); x.moveTo(cx - 13, cy - 20); x.lineTo(cx + 13, cy - 20); x.lineTo(cx + 13, cy + 20); x.lineTo(cx, cy + 11); x.lineTo(cx - 13, cy + 20); x.closePath(); x.stroke(); x.beginPath(); x.moveTo(cx - 6, cy - 4); x.lineTo(cx - 1, cy + 1); x.lineTo(cx + 7, cy - 8); x.stroke(); }
+    else { x.beginPath(); x.moveTo(cx - 14, cy - 20); x.lineTo(cx + 6, cy - 20); x.lineTo(cx + 16, cy - 10); x.lineTo(cx + 16, cy + 20); x.lineTo(cx - 14, cy + 20); x.closePath(); x.stroke(); x.beginPath(); x.moveTo(cx + 6, cy - 20); x.lineTo(cx + 6, cy - 10); x.lineTo(cx + 16, cy - 10); x.moveTo(cx - 7, cy + 2); x.lineTo(cx + 9, cy + 2); x.moveTo(cx - 7, cy + 11); x.lineTo(cx + 9, cy + 11); x.stroke(); }
+  };
+  tiles.forEach((t, i) => {
+    const tx = 90 + (i % 2) * 465, ty = 630 + Math.floor(i / 2) * 218;
+    x.fillStyle = P.tile; rr(tx, ty, 435, 194, 28); x.fill();
+    x.setLineDash([9, 7]); x.strokeStyle = P.tileLine; x.lineWidth = 2.5; rr(tx, ty, 435, 194, 28); x.stroke(); x.setLineDash([]);
+    icon(t[2], tx + 217, ty + 44);
+    x.fillStyle = P.ink; x.font = serif(700).replace('%s', 80); x.fillText(t[0], tx + 217, ty + 118);
+    x.fillStyle = P.muted; x.font = sans(400).replace('%s', 31); x.fillText(t[1], tx + 217, ty + 166);
+  });
+  const avgTxt = (st.avg >= 10 ? Math.round(st.avg) : Math.round(st.avg * 10) / 10) + ' pages a day';
+  const prevName = MS_MONTHS[(st.m + 11) % 12];
+  const vsTxt = st.pct === null ? 'first month of reading' : st.pct > 0 ? `\u25b2 ${st.pct}% vs ${prevName}` : st.pct < 0 ? `\u25bc ${-st.pct}% vs ${prevName}` : `level with ${prevName}`;
+  x.font = serif(600).replace('%s', 46);
+  const wAvg = x.measureText(avgTxt + ' \u00b7 ').width, wVs = x.measureText(vsTxt).width;
+  x.textAlign = 'left';
+  x.fillStyle = P.ink; x.fillText(avgTxt + ' \u00b7 ', W / 2 - (wAvg + wVs) / 2, 1128);
+  x.fillStyle = st.pct === null ? P.ink : st.pct < 0 ? P.down : P.up; x.fillText(vsTxt, W / 2 - (wAvg + wVs) / 2 + wAvg, 1128);
+  x.textAlign = 'center';
+  x.fillStyle = P.muted; x.font = sans(400).replace('%s', 30);
+  x.fillText(`${Math.round(st.avgDay)} pages on reading days`, W / 2, 1174);
+  x.strokeStyle = '#c9a86a'; x.lineWidth = 3.5; x.lineCap = 'round'; x.beginPath();
+  for (let wx2 = 0; wx2 <= 360; wx2 += 6) { const wy2 = 1212 + Math.sin(wx2 / 360 * Math.PI * 9) * 4; wx2 ? x.lineTo(W / 2 - 180 + wx2, wy2) : x.moveTo(W / 2 - 180 + wx2, wy2); }
+  x.stroke();
+  x.fillStyle = P.muted; x.font = 'italic ' + serif(600).replace('%s', 38);
+  x.fillText('On the shelf this month', W / 2, 1252);
+  // shelf scene
+  const L = msShelfLayout(st);
+  const loadImg = src => new Promise(res => {
+    if (!src) return res(null);
+    const im = new Image(), to = setTimeout(() => res(null), 4000);
+    im.onload = () => { clearTimeout(to); res(im); };
+    im.onerror = () => { clearTimeout(to); res(null); };
+    if (/^https?:/.test(src)) im.crossOrigin = 'anonymous';
+    im.src = src;
+  });
+  const imgEntries = L.mode === 'spread' ? L.items.map(it => it.e) : [L.feat];
+  const imgs = {};
+  await Promise.all(imgEntries.map(async e => { imgs[e.b.id] = await loadImg(e.b.cover); }));
+  const wrapText = (txt, maxW, font) => {
+    x.font = font;
+    const words = String(txt || '').split(/\s+/).filter(Boolean), lines = [];
+    let cur = '';
+    for (const w of words) { const t = cur ? cur + ' ' + w : w; if (x.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; }
+    if (cur) lines.push(cur);
+    return lines.slice(0, 4);
+  };
+  const baseY = 1620;
+  const drawCover = (e, cx, cy, w, h, rotDeg) => {
+    const b = e.b, img = imgs[b.id];
+    x.save(); x.translate(cx, cy); x.rotate(rotDeg * Math.PI / 180);
+    x.shadowColor = 'rgba(58,42,30,.35)'; x.shadowBlur = 16; x.shadowOffsetY = 7;
+    x.fillStyle = msColOf(b); rr(-w / 2, -h / 2, w, h, 9); x.fill();
+    x.shadowColor = 'transparent'; x.shadowBlur = 0; x.shadowOffsetY = 0;
+    x.save(); rr(-w / 2, -h / 2, w, h, 9); x.clip();
+    if (img) { const sc = Math.max(w / img.naturalWidth, h / img.naturalHeight); x.drawImage(img, -img.naturalWidth * sc / 2, -img.naturalHeight * sc / 2, img.naturalWidth * sc, img.naturalHeight * sc); }
+    else {
+      x.fillStyle = '#f7ecd6'; x.textAlign = 'center';
+      const fs = Math.max(20, Math.round(w * .16));
+      const lines = wrapText(b.title || 'Untitled', w - 26, serif(700).replace('%s', fs));
+      x.font = serif(700).replace('%s', fs);
+      lines.forEach((ln, li) => x.fillText(ln, 0, (li - (lines.length - 1) / 2) * (fs + 5) - 8));
+      const au = String(b.authors || '').split(/,|;|&| and /)[0].trim();
+      if (au) { x.font = sans(400).replace('%s', 20); x.globalAlpha = .85; x.fillText(au, 0, lines.length * (fs * .6) + 22); x.globalAlpha = 1; }
+    }
+    x.fillStyle = 'rgba(255,255,255,.16)'; x.fillRect(-w / 2, -h / 2, 8, h);
+    x.restore();
+    if (!e.finished) ribbon(-w / 2 + w * .22, -h / 2 - 20, 15, 50);
+    x.restore();
+  };
+  const drawTrinket = (key, cx) => {
+    x.save(); x.translate(cx, baseY);
+    if (key === 'plant') {
+      x.fillStyle = '#b0623a'; x.beginPath(); x.moveTo(-27, -60); x.lineTo(27, -60); x.lineTo(21, -9); x.quadraticCurveTo(21, 0, 12, 0); x.lineTo(-12, 0); x.quadraticCurveTo(-21, 0, -21, -9); x.closePath(); x.fill();
+      x.fillStyle = '#96502e'; rr(-33, -72, 66, 15, 6); x.fill();
+      x.strokeStyle = '#5f7a3a'; x.lineWidth = 6; x.lineCap = 'round'; x.beginPath();
+      x.moveTo(0, -66); x.quadraticCurveTo(-3, -93, -21, -105); x.moveTo(0, -66); x.quadraticCurveTo(0, -99, 9, -114); x.moveTo(0, -66); x.quadraticCurveTo(9, -90, 27, -99); x.stroke();
+      x.fillStyle = '#6b8f47';
+      [[-24, -114, -40], [9, -123, 20], [30, -108, 45]].forEach(([ex, ey, rot]) => { x.save(); x.translate(ex, ey); x.rotate(rot * Math.PI / 180); x.beginPath(); x.ellipse(0, 0, 12, 7, 0, 0, 7); x.fill(); x.restore(); });
+    } else if (key === 'candle') {
+      x.fillStyle = 'rgba(255,196,96,.35)'; x.beginPath(); x.arc(0, -102, 30, 0, 7); x.fill();
+      x.fillStyle = '#e8a13a'; x.beginPath(); x.moveTo(0, -126); x.quadraticCurveTo(12, -108, 0, -93); x.quadraticCurveTo(-12, -108, 0, -126); x.fill();
+      x.fillStyle = '#f7d774'; x.beginPath(); x.moveTo(0, -114); x.quadraticCurveTo(6, -104, 0, -95); x.quadraticCurveTo(-6, -104, 0, -114); x.fill();
+      x.fillStyle = '#e9dcc0'; rr(-24, -87, 48, 87, 9); x.fill();
+      x.fillStyle = '#dcc9a4'; rr(-24, -87, 48, 18, 9); x.fill();
+    } else if (key === 'mug') {
+      x.strokeStyle = '#b9a888'; x.lineWidth = 6; x.lineCap = 'round'; x.beginPath();
+      x.moveTo(-12, -96); x.quadraticCurveTo(-21, -111, -12, -123); x.moveTo(12, -96); x.quadraticCurveTo(3, -111, 12, -123); x.stroke();
+      x.fillStyle = '#7d9bb3'; x.beginPath(); x.moveTo(-33, -78); x.lineTo(33, -78); x.lineTo(33, -36); x.quadraticCurveTo(33, 0, 6, 0); x.lineTo(-6, 0); x.quadraticCurveTo(-33, 0, -33, -36); x.closePath(); x.fill();
+      x.strokeStyle = '#7d9bb3'; x.lineWidth = 9; x.beginPath(); x.moveTo(33, -69); x.lineTo(42, -69); x.quadraticCurveTo(57, -69, 57, -54); x.quadraticCurveTo(57, -39, 42, -39); x.lineTo(33, -39); x.stroke();
+      x.fillStyle = '#5a3d26'; x.beginPath(); x.ellipse(0, -78, 33, 8, 0, 0, 7); x.fill();
+    } else if (key === 'hourglass') {
+      x.fillStyle = '#8a5a2e'; rr(-33, -132, 66, 15, 6); x.fill(); rr(-33, -15, 66, 15, 6); x.fill();
+      x.fillStyle = 'rgba(190,215,225,.5)'; x.strokeStyle = '#a0763a'; x.lineWidth = 4; x.beginPath();
+      x.moveTo(-21, -117); x.lineTo(21, -117); x.quadraticCurveTo(21, -96, 0, -69); x.quadraticCurveTo(-21, -96, -21, -117);
+      x.moveTo(-21, -21); x.quadraticCurveTo(-21, -42, 0, -69); x.quadraticCurveTo(21, -42, 21, -21); x.closePath(); x.fill(); x.stroke();
+      x.fillStyle = '#d9a441'; x.beginPath(); x.moveTo(-13.5, -108); x.lineTo(13.5, -108); x.quadraticCurveTo(11, -96, 0, -88); x.quadraticCurveTo(-11, -96, -13.5, -108); x.fill();
+      x.strokeStyle = '#d9a441'; x.lineWidth = 4.5; x.beginPath(); x.moveTo(0, -69); x.lineTo(0, -51); x.stroke();
+      x.fillStyle = '#d9a441'; x.beginPath(); x.moveTo(-12, -30); x.quadraticCurveTo(-8, -42, 0, -42); x.quadraticCurveTo(8, -42, 12, -30); x.closePath(); x.fill();
+    } else {
+      x.fillStyle = '#f3e8d2'; x.strokeStyle = '#8a5a2e'; x.lineWidth = 9; x.beginPath(); x.arc(0, -66, 42, 0, 7); x.fill(); x.stroke();
+      x.strokeStyle = '#3a2a1e'; x.lineWidth = 7; x.lineCap = 'round'; x.beginPath(); x.moveTo(0, -66); x.lineTo(0, -93); x.moveTo(0, -66); x.lineTo(18, -54); x.stroke();
+      x.strokeStyle = '#8a5a2e'; x.lineWidth = 7; x.beginPath(); x.moveTo(-21, -102); x.lineTo(-33, -120); x.moveTo(21, -102); x.lineTo(33, -120); x.moveTo(-18, -24); x.lineTo(-24, -9); x.moveTo(18, -24); x.lineTo(24, -9); x.stroke();
+    }
+    x.restore();
+  };
+  const drawSpine = (it, sx) => {
+    const w = it.w * S, h = it.h * S;
+    x.fillStyle = msColOf(it.e.b); rr(sx, baseY - h, w, h, 5); x.fill();
+    x.fillStyle = 'rgba(0,0,0,.14)'; x.fillRect(sx + w * .7, baseY - h, w * .3, h);
+    x.fillStyle = 'rgba(255,255,255,.16)'; x.fillRect(sx, baseY - h, 5, h);
+    x.save(); x.translate(sx + w / 2, baseY - h + 24); x.rotate(Math.PI / 2);
+    x.fillStyle = 'rgba(247,236,214,.92)'; x.font = sans(600).replace('%s', 22); x.textAlign = 'left';
+    const title = String(it.e.b.title || 'Untitled');
+    x.fillText(title, 0, 7, h - 40);
+    x.restore(); x.textAlign = 'center';
+    if (!it.e.finished) ribbon(sx + w / 2 - 6, baseY - h - 18, 12, 42);
+  };
+  const drawSlab = (it, cx, topY) => {
+    const w = it.w * S, h = it.h * S;
+    x.save(); x.translate(cx + it.dx * S, topY + h / 2); x.rotate(it.rot * Math.PI / 180);
+    x.shadowColor = 'rgba(58,42,30,.3)'; x.shadowBlur = 6; x.shadowOffsetY = 3;
+    x.fillStyle = msColOf(it.e.b); rr(-w / 2, -h / 2, w, h, 5); x.fill();
+    x.shadowColor = 'transparent'; x.shadowBlur = 0; x.shadowOffsetY = 0;
+    x.fillStyle = 'rgba(247,236,214,.92)'; x.font = sans(600).replace('%s', 19);
+    x.fillText(String(it.e.b.title || 'Untitled'), 0, 1, w - 16);
+    x.restore();
+    if (!it.e.finished) ribbon(cx + it.dx * S + w / 2 - 42, topY + h - 4, 14, 32);
+  };
+  if (L.mode === 'spread') {
+    const items = L.items, n = items.length;
+    const slot = (W - 180) / (n + 1);
+    items.forEach((it, i) => {
+      const w = it.w * S, h = w * 1.5;
+      drawCover(it.e, 90 + slot * (i + .5), baseY - h / 2, w, h, it.rot);
+    });
+    drawTrinket(L.trinket, 90 + slot * (n + .5));
+  } else {
+    const groups = [];
+    if (L.left.length) groups.push({ kind: 'spines', items: L.left, w: L.left.reduce((a, it) => a + it.w * S, 0) });
+    groups.push({ kind: 'feat', w: 58 * S });
+    if (L.stack.length) groups.push({ kind: 'pile', items: L.stack, w: Math.max(...L.stack.map(it => it.w)) * S });
+    groups.push({ kind: 'trinket', w: 110 });
+    if (L.right.length) groups.push({ kind: 'spines', items: L.right, w: L.right.reduce((a, it) => a + it.w * S, 0) });
+    const totalW = groups.reduce((a, g) => a + g.w, 0);
+    const gap = groups.length > 1 ? (W - 180 - totalW) / (groups.length - 1) : 0;
+    let gx = 90;
+    groups.forEach(g => {
+      if (g.kind === 'spines') { let sx = gx; g.items.forEach(it => { drawSpine(it, sx); sx += it.w * S; }); }
+      else if (g.kind === 'feat') drawCover(L.feat, gx + g.w / 2, baseY - 87 * S / 2, 58 * S, 87 * S, -2);
+      else if (g.kind === 'pile') { let py = baseY; [...g.items].reverse().forEach(it => { py -= it.h * S; drawSlab(it, gx + g.w / 2, py); }); }
+      else drawTrinket(L.trinket, gx + g.w / 2);
+      gx += g.w + gap;
+    });
+  }
+  const wood = x.createLinearGradient(0, baseY, 0, baseY + 27);
+  wood.addColorStop(0, P.wood[0]); wood.addColorStop(.55, P.wood[1]); wood.addColorStop(1, P.wood[2]);
+  x.shadowColor = 'rgba(58,42,30,.3)'; x.shadowBlur = 10; x.shadowOffsetY = 4;
+  x.fillStyle = wood; rr(90, baseY, W - 180, 27, 8); x.fill();
+  x.shadowColor = 'transparent'; x.shadowBlur = 0; x.shadowOffsetY = 0;
+  // caption
+  x.font = 'italic ' + serif(400).replace('%s', 36);
+  const capA = 'Most read: ', capB = String(L.feat.b.title || 'Untitled'), capC = ` \u00b7 ${L.feat.pages.toLocaleString('en-US')} pages`;
+  const wA = x.measureText(capA).width, wB = x.measureText(capB).width, wC = x.measureText(capC).width;
+  x.textAlign = 'left';
+  x.fillStyle = P.muted; x.fillText(capA, W / 2 - (wA + wB + wC) / 2, 1692);
+  x.fillStyle = P.ink; x.fillText(capB, W / 2 - (wA + wB + wC) / 2 + wA, 1692);
+  x.fillStyle = P.muted; x.fillText(capC, W / 2 - (wA + wB + wC) / 2 + wA + wB, 1692);
+  x.textAlign = 'center';
+  let y = 1692;
+  if (st.shelf.some(e => !e.finished)) {
+    y += 52;
+    x.font = sans(400).replace('%s', 29);
+    const lw = x.measureText('still reading').width;
+    ribbon(W / 2 - lw / 2 - 24, y - 16, 13, 32);
+    x.fillStyle = P.muted; x.textAlign = 'left'; x.fillText('still reading', W / 2 - lw / 2, y); x.textAlign = 'center';
+  }
+  if (st.best) { x.fillStyle = P.ink; x.font = 'italic ' + serif(400).replace('%s', 38); x.fillText(`Biggest day: ${st.best.pages} pages on ${msDayLabel(st.best.date)}`, W / 2, y + 72); }
+  x.fillStyle = P.up; x.font = 'italic ' + serif(600).replace('%s', 42);
+  x.fillText(msClosing(st), W / 2, y + 136);
+  try { x.letterSpacing = '12px'; } catch (e) {}
+  x.fillStyle = P.muted; x.font = sans(600).replace('%s', 28);
+  x.fillText('EVERQUINN', W / 2, H - 66);
+  return await new Promise(res => cv.toBlob(res, 'image/png'));
+}
+async function shareMonthly(st) {
+  try {
+    const blob = await msCardPng(st);
+    if (!blob) throw new Error('no image');
+    const file = new File([blob], `everquinn-${MS_MONTHS[st.m].toLowerCase()}-${st.y}.png`, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: `${MS_MONTHS[st.m]} ${st.y} in reading` }); return; }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    say('Summary image saved');
+  } catch (e) {
+    if (e && e.name === 'AbortError') return;
+    try { await navigator.clipboard.writeText(msShareText(st)); say('Summary copied \u2014 paste it anywhere'); }
+    catch (e2) { say('Sharing is not available here'); }
+  }
+}
+window.monthlyCompute = computeMonthly;
+window.monthlyOpen = k => openMonthlyCard(k, 'calendar');
+window.monthlyCal = y => openMonthlyCalendar(y || new Date().getFullYear());
+window.monthlyState = () => msState;
+window.monthlyMaybe = maybeMonthlyPopup;
+window.monthlyShareText = msShareText;
+window.monthlyPng = msCardPng;
+window.monthlyClose = closeMonthly;
+
 // Test hooks (the date logic must be mockable before January).
 window.rewindSetNow = iso => { REWIND_NOW = iso ? new Date(iso) : null; };
 window.rewindGate = { inWindow: rwInWindow, afterWindow: rwAfterWindow, frame: rwFrameAvailable, settings: rwSettingsAvailable };
@@ -4555,7 +6085,7 @@ render();
   if (healed) { save(); render(); }
 })();
 window.addEventListener('resize', () => { if (view === 'home') requestAnimationFrame(fitFlatBook); });
-if (needsWelcome()) showWelcome();
+if (needsWelcome()) showWelcome(); else setTimeout(maybeMonthlyPopup, 600);
 </script>
 <script>
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
