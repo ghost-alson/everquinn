@@ -20,6 +20,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   if (new URL(req.url).origin !== self.location.origin) return; // never touch outside requests (covers, weather)
+  if (new URL(req.url).searchParams.has('nocache')) return; // version check (7.1): always go to the network, never serve the cached page
   const isPage = req.mode === 'navigate';
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);

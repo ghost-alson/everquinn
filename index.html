@@ -277,6 +277,39 @@ textarea{font:inherit;font-size:16px;padding:.6rem .7rem;border:1px solid var(--
 .sslot.edit{border:2px dashed #b9822a;background:rgba(185,130,42,.06);cursor:pointer;align-items:center;text-align:center}
 .sslot.edit .lbl{font-size:.72rem;color:#b9822a;font-weight:700}
 .sslot.edit .sub2{display:block;font-size:.62rem;color:#7a6650;font-weight:400;margin-top:.15rem}
+/* Shelf picker redesign (0.95alpha1): card grid, plant grid, cover search, slot icons */
+.pk-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.pk-card{background:#fffdf6;border:1px solid #e3d3ae;border-radius:12px;padding:.7rem .6rem .6rem;text-align:center;cursor:pointer}
+.pk-card b{display:block;font-size:.92rem;font-family:Georgia,serif;color:#3a2a1e}
+.pk-mini{position:relative;display:block;height:64px;background:#e9dcc2;border-radius:8px;overflow:hidden;margin-bottom:.5rem}
+.pk-mini i{position:absolute;bottom:16px;width:9px;border-radius:2px 2px 0 0}
+.pk-mini i.hb{left:14px;height:8px;border-radius:2px;bottom:auto}
+.pk-mini b{position:absolute;left:8px;right:8px;bottom:12px;height:4px;background:#b08d5a;border-radius:2px}
+.pk-mini .pk-cov{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);width:30px;height:42px;border-radius:2px;background:#7a5c8f;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.pk-mini svg{position:absolute;bottom:16px;left:50%;transform:translateX(-50%)}
+.pk-sect{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#a08a68;margin:.9rem 0 .5rem;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+.pk-plants{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.pk-plant{background:#fffdf6;border:1px solid #e3d3ae;border-radius:12px;padding:.6rem .4rem .5rem;text-align:center;cursor:pointer}
+.pk-plant svg{width:54px;height:62px}
+.pk-plant b{display:block;font-size:.82rem;font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:#3a2a1e;margin-top:2px}
+.pk-decor{display:flex;gap:.6rem}
+.pk-decor .pk-plant{flex:1}
+.pk-decor .pk-plant .em{font-size:1.7rem;line-height:1.1;display:block}
+.pk-search{width:100%;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:.9rem;padding:.55rem .7rem;border:1px solid #d9c48f;border-radius:10px;background:#fffdf6;color:#3a2a1e;outline:none;margin-bottom:.6rem;position:sticky;top:0;z-index:1}
+.pk-search::placeholder{color:#a08a68}
+.pk-book{display:flex;align-items:center;gap:.7rem;width:100%;background:#fffdf6;border:1px solid #e3d3ae;border-radius:12px;padding:.5rem .7rem .5rem .5rem;margin-bottom:.5rem;text-align:left;cursor:pointer}
+.pk-book .gcov{width:36px;flex:none}
+.pk-book b{display:block;font-size:.92rem;font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:#3a2a1e}
+.pk-book small{font-size:.76rem;color:#7a6650;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+.pk-book.hide{display:none}
+.pk-nores{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:.85rem;color:#7a6650;text-align:center;padding:.6rem 0 .2rem;display:none}
+.pk-nores.show{display:block}
+.pk-hint{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:.85rem;color:#7a6650;text-align:center;padding:.6rem 0 .2rem;display:none}
+.pk-hint.show{display:block}
+.slot-ic{width:52px;height:52px;stroke:#6b5636;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.slot-ic.empty{width:34px;height:34px;stroke:#b39b6d;stroke-width:2.2}
+.sslot.edit{flex-direction:column;justify-content:center;gap:.35rem}
+.slot-lbl{display:block;font-size:.62rem;color:#a08a68;font-weight:400;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
 .sslot .hstack{display:flex;flex-direction:column;align-items:flex-start;gap:0;width:100%;min-width:0}
 .sslot .hstack i{display:flex;align-items:center;width:100%;min-width:0;border-radius:2px;padding:0 7px;box-sizing:border-box}
 .sslot .hstack i span{font:600 .62rem/1.1 system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -607,7 +640,7 @@ textarea{font:inherit;font-size:16px;padding:.6rem .7rem;border:1px solid var(--
 .swgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:.5rem}
 .swlab{font-size:.8rem;color:var(--muted);margin:.6rem 0 .1rem}
 .swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.4rem}
-.wallsw{aspect-ratio:1;border-radius:10px;border:1.5px solid var(--line);cursor:pointer;padding:0;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.wallsw{aspect-ratio:1;border-radius:10px;border:1.5px solid var(--line);cursor:pointer;padding:0;box-shadow:0 1px 3px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}
 .wallsw.sel{border-color:#fff;box-shadow:0 0 0 2px var(--marker)}
 .wallsw.locked{opacity:.45}
 .wallsw:disabled{cursor:not-allowed}
@@ -677,6 +710,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--marker)}
 .gcov{display:block;position:relative;aspect-ratio:2/3;border-radius:3px 8px 8px 3px;border-left:5px solid rgba(0,0,0,.35);background-size:cover;background-position:center;box-shadow:0 3px 8px rgba(0,0,0,.35);overflow:hidden;background-image:linear-gradient(105deg,rgba(255,255,255,.14),rgba(255,255,255,0) 45%)}
 .gcov::after{content:'';position:absolute;inset:5px 5px 5px 3px;border:1px solid rgba(240,200,110,.6);border-radius:2px;pointer-events:none}
 .gcov.img::after{display:none}
+.gcov-img{position:absolute;inset:0;background-size:cover;background-position:center}
 .gtt{position:absolute;left:12%;right:10%;top:14%;font:700 .78rem/1.2 var(--serif);color:rgba(255,244,220,.95);text-align:center;text-shadow:0 -1px 0 rgba(0,0,0,.45);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .gau{position:absolute;left:10%;right:8%;bottom:9%;font:italic 500 .6rem var(--serif);color:rgba(255,244,220,.8);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gcov.sm{box-shadow:0 2px 4px rgba(0,0,0,.3);border-left-width:3px}
@@ -685,7 +719,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--marker)}
 .gcov.sm .gau{display:none}
 .gcov.lg{width:9rem;margin:0 auto}
 .gcov.lg .gtt{font-size:1.05rem}
-.gcov.lg .gau{font-size:.8rem}
+.gcov.lg .gau{font-size:.8rem;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .emptyc{text-align:center;padding:2.5rem 1rem;display:flex;flex-direction:column;gap:.3rem;color:var(--muted);font-size:.85rem}
 .emptyc b{font:700 1.1rem var(--serif);color:var(--ink)}
 .fab{position:fixed;right:1rem;bottom:calc(5.2rem + env(safe-area-inset-bottom,0px));width:3.5rem;height:3.5rem;border-radius:50%;border:0;background:var(--marker);color:#2a1d15;font-size:2rem;line-height:1;box-shadow:0 4px 12px rgba(0,0,0,.4);cursor:pointer;z-index:6}
@@ -773,6 +807,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--marker)}
 #msbg[hidden]{display:none}
 #pnbg[hidden]{display:none}
 #msbg .sheet{max-height:94dvh;overflow:auto}
+#shpbg .sheet{max-height:94vh;max-height:94dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;min-height:0}
 #pnbg .sheet{max-height:94dvh;overflow:auto}
 .banner{width:calc(100% + 2rem);height:8.06rem;margin:-1.25rem -1rem 0;background:var(--soft);background-size:cover;background-position:center;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 96%);mask-image:linear-gradient(to bottom,#000 55%,transparent 96%)}
 .who{display:flex;align-items:center;gap:.7rem}
@@ -839,7 +874,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--marker)}
 .mscov .msrib{top:-7px;left:11px;margin:0;width:5px;height:16px}
 .msph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:.35rem;text-align:center;color:#f7ecd6}
 .msph b{font:700 .58rem var(--serif);line-height:1.25}
-.msph span{font-size:.44rem;opacity:.85;margin-top:.15rem}
+.msph span{font-size:.38rem;opacity:.85;margin-top:.15rem}
 .msbar{height:9px;border-radius:3px;background:linear-gradient(#b07c44,#8a5a2e 55%,#6f4522);box-shadow:0 3px 5px rgba(58,42,30,.3)}
 .mscaption{text-align:center;font:italic 400 .8rem var(--serif);color:#7a6650;margin:.45rem 0 0}
 .mscaption i{color:#3a2a1e}
@@ -992,8 +1027,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--marker)}
 .xmas-ginger svg{width:100%;height:auto;display:block;overflow:visible}
 .xmas-wreath{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:70px;height:70px;z-index:2;pointer-events:none;display:none}.winbox.wreath-on .xmas-wreath{display:block}
 .xmas-wreath svg{width:100%;height:auto;display:block;overflow:visible}
-.xmas-tree{position:absolute;left:calc(-.2rem - 15px);bottom:6px;width:200px;z-index:0;background:none;border:0;padding:0;cursor:pointer}
-@media (min-width:411px){.xmas-tree{width:172px}}
+/* Tree width shrinks as the viewport widens, so the gap to the stockings
+   (which drop as the window grows) stays about 45px on any phone width. */
+.xmas-tree{position:absolute;left:calc(-.2rem - 15px);bottom:6px;width:clamp(148px, calc(720px - 133vw), 242px);z-index:0;background:none;border:0;padding:0;cursor:pointer}
 .xmas-tree svg{width:100%;height:auto;display:block;overflow:visible}
 .xmas-tree.lights-off .xmas-lights{display:none}
 .xmas-stockings{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 2px);display:flex;gap:6px;z-index:5}
@@ -1232,11 +1268,19 @@ html.bg *,html.bg *::before,html.bg *::after{animation-play-state:paused!importa
 #rewind .rw-quote{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-style:italic;font-size:1.7rem;line-height:1.35;font-weight:500}
 #rewind .rw-seeyou{font-family:'Anton','Arial Narrow',sans-serif;font-weight:400;font-size:2.9rem;letter-spacing:.01em;margin-top:1.4rem;line-height:1.05}
 #rewind .rw-empty{font-size:.95rem;opacity:.85;line-height:1.5;margin-top:1rem}
+#fatal{position:fixed;inset:0;z-index:200;background:var(--paper);display:flex;align-items:center;justify-content:center;padding:1.5rem}
+.fatal-card{max-width:22rem;text-align:center}
+.fatal-card h1{font-size:1.25rem;margin:0 0 .6rem}
+.fatal-card p{font-size:.9rem;line-height:1.55;color:var(--muted);margin:0 0 1.1rem}
+.fatal-card .fatal-err{font-size:.72rem;color:var(--muted);opacity:.75;word-break:break-word;margin:0 0 1.1rem}
+.fatal-btns{display:grid;gap:.55rem}
+.fatal-btns .link{background:none;border:0;color:var(--marker);font-size:.85rem;font-weight:600;cursor:pointer;padding:.3rem}
 
 </style>
 </head>
 <body>
 <div class="storewarn" id="storewarn" hidden></div>
+<div class="storewarn" id="updatebar" hidden></div>
 <div class="app" id="app"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="dq-sh" cx="35%" cy="30%" r="85%"><stop offset="0%" stop-color="#fff" stop-opacity=".28"/><stop offset="70%" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="dq-shL" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fff" stop-opacity=".16"/><stop offset="45%" stop-color="#fff" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".12"/></linearGradient><linearGradient id="shP" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fff" stop-opacity=".14"/><stop offset="45%" stop-color="#fff" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".14"/></linearGradient></defs></svg>
 <div id="toast" role="status"></div>
@@ -1251,6 +1295,9 @@ html.bg *,html.bg *::before,html.bg *::after{animation-play-state:paused!importa
 <div id="rewind" hidden></div>
 <script>
 const KEY = 'booktracker:v1';
+// The running build, for the update check (7.1): the check fetches the
+// latest index.html and compares its APP_VERSION marker with this one.
+const APP_VERSION = '1.0beta';
 const SHELVES = ['reading', 'to-read', 'finished', 'resting'];
 let data = { books: [], sessions: [], nextId: 1 };
 
@@ -1306,7 +1353,11 @@ const NEAR_CHARS = 3500000; // roughly 70% of the usual 5 MB browser limit
 // Room for one more photo: refuse before the saved data gets dangerously close to the limit,
 // so a spine photo can never be the thing that fills storage (save() already warns at 70% and on full)
 const STORE_HARD_CHARS = 4500000;
-const storeRoom = extra => { try { return JSON.stringify(data).length + extra <= STORE_HARD_CHARS; } catch (e) { return true; } };
+// The length of the data as last saved (7.4): storeRoom reuses it instead of
+// re-serializing the whole library on every call. Set once at load and on
+// every successful save; mutations are always followed by save().
+let lastJsonLen = null;
+const storeRoom = extra => { try { const len = lastJsonLen == null ? JSON.stringify(data).length : lastJsonLen; return len + extra <= STORE_HARD_CHARS; } catch (e) { return true; } };
 let storeIssue = null, storeLocked = false, warnHidden = null;
 const isFull = e => !!e && (e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED' || e.code === 22 || e.code === 1014);
 function drawWarn() {
@@ -1318,6 +1369,33 @@ function drawWarn() {
   document.getElementById('sw-go').onclick = () => go('settings');
   document.getElementById('sw-x').onclick = () => { warnHidden = storeIssue; drawWarn(); };
 }
+
+// ---- Fatal fallback ----
+// If anything throws while the app is running and nothing catches it, show a
+// friendly screen instead of leaving a blank or half-drawn page. The data is
+// never touched by this screen: Reload retries from the saved data, Download
+// hands the saved data back as a file, and Settings is attempted (it may fail
+// the same way, in which case the screen stays up). Self-contained on purpose:
+// it is defined before the data load, so it cannot rely on helpers defined
+// later in the file.
+let fatalShown = false;
+function showFatal(err) {
+  if (fatalShown) return; fatalShown = true;
+  try {
+    const escF = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const msg = err && err.message ? String(err.message) : (typeof err === 'string' ? err : '');
+    const raw = (() => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } })();
+    const div = document.createElement('div');
+    div.id = 'fatal';
+    div.innerHTML = '<div class="fatal-card"><h1>Something went wrong</h1><p>Everquinn hit a problem it could not recover from. Your books and data are safe \u2014 nothing was deleted.</p>' + (msg ? '<p class="fatal-err">' + escF(msg.slice(0, 200)) + '</p>' : '') + '<div class="fatal-btns"><button class="primary" id="fatal-reload">Reload the app</button><button class="link" id="fatal-set">Open Settings</button><button class="link" id="fatal-dl">Download my data</button></div></div>';
+    document.body.appendChild(div);
+    document.getElementById('fatal-reload').onclick = () => location.reload();
+    document.getElementById('fatal-set').onclick = () => { try { go('settings'); div.remove(); fatalShown = false; } catch (e) {} };
+    document.getElementById('fatal-dl').onclick = () => { try { const blob = new Blob([raw], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'everquinn-data-' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); } catch (e) {} };
+  } catch (e) { /* the fallback itself failed; nothing more can be shown */ }
+}
+window.addEventListener('error', e => showFatal(e.error || e.message));
+window.addEventListener('unhandledrejection', e => showFatal(e.reason));
 
 // ---- Load ----
 (function loadData() {
@@ -1342,15 +1420,16 @@ function drawWarn() {
     }
   }
   data = migrate(parsed || data);
+  try { lastJsonLen = JSON.stringify(data).length; } catch (e) {}
   drawWarn();
 })();
 
 function save() {
   memo = null;
-  data.edits = (data.edits || 0) + 1; data.since = data.since || Date.now();
   if (storeLocked) return false;
+  data.edits = (data.edits || 0) + 1; data.since = data.since || Date.now();
   let json;
-  try { json = JSON.stringify(data); localStorage.setItem(KEY, json); }
+  try { json = JSON.stringify(data); localStorage.setItem(KEY, json); lastJsonLen = json.length; }
   catch (e) {
     const full = isFull(e);
     storeIssue = full ? 'full' : 'blocked'; drawWarn();
@@ -1420,7 +1499,7 @@ const dayLabel = k => parse(k).toLocaleDateString('en-GB', { weekday: 'short', d
 // but the compact forms above drop the year, so a book started in 2024 reads the same as one from 2026.
 const shortDateY = k => parse(k).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 const dayLabelY = k => parse(k).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
-const covHtml = (b, cls, col) => `<span class="gcov ${cls || ''} ${b.cover ? 'img' : ''}" style="background-color:${col || BOOKCOVERS[b.id % BOOKCOVERS.length]};${cvStyle(b.cover)}">${b.cover ? '' : `<span class="gtt">${esc(displayTitle(b) || 'Untitled')}</span><span class="gau">${esc(b.authors || '')}</span>`}</span>`;
+const covHtml = (b, cls, col) => `<span class="gcov ${cls || ''} ${b.cover ? 'img' : ''}" style="background-color:${col || BOOKCOVERS[b.id % BOOKCOVERS.length]}"><span class="gtt">${esc(displayTitle(b) || 'Untitled')}</span><span class="gau">${esc(b.authors || '')}</span>${b.cover ? `<span class="gcov-img" style="${cvStyle(b.cover)}"></span>` : ''}</span>`;
 // The label a user types for a book, shown on its spine and cover
 // in place of the title when there is no spine/cover art.
 const displayTitle = b => (b.titleLabel || '').trim() || b.title;
@@ -1570,7 +1649,11 @@ function renderLibrary() {
   rebind();
   // Keep the current shelf's pill in view when the row scrolls.
   const stEl = app.querySelector('.stabs'), onEl = stEl && stEl.querySelector(`[data-tab="${tab}"]`);
-  if (onEl) stEl.scrollLeft = Math.max(0, onEl.offsetLeft - (stEl.clientWidth - onEl.offsetWidth) / 2);
+  if (onEl) { // scroll only as far as needed, never centre — the first pill must never be shoved off the left edge
+    const sr = stEl.getBoundingClientRect(), br = onEl.getBoundingClientRect();
+    if (br.left < sr.left) stEl.scrollLeft -= Math.ceil(sr.left - br.left);
+    else if (br.right > sr.right) stEl.scrollLeft += Math.ceil(br.right - sr.right);
+  }
   document.getElementById('ls').value = lsort;
   document.getElementById('ls').onchange = e => { lsort = e.target.value; document.getElementById('llist').innerHTML = libListHtml(); rebind(); };
   document.getElementById('lq').oninput = e => { lq = e.target.value; document.getElementById('llist').innerHTML = libListHtml(); const cap = document.getElementById('lcap'); cap.hidden = !lq; cap.innerHTML = lq ? capHtml() : ''; rebind(); app.querySelectorAll('[data-tab]').forEach(el => el.classList.toggle('on', el.dataset.tab === tab && !lq)); };
@@ -1644,7 +1727,7 @@ function addDetails() {
   // The + badges open the same photo action sheet as the book page
   document.getElementById('spb').onclick = () => { addPhoto = 'spine'; render(); };
   document.getElementById('cvb').onclick = () => { addPhoto = 'cover'; render(); };
-  document.getElementById('cvf').onchange = async e => { const fl = e.target.files[0]; if (!fl) return; try { d.cover = await fileToCover(fl); try { d.col = await coverAvg(d.cover); } catch (y) { d.col = ''; } render(); } catch (x) { imgWarn(isHeic(fl) ? heicMsg : undefined); } };
+  document.getElementById('cvf').onchange = async e => { const fl = e.target.files[0]; if (!fl) return; try { const url = await fileToCover(fl); if (!storeRoom(url.length - (d.cover || '').length)) { spWarn('Not enough room for a cover photo \u2014 remove a cover or spine photo first.'); return; } d.cover = url; try { d.col = await coverAvg(d.cover); } catch (y) { d.col = ''; } render(); } catch (x) { imgWarn(isHeic(fl) ? heicMsg : undefined); } };
   document.getElementById('spf').onchange = async e => {
     const fl = e.target.files[0]; if (!fl) return;
     try {
@@ -2116,7 +2199,7 @@ function summaryRowsHtml(b) {
   const w = audio ? 'minutes' : 'pages';
   const rows = [];
   if (s.start && s.finish) rows.push(['Started – finished', shortDateY(s.start) + ' – ' + shortDateY(s.finish)]);
-  if (s.days) rows.push(['Days taken', s.days + (s.days === 1 ? ' day' : ' days') + ' · ' + s.readDays + ' reading ' + (s.readDays === 1 ? 'day' : 'days')]);
+  if (s.days) rows.push(['Days taken', s.days + (s.days === 1 ? ' day' : ' days') + (s.readDays ? ' · ' + s.readDays + ' reading ' + (s.readDays === 1 ? 'day' : 'days') : '')]);
   rows.push(['Sessions', String(s.sessions)]);
   rows.push(['Timed reading', s.timedSec ? durHm(s.timedSec) + ' across ' + s.timedCount + ' timed session' + (s.timedCount === 1 ? '' : 's') + (s.untimedCount ? ' · ' + s.untimedCount + ' untimed' : '') : 'No timed sessions']);
   if (s.sessions) rows.push(['Average', s.avgSession + ' ' + w + ' a session']);
@@ -2333,7 +2416,7 @@ function renderBook() {
   if (!b) return go('library');
   const sess = data.sessions.filter(s => s.bookId === b.id).sort((x, y) => y.date.localeCompare(x.date) || y.createdAt - x.createdAt);
   const u = unitOf(b), notes = data.notes.filter(n => n.bookId === b.id).sort((x, y) => y.createdAt - x.createdAt);
-  const read = readOf(b.id), pct = pctOf(b), days = new Set(sess.map(s => s.date)).size, scol = spineCol(b), timedSec = sess.reduce((a, s) => a + (s.durationSec || 0), 0);
+  const finDone = b.status === 'finished' && !!b.totalPages, read = finDone ? b.totalPages : readOf(b.id), pct = finDone ? 100 : pctOf(b), days = new Set(sess.map(s => s.date)).size, scol = spineCol(b), timedSec = sess.reduce((a, s) => a + (s.durationSec || 0), 0);
   app.innerHTML = `<div class="bnav"><button class="link back" id="back">&lsaquo; ${bookFrom === 'calendar' ? 'Calendar' : bookFrom === 'series' ? 'Series' : 'Library'}</button></div><p class="tpw" id="cvmsg" hidden></p><p class="tpw" id="spmsg" hidden></p><input type="file" id="chf" accept="image/jpeg,image/png,image/webp" hidden><input type="file" id="spf" accept="image/jpeg,image/png,image/webp" hidden>
     <div class="bhero"><div class="bhero2"><span class="imgw"><span class="bspv" style="background-color:${scol};${b.spine ? cvStyle(b.spine) : ''}">${b.spine ? '' : `<span style="font-size:${spineFont(displayTitle(b), 216, 40)}rem${lum(scol) > .6 ? ';color:#2a2018;text-shadow:none' : ''}">${esc(displayTitle(b))}</span>`}</span><button class="plus" id="psp" type="button" aria-label="Spine photo options">${PLUS}</button></span><span class="imgw">${covHtml(b, 'lg')}<button class="plus" id="pch" type="button" aria-label="Cover photo options">${PLUS}</button></span></div><h1>${esc(b.title)}<button class="pen" id="tedit" aria-label="Edit title" title="Edit title">${PEN}</button></h1><p class="by">${esc(b.authors || '')}</p>
       ${b.series ? `<div style="margin-top:.4rem"><button class="serchip" id="serchip" type="button">${esc(b.series)}${b.seriesN != null ? ' &middot; #' + b.seriesN : ''} <span aria-hidden="true">&rsaquo;</span></button></div>` : ''}
@@ -2401,7 +2484,7 @@ function renderBook() {
     tps.onclick = saveTotal;
     inp.onkeydown = e => { if (e.key === 'Enter') saveTotal(); };
   }
-  document.getElementById('chf').onchange = async e => { const fl = e.target.files[0]; if (!fl) return; try { b.cover = await fileToCover(fl); try { b.col = await coverAvg(b.cover); } catch (y) { delete b.col; } save(); render(); say('Cover photo saved'); } catch (x) { imgWarn(isHeic(fl) ? heicMsg : undefined); } };
+  document.getElementById('chf').onchange = async e => { const fl = e.target.files[0]; if (!fl) return; try { const url = await fileToCover(fl); if (!storeRoom(url.length - (b.cover || '').length)) { spWarn('Not enough room for a cover photo \u2014 remove a cover or spine photo first.'); return; } const oldCover = b.cover, oldCol = b.col; b.cover = url; try { b.col = await coverAvg(b.cover); } catch (y) { delete b.col; } if (save()) { render(); say('Cover photo saved'); } else { b.cover = oldCover; if (oldCol) b.col = oldCol; else delete b.col; render(); } } catch (x) { imgWarn(isHeic(fl) ? heicMsg : undefined); } };
   document.getElementById('spf').onchange = async e => {
     const fl = e.target.files[0]; if (!fl) return;
     try {
@@ -2675,18 +2758,21 @@ function fitFlatBook() {
   const tab = document.querySelector('.tablet');
   if (!fl || !tab) return;
   const img = fl.querySelector('.flimg') || fl.querySelector('.flsp');
-  if (!img) return;
   const fr = fl.getBoundingClientRect();
   const tr = tab.getBoundingClientRect();
   const availW = tr.left - fr.left - 8;
   if (fr.width <= availW) return;
   const newW = Math.max(40, Math.floor(availW));
-  const newH = Math.max(20, Math.round(newW * fr.height / fr.width));
   fl.style.width = newW + 'px';
-  fl.style.height = newH + 'px';
-  fl.style.minHeight = newH + 'px';
-  img.style.width = newH + 'px';
-  img.style.height = (fl.classList.contains('flatimg') ? newW : newW - 7) + 'px';
+  if (img) {
+    // A photo inside keeps its aspect: shrink the book's height to match.
+    const newH = Math.max(20, Math.round(newW * fr.height / fr.width));
+    fl.style.height = newH + 'px';
+    fl.style.minHeight = newH + 'px';
+    img.style.width = newH + 'px';
+    img.style.height = (fl.classList.contains('flatimg') ? newW : newW - 7) + 'px';
+  }
+  // Without a photo the plain book keeps its thickness and just gets shorter.
 }
 const bdDaysIn = m => [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
 const bdValid = b => !!b && Number.isInteger(b.m) && b.m >= 1 && b.m <= 12 && Number.isInteger(b.d) && b.d >= 1 && b.d <= bdDaysIn(b.m);
@@ -2773,6 +2859,7 @@ let bdayAudio = null, bdaySongPending = false, bdaySongPlayed = false, bdayPause
 function bdayPause() { if (bdayAudio && !bdayAudio.paused) { bdayPausedByUs = true; bdayAudio.pause(); } }
 function bdaySong() {
   if (!fwSoundOn()) return;
+  if (xmasAudio && !xmasAudio.paused) xmasPause(); // birthday wins on the day — pause the Christmas song if it is playing
   if (bdayAudio && !bdayAudio.paused) return;
   if (!bdayAudio) {
     bdayAudio = new Audio(BDAY_AUDIO); bdayAudio.preload = 'auto'; bdayAudio.loop = true; window.bdayAudioEl = bdayAudio;
@@ -2925,6 +3012,7 @@ let xmasAudio = null, xmasSongPending = false, xmasSongPlayed = false, xmasPause
 // we made ourselves (muting) never auto-resumes.
 function xmasPause() { if (xmasAudio && !xmasAudio.paused) { xmasPausedByUs = true; xmasAudio.pause(); } }
 function xmasSong() {
+  if (isBirthdayToday()) return; // birthday wins on the day — the Christmas song stays paused
   if (!fwSoundOn()) return;
   if (xmasAudio && !xmasAudio.paused) return;
   if (!xmasAudio) {
@@ -2969,7 +3057,7 @@ let xmasSnowT = 0;
 function xmasSnowStop() { if (xmasSnowT) { clearInterval(xmasSnowT); xmasSnowT = 0; } }
 function xmasSnowStart() {
   xmasSnowStop();
-  if (!isDecember() || !seasonalDecorOn() || celebReduced() || data.blind) return;
+  if (!isDecember() || isBirthdayToday() || !seasonalDecorOn() || celebReduced() || data.blind) return;
   xmasSnowT = setInterval(() => {
     const c = document.querySelector('.xmas-snow');
     if (!c) { xmasSnowStop(); return; }
@@ -3116,10 +3204,15 @@ function renderTimer() {
 document.getElementById('n-home').onclick = () => go('home');
 document.getElementById('n-lib').onclick = () => go('library');
 // ---- Levels: 25 levels, each with its own title ----
-// Level n starts at XP_K x n x (n - 1) XP, so the top level needs the same 495,000 XP that level 100 needed on the old 100-level ladder.
+// Fast start (8.1): the first five levels cost half XP, so a new reader
+// levels up every few books instead of every five. From level 6 the old
+// curve resumes, shifted down by 12,375 XP (exactly what the fast start
+// saved), so no level ever costs more than before; the top level needs
+// 482,625 XP instead of 495,000. L(L-1) is always even, so the half-XP
+// thresholds are always whole numbers.
 const MAXLV = 25, XP_K = 825;
-const lvStart = L => XP_K * L * (L - 1);
-const lvNeed = L => 2 * XP_K * L; // XP from the start of level L to the start of level L + 1
+const lvStart = L => L <= 1 ? 0 : L <= 5 ? XP_K / 2 * L * (L - 1) : XP_K * L * (L - 1) - 12375;
+const lvNeed = L => (L <= 5 ? XP_K : 2 * XP_K) * L; // XP from the start of level L to the start of level L + 1
 const LEVEL_TITLES = [
   'Seedling Reader',
   'Bookmark Keeper',
@@ -3148,7 +3241,12 @@ const LEVEL_TITLES = [
   'Grand Librarian'
 ];
 // Seeds, sill decor, wall colours and the like arrive at these levels; each item's tier number points into this list.
-const UNLOCK_AT = [1, 3, 5, 7, 9, 12, 14, 17, 20, 23, 25];
+// Unlocks arrive earlier (8.2): the first new set of goodies now comes
+// with the first level-up instead of the third, and every tier after
+// that sits one or two levels lower, so the early game hands you things
+// to play with. No tier moved later, so nobody loses an unlock they
+// already have; more unlocks can be added for the later levels any time.
+const UNLOCK_AT = [1, 2, 4, 6, 8, 10, 13, 16, 19, 22, 25];
 const TIERS = UNLOCK_AT.map(l => [l, LEVEL_TITLES[l - 1]]);
 const tierOf = lv => LEVEL_TITLES[Math.min(Math.max(lv, 1), MAXLV) - 1];
 const withArticle = t => (/^[aeiou]/i.test(t) ? 'an ' : 'a ') + t;
@@ -3186,7 +3284,7 @@ function calCardInner(off) {
   for (let i = lead + dim; i < 42; i++) html += '<span class="sq e"></span>'; // always six week rows, so the card never changes height between months
   const yearDays = new Set();
   data.sessions.forEach(s => { const d = parse(s.date); if (d.getFullYear() === fy) yearDays.add(s.date); });
-  const foot = `<div class="calfoot"><span title="Days read this year">${yearDays.size} days</span></div>`;
+  const foot = `<div class="calfoot"><span title="Days read this year">${plural(yearDays.size, 'day')}</span></div>`;
   return `<div class="caltop"><div class="calh"><button data-roll="down" aria-label="Previous month">${CHEVR}</button><b>${label}</b><button data-roll="up" aria-label="Next month">${CHEVL}</button></div>${goalDots('mini')}</div><div class="cgrid">${html}</div>${foot}`;
 }
 function calendar() {
@@ -3381,6 +3479,7 @@ const POTPLANTS = [
   '<path d="M15 23V12" stroke="#5f9a5a" stroke-width="1.8"/><path d="M15 19c-4-1-5-4-5-5 3 0 5 2 5 5zM15 17c3-1 4-3 4-4-3 0-4 2-4 4z" fill="#6fb06a"/><circle cx="12.5" cy="8.5" r="2" fill="#f0a0b8"/><circle cx="17.5" cy="8.5" r="2" fill="#f0a0b8"/><circle cx="15" cy="6.5" r="2" fill="#f0a0b8"/><circle cx="15" cy="10" r="1.6" fill="#f7d070"/>',
   '<path d="M15 23C13 15 17 11 15 5" stroke="#4f8f4f" stroke-width="1.5" fill="none"/><ellipse cx="12" cy="14" rx="3" ry="1.8" fill="#5f9c63" transform="rotate(-30 12 14)"/><ellipse cx="18" cy="11" rx="3" ry="1.8" fill="#6fb06a" transform="rotate(30 18 11)"/><ellipse cx="12.5" cy="7.5" rx="2.6" ry="1.6" fill="#6fb06a" transform="rotate(-20 12.5 7.5)"/><path d="M9 26c-3 2-3 5-2 8M21 26c3 2 3 5 2 8" stroke="#4f8f4f" stroke-width="1.4" fill="none"/>'
 ];
+const PLANT_NAMES = ['Saguaro', 'Monstera', 'Fern', 'Snake Plant', 'Blossom', 'Pothos'];
 function potPlant(ri, w) {
   const k = Math.floor(hsh(ri * 17 + 5) * POTPLANTS.length), pc = POTS[Math.floor(hsh(ri * 23 + 7) * POTS.length)];
   return `<svg class="sdec" viewBox="0 0 30 34" style="width:${w}px" aria-hidden="true">${POTPLANTS[k]}<path d="M8 24h14l-2 10H10z" fill="${pc[0]}"/><rect x="7" y="22.5" width="16" height="3" rx="1" fill="${pc[1]}"/></svg>`;
@@ -3541,6 +3640,29 @@ function shelfCustomHtml() {
     return `<div class="srow custom" style="--covh:${rowH}px;min-height:${maxH + 21}px">${parts.join('')}</div>`;
   }).join('');
 }
+const SLOT_ICONS = {
+  vstack: '<svg class="slot-ic" viewBox="0 0 48 48"><rect x="7" y="10" width="8" height="28" rx="1.5"/><rect x="19" y="14" width="8" height="24" rx="1.5"/><rect x="31" y="8" width="8" height="30" rx="1.5"/></svg>',
+  hstack: '<svg class="slot-ic" viewBox="0 0 48 48"><rect x="7" y="9" width="34" height="8" rx="1.5"/><rect x="7" y="20" width="34" height="8" rx="1.5"/><rect x="7" y="31" width="34" height="8" rx="1.5"/></svg>',
+  cover: '<svg class="slot-ic" viewBox="0 0 48 48"><rect x="13" y="6" width="22" height="36" rx="2"/><line x1="18" y1="14" x2="30" y2="14"/><line x1="18" y1="19" x2="30" y2="19"/></svg>',
+  plant: '<svg class="slot-ic" viewBox="0 0 48 48"><path d="M24 27V15"/><path d="M24 21c-6-1-8.5-5-8.5-9 4.5 0 7.5 3.5 8.5 9z"/><path d="M24 19c5-1 7.5-4.5 7.5-8-4.5 0-6.5 3-7.5 8z"/><path d="M16 27h16l-2.5 12h-11z"/></svg>',
+  decor: '<svg class="slot-ic" viewBox="0 0 48 48"><path d="M24 7c3 3.5 3 7 0 9.5-3-2.5-3-6 0-9.5z"/><line x1="24" y1="16.5" x2="24" y2="19"/><rect x="18" y="19" width="12" height="21" rx="2"/></svg>',
+  empty: '<svg class="slot-ic empty" viewBox="0 0 48 48"><path d="M24 13v22M13 24h22"/></svg>',
+};
+function shelfSlotIcon(sl) {
+  if (!sl || !sl.t) return SLOT_ICONS.empty;
+  if (sl.t === 'object') return (typeof sl.cos === 'string' && sl.cos.indexOf('plant-') === 0) ? SLOT_ICONS.plant : SLOT_ICONS.decor;
+  return SLOT_ICONS[sl.t] || SLOT_ICONS.empty;
+}
+// Faint label under the icon: the type in plain words. Empty slots
+// show only the + icon, no label.
+function shelfSlotLabel(sl) {
+  if (!sl || !sl.t) return '';
+  if (sl.t === 'vstack') return 'vertical stack';
+  if (sl.t === 'hstack') return 'horizontal stack';
+  if (sl.t === 'cover') return 'book cover';
+  if (sl.t === 'object') return (typeof sl.cos === 'string' && sl.cos.indexOf('plant-') === 0) ? 'plant' : 'object';
+  return '';
+}
 function shelfEditHtml() {
   if (!shelfLayout()) data.shelfLayout = shelfSeedLayout();
   const L = shelfLayout();
@@ -3548,16 +3670,23 @@ function shelfEditHtml() {
   const rows = L.map((row, ri) => {
     const hs = row.filter(sl => sl && sl.t === 'hstack');
     // Edit cells mirror the display: a row holding a horizontal stack
-    // is 2 grids, so show the filled slots (plus an empty one to fill)
-    // as 2 equal cells; other rows show all 3 slots.
+    // is 2 grids, so show 2 equal cells; other rows show all 3 slots.
+    // The cells keep each slot on the side it actually lives on, so a
+    // horizontal stack picked on the right never jumps to the left.
     const cells = hs.length
-      ? [...row.map((sl, ci) => ({ sl, ci })).filter(x => x.sl && x.sl.t),
-         ...row.map((sl, ci) => ({ sl, ci })).filter(x => !x.sl || !x.sl.t)].slice(0, 2).map(x => ({ ...x, fl: 'flex:1' }))
+      ? (() => {
+          const filled = row.map((sl, ci) => ({ sl, ci })).filter(x => x.sl && x.sl.t);
+          const empties = row.map((sl, ci) => ({ sl, ci })).filter(x => !x.sl || !x.sl.t);
+          let cs;
+          if (filled.length >= 2) cs = filled.slice(0, 2);
+          else if (filled.length === 1) cs = filled[0].ci === 2 ? [empties[0], filled[0]] : [filled[0], empties[0]];
+          else cs = empties.slice(0, 2);
+          return cs.map(x => ({ ...x, fl: 'flex:1' }));
+        })()
       : row.map((sl, ci) => ({ sl, ci, fl: 'flex:1' }));
     return `<div class="srow custom">${cells.map(({ sl, ci, fl }) => {
-      const label = sl && sl.t ? SHELF_TYPES[sl.t] : 'Empty slot';
-      const sub = sl && sl.t ? 'tap to change' : 'tap to choose';
-      return `<div class="sslot edit" data-slot="${ri}-${ci}" style="${fl}"><span><span class="lbl">${label}</span><span class="sub2">${sub}</span></span></div>`;
+      const lbl = shelfSlotLabel(sl);
+      return `<div class="sslot edit" data-slot="${ri}-${ci}" style="${fl}">${shelfSlotIcon(sl)}${lbl ? `<span class="slot-lbl">${lbl}</span>` : ''}</div>`;
     }).join('')}</div>`;
   }).join('');
   return bar + rows;
@@ -3576,20 +3705,31 @@ function shelfPickSheetHtml() {
   if (!p) return '';
   const close = `<button class="x" data-shelf="closepick" aria-label="Close">&times;</button>`;
   if (p.step === 'type') {
+    const typeCard = (k, mini) => `<div class="pk-card" data-picktype="${k}"><span class="pk-mini">${mini}<b></b></span><b>${SHELF_TYPES[k]}</b></div>`;
+    const minis = {
+      vstack: '<i style="left:12px;height:38px;background:#7a5c8f"></i><i style="left:23px;height:34px;background:#5f9a5a"></i><i style="left:34px;height:40px;background:#c4714a"></i><i style="left:45px;height:36px;background:#5d7fa3"></i>',
+      hstack: '<i class="hb" style="top:14px;width:52px;background:#7a5c8f"></i><i class="hb" style="top:24px;width:46px;background:#5f9a5a"></i><i class="hb" style="top:34px;width:56px;background:#c4714a"></i>',
+      cover: '<span class="pk-cov"></span>',
+      object: potPlant(1, 34),
+    };
     return `<div class="sheetbg" id="shpbg"><div class="sheet" role="dialog" aria-label="What goes here?"><div class="sh"><h3>What goes here?</h3>${close}</div><p class="by">Row ${p.row + 1} \u00b7 Slot ${p.col + 1}</p>
-    ${Object.keys(SHELF_TYPES).map(k => `<button class="cta wide" data-picktype="${k}" style="margin-bottom:.5rem">${SHELF_TYPES[k]}</button>`).join('')}
+    <div class="pk-grid">${Object.keys(SHELF_TYPES).map(k => typeCard(k, minis[k])).join('')}</div>
     <div style="text-align:center;margin-top:.6rem"><button class="link" data-shelf="closepick">Cancel</button></div></div></div>`;
   }
   if (p.kind === 'cover') {
     const fin = data.books.filter(b => b.status === 'finished');
+    // The list starts empty: rows are hidden until the user searches,
+    // so a long library never turns into a long list to scroll.
+    const rows = fin.map(b => `<button class="pk-book hide" data-pickbook="${b.id}" data-name="${esc((displayTitle(b) + ' ' + (b.authors || '')).toLowerCase())}">${covHtml(b, 'sm')}<span><b>${esc(displayTitle(b))}</b><small>${esc(b.authors || '')}</small></span></button>`).join('');
     return `<div class="sheetbg" id="shpbg"><div class="sheet" role="dialog" aria-label="Pick a book"><div class="sh"><h3>Pick a book</h3>${close}</div><p class="by">Its cover will face out on the shelf.</p>
-    ${fin.length ? fin.map(b => `<button class="cta wide" data-pickbook="${b.id}" style="margin-bottom:.5rem">${esc(displayTitle(b))}</button>`).join('') : '<p class="by">No finished books yet.</p>'}
+    <input class="pk-search" id="shelfCoverSearch" type="search" placeholder="Search by title or author\u2026" aria-label="Search books">
+    ${fin.length ? '<p class="pk-hint show" id="shelfCoverHint">Type a title or author to find a book.</p>' + rows + '<p class="pk-nores" id="shelfCoverNoRes">No finished books match that.</p>' : '<p class="by">No finished books yet.</p>'}
     <div style="text-align:center;margin-top:.6rem"><button class="link" data-shelf="closepick">Cancel</button></div></div></div>`;
   }
   if (p.kind === 'object') {
-    const plants = [0, 1, 2, 3, 4, 5].map(n => `<button class="cta wide" data-pickobj="plant-${n}" style="margin-bottom:.5rem">Plant ${n + 1}</button>`).join('');
-    const decors = [['candle', '\u{1F56F}\u{FE0F} Candle'], ['bear', '\u{1F9F8} Bear'], ['tree', '\u{1F384} Tree'], ['cactus', '\u{1F335} Cactus']].map(([id, l]) => `<button class="cta wide" data-pickobj="${id}" style="margin-bottom:.5rem">${l}</button>`).join('');
-    return `<div class="sheetbg" id="shpbg"><div class="sheet" role="dialog" aria-label="Pick an object"><div class="sh"><h3>Pick an object</h3>${close}</div><p class="by">A plant or a decor piece for this slot.</p>${plants}${decors}
+    const plants = [0, 1, 2, 3, 4, 5].map(n => `<div class="pk-plant" data-pickobj="plant-${n}">${potPlant(n, 54)}<b>${PLANT_NAMES[n]}</b></div>`).join('');
+    const decors = [['candle', '\u{1F56F}\u{FE0F}', 'Candle'], ['bear', '\u{1F9F8}', 'Bear'], ['tree', '\u{1F384}', 'Tree'], ['cactus', '\u{1F335}', 'Cactus']].map(([id, em, nm]) => `<div class="pk-plant" data-pickobj="${id}"><span class="em">${em}</span><b>${nm}</b></div>`).join('');
+    return `<div class="sheetbg" id="shpbg"><div class="sheet" role="dialog" aria-label="Pick an object"><div class="sh"><h3>Pick an object</h3>${close}</div><p class="by">A plant or a decor piece for this slot.</p><div class="pk-sect">Plants</div><div class="pk-plants">${plants}</div><div class="pk-sect">Decor</div><div class="pk-decor">${decors}</div>
     <div style="text-align:center;margin-top:.6rem"><button class="link" data-shelf="closepick">Cancel</button></div></div></div>`;
   }
   return '';
@@ -3617,6 +3757,23 @@ function shelfTrimRow(r, keepCol) {
     filled--;
   });
 }
+// Cover search in the shelf picker: the list starts empty and only
+// shows books once the user types. Clearing the search hides every
+// row again and brings the hint back.
+app.addEventListener('input', e => {
+  if (!e.target || e.target.id !== 'shelfCoverSearch') return;
+  const q = e.target.value.trim().toLowerCase();
+  let shown = 0;
+  document.querySelectorAll('#shpbg .pk-book').forEach(r => {
+    const hit = q !== '' && (r.dataset.name || '').indexOf(q) !== -1;
+    r.classList.toggle('hide', !hit);
+    if (hit) shown++;
+  });
+  const hint = document.getElementById('shelfCoverHint');
+  if (hint) hint.classList.toggle('show', q === '');
+  const nr = document.getElementById('shelfCoverNoRes');
+  if (nr) nr.classList.toggle('show', q !== '' && shown === 0);
+});
 // Delegated clicks for the shelf edit UI (tag, edit bar, slots, picker).
 app.addEventListener('click', e => {
   const t = e.target.closest('[data-shelf]');
@@ -3748,6 +3905,7 @@ const BOOKCOVERS = ['#2f7f86', '#8c2f39', '#3f5b9a', '#3f7a52', '#8a4f8f', '#4a7
 // ---- Live weather: on by default for Berlin (Heerstra\u00dfe); change the city or turn it off in Settings ----
 // Only the chosen city's coordinates are sent, to open-meteo.com. Without it the window uses its own simulated weather (WX below).
 const WXKEY = 'booktracker:wx';
+const WXFAILKEY = 'booktracker:wx-fail'; // last failed fetch, so an offline device does not fire a doomed request on every open
 let liveWx = null, wxBusy = false; // liveWx = { wx, t }: the last real weather we know about
 const wmoToWx = c => (c >= 95 || (c >= 80 && c <= 82) || (c >= 51 && c <= 67)) ? 'rain' : ((c >= 71 && c <= 77) || c === 85 || c === 86) ? 'snow' : (c === 45 || c === 48) ? 'fog' : c === 3 ? 'cloudy' : 'clear';
 const weatherSet = () => { const w = data.settings.weather; return w && w.on && Number.isFinite(w.lat) && Number.isFinite(w.lon) ? w : null; };
@@ -3763,7 +3921,11 @@ async function loadLiveWx() {
   if (!w) { liveWx = null; return; }
   const c = readWxCache();
   if (c) liveWx = { wx: c.wx, t: c.t };
-  if ((c && Date.now() - c.t < 30 * 60000) || wxBusy) return;
+  if ((c && Date.now() - c.t < 3 * 3600000) || wxBusy) return; // the cached value is good for three hours now, not thirty minutes
+  try {
+    const f = JSON.parse(localStorage.getItem(WXFAILKEY) || 'null');
+    if (f && f.lat === w.lat && f.lon === w.lon && Date.now() - f.t < 3600000) return; // a fetch failed recently: wait an hour before trying again
+  } catch (e) {}
   wxBusy = true;
   try {
     const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 8000);
@@ -3774,7 +3936,8 @@ async function loadLiveWx() {
     if (!Number.isFinite(code) || weatherSet() !== w) throw new Error('unusable');
     liveWx = { wx: wmoToWx(code), t: Date.now() };
     try { localStorage.setItem(WXKEY, JSON.stringify({ lat: w.lat, lon: w.lon, wx: liveWx.wx, t: liveWx.t })); } catch (e) {}
-  } catch (e) { /* keep the last known weather until the service answers again; the day and night cycle always follows the clock */ }
+  } catch (e) { /* keep the last known weather until the service answers again; the day and night cycle always follows the clock */
+    try { localStorage.setItem(WXFAILKEY, JSON.stringify({ lat: w.lat, lon: w.lon, t: Date.now() })); } catch (e2) {} }
   wxBusy = false;
   if (weatherSet()) drawWx();
   refreshIfStale();
@@ -4020,7 +4183,7 @@ async function runCovers() {
   const local = applySeriesGroups(scan.groups, undo);
   if (local.nb) save();
   const r = coverRun = { done: 0, total: list.length + scan.lone.length, found: 0, years: 0, pages: 0, miss: 0, stop: false, serBooks: local.nb, serGroups: local.ng };
-  let errs = 0, why = '';
+  let errs = 0, why = '', dirty = false;
   coverSummary = '';
   drawCovers();
   for (const b of list) {
@@ -4041,7 +4204,7 @@ async function runCovers() {
         if (oldTotal && oldTotal !== got.pages) rescaleEstimated(b, oldTotal, got.pages);
         r.pages++; gained = true;
       }
-      if (gained) save(); else r.miss++;
+      if (gained) dirty = true; else r.miss++;
     } catch (e) {
       if (e && e.slow) { why = 'slow'; break; }
       if (++errs >= 3) { why = 'offline'; break; }
@@ -4056,7 +4219,7 @@ async function runCovers() {
         if (await verifyLoneSeries(cand)) {
           const got = applySeriesGroups([cand], undo);
           r.serBooks += got.nb; r.serGroups += got.ng;
-          if (got.nb) save();
+          if (got.nb) dirty = true;
         }
       } catch (e) {
         why = e.kind === 'slow' ? 'slow' : 'offline';
@@ -4066,6 +4229,7 @@ async function runCovers() {
       await sleep(800);
     }
   }
+  if (dirty) save(); // one save for the whole run, not one per book
   coverRun = null;
   serUndoList = undo.length ? undo : null;
   const foundPart = (r.found || r.years || r.pages) ? 'Found ' + [r.found ? r.found + (r.found === 1 ? ' cover' : ' covers') : '', r.years ? r.years + (r.years === 1 ? ' publish year' : ' publish years') : '', r.pages ? r.pages + (r.pages === 1 ? ' page count' : ' page counts') : ''].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' and $1') + '.' : '';
@@ -4262,7 +4426,7 @@ function windowHtml() {
   const { wx, phase, season } = skyNow();
   const name = wx === 'clear' ? (phase === 'night' ? 'Clear night' : 'Clear') : wx[0].toUpperCase() + wx.slice(1);
   const bm = isBirthdayMonth() && seasonalDecorOn();
-  const xm = isDecember() && seasonalDecorOn();
+  const xm = isDecember() && seasonalDecorOn() && !isBirthdayToday(); // birthday wins on the day — no Christmas set that day
   return `<div class="winwrap"><div class="winbox${data.blind ? ' blind-down wreath-on' : ''}">${bm ? bdayBunting() : ''}${xm ? xmasGarland(bm) : ''}<div class="win" role="img" aria-label="Window: ${name}, ${season}, Germany">${windowSvg()}${fwCanvasHtml()}${xm ? xmasSnow() : ''}</div><div class="blindwrap" id="blindw"><div class="blind ${data.blind ? 'down' : ''}"></div></div>${xm ? xmasGingerbread() : ''}${xm ? xmasWreath() : ''}${xm ? xmasSillLights() : ''}${plantHtml()}${bm ? bdayRibbons() : ''}</div><span class="sill"></span>${bm ? bdaySign() : ''}${xm ? xmasStockings() : ''}</div>`;
 }
 // ---- New Year fireworks (0.75alpha23) ----
@@ -4916,7 +5080,6 @@ function frame() {
   if (!q) return '<div class="frame none"><span class="fq">Save quotes in your Journal to fill this frame.</span></div>';
   return `<button class="frame" id="frame"><span class="fq clamp">&ldquo;${esc(q.text)}&rdquo;</span>${q.by ? `<span class="fa">${esc(q.by)}</span>` : ''}</button>`;
 }
-let tabOpen = false;
 // ---- Tablet icon toggles (0.80alpha22) ----
 // Sound: the Home sound switch (fireworks + seasonal songs). Decor: the
 // seasonal decorations (birthday month + New Year fireworks). Blackout: a
@@ -4990,10 +5153,6 @@ function tablet() {
   // round — at 99% the last spine stays plain until the goal is truly met.
   const filled = Math.max(0, Math.min(SHELF_N, Math.floor(done * SHELF_N / gSafe)));
   const spines = Array.from({ length: SHELF_N }, (_, i) => i < filled ? `<i class="filled c${i % 3}"></i>` : '<i></i>').join('');
-  const mc = {}; data.sessions.forEach(x => { if (x.mood) mc[x.mood] = (mc[x.mood] || 0) + 1; });
-  const top = Object.keys(mc).sort((x, y) => mc[y] - mc[x])[0] || 'none yet';
-  const total = data.sessions.reduce((a, x) => a + x.pages, 0);
-  const more = tabOpen ? `<div class="tx"><span>${esc(tierOf(lv))}</span><span>${lv >= MAXLV ? 'Top level reached' : inLv + ' of ' + need + ' XP to level ' + (lv + 1)}</span><span>${xp} XP in total</span><span>${done} of ${g} books in ${yr}</span><span>${data.sessions.length} sessions, ${total} pages and minutes</span><span>Top mood: ${esc(top)}</span></div>` : '';
   const idle = !timer.since && !timer.acc && !timer.finishing;
   const tb = data.books.find(b => b.id === timer.bookId);
   const trow = timer.finishing ? `<button class="tbtn" data-tt="finish">${TIMERICON}<span>Save session</span></button>`
@@ -5001,7 +5160,7 @@ function tablet() {
     : `<span class="tline"><span class="tclk" id="tclk">${fmt(elapsed())}</span><span class="trow"><button class="tbtn sm" data-tt="${timer.since ? 'pause' : 'resume'}">${timer.since ? 'Pause' : 'Resume'}</button><button class="tbtn sm" data-tt="stop">Stop</button></span></span>`;
   const tp = tabletPick(), sh = tp.shape.id;
   const levelBtn = `<button class="tl" id="tlevel" type="button" aria-label="View levels"><b class="tlv">Lv ${lv}</b><span class="tt">${tierOf(lv)}</span></button>`;
-  const info = `<div class="tinfo"><div class="tlrow">${levelBtn}${ticonsHtml()}</div><span class="bar"><i style="width:${lp}%"></i></span><button class="tgoal" id="tgoal" type="button" aria-label="See finished books"><span class="gshelf">${spines}</span><span class="glabel">${done} of ${gg} ${gg === 1 ? 'book' : 'books'} in ${yr}</span></button></div>`;
+  const info = `<div class="tinfo"><div class="tlrow">${levelBtn}${ticonsHtml()}</div><span class="bar"><i style="width:${lp}%"></i></span><button class="tgoal" id="tgoal" type="button" aria-label="See finished books"><span class="gshelf">${spines}</span><span class="glabel">${done >= gg && gg > 0? 'Goal met \u00b7 ': ''}${done} of ${gg} ${gg === 1 ? 'book' : 'books'} in ${yr}</span></button></div>`;
   if (sh === 'chalkboard') return `<div class="tablet tb-chalk">${info}<div class="ttimer">${trow}</div></div>`;
   if (sh === 'scroll') return `<div class="tablet tb-scroll"><span class="tb-sroll t"></span>${info}<div class="ttimer">${trow}</div><span class="tb-sroll b"></span></div>`;
   if (sh === 'watch') {
@@ -5011,7 +5170,7 @@ function tablet() {
       return `<div class="tablet tb-watch"><span class="wcrown"></span><div class="wface timing"><span class="wring" id="tring" style="--p:${sec / 60 * 100}"></span><span class="wtime" id="wtime">${fmtHM(elapsed())}</span><span class="wctl">${ctl}</span></div>${ticonsHtml()}<span class="wstand"></span></div>`;
     }
     const pill = timer.finishing ? `<button class="wtpill" data-tt="finish" type="button">Save session</button>` : (timerBook() ? `<button class="wtpill" data-tt="start" type="button">◷ Timer</button>` : `<button class="wtpill" data-tt="pick" type="button">◷ Pick a book</button>`);
-    return `<div class="tablet tb-watch"><span class="wcrown"></span><div class="wface"><button class="wtl" id="tlevel" type="button" aria-label="View levels"><span class="wlv">Lv ${lv}</span><span class="wtt">${tierOf(lv)}</span></button><span class="wbar"><i style="width:${lp}%"></i></span><button class="tgoal" id="tgoal" type="button" aria-label="See finished books"><span class="wshelf">${spines}</span><span class="wg">${done} of ${gg} ${gg === 1 ? 'book' : 'books'} in ${yr}</span></button>${pill}</div>${ticonsHtml()}<span class="wstand"></span></div>`;
+    return `<div class="tablet tb-watch"><span class="wcrown"></span><div class="wface"><button class="wtl" id="tlevel" type="button" aria-label="View levels"><span class="wlv">Lv ${lv}</span><span class="wtt">${tierOf(lv)}</span></button><span class="wbar"><i style="width:${lp}%"></i></span><button class="tgoal" id="tgoal" type="button" aria-label="See finished books"><span class="wshelf">${spines}</span><span class="wg">${done >= gg && gg > 0? 'Goal met \u00b7 ': ''}${done} of ${gg} ${gg === 1 ? 'book' : 'books'} in ${yr}</span></button>${pill}</div>${ticonsHtml()}<span class="wstand"></span></div>`;
   }
   return `<div class="tablet tb-classic">${info}<div class="ttimer">${trow}</div></div>`;
 }
@@ -5028,8 +5187,7 @@ app.addEventListener('click', e => {
   else if (act === 'stop') { timer.acc = elapsed(); timer.since = null; timer.finishing = true; go('timer'); }
   else if (act === 'finish') go('timer');
 });
-const scene = () => `<div class="room ${isNight() ? 'night' : ''}">${garland()}<div class="drape d1">${VINE}</div><div class="drape d2">${VINE}</div><div class="wall"><div class="wl">${windowHtml()}</div><div class="wr">${calendar()}${frame()}</div></div><div class="top"><div class="drape d3">${VINE}</div><div class="bk">${isDecember() && seasonalDecorOn() ? xmasTree() : isBirthdayMonth() && seasonalDecorOn() ? bdayCake() : lamp()}${flatBook()}</div>${tablet()}</div><div class="shelf">${shelfEdit ? '' : `<button class="shelftag" data-shelf="edit" aria-label="Edit shelf"><span class="shelftag-ic" style="${cvStyle(PENCIL_ICON)}background-size:contain;"></span></button>`}${shelfHtml()}</div>${isBirthdayMonth() && seasonalDecorOn() ? bdayRestFetti() : ''}${isBirthdayToday() && seasonalDecorOn() ? '<div class="bday-drift" aria-hidden="true"></div>' : ''}</div>`;
-app.addEventListener('click', e => { if (e.target.closest('#tab')) { tabOpen = !tabOpen; render(); } });
+const scene = () => `<div class="room ${isNight() ? 'night' : ''}">${garland()}<div class="drape d1">${VINE}</div><div class="drape d2">${VINE}</div><div class="wall"><div class="wl">${windowHtml()}</div><div class="wr">${calendar()}${frame()}</div></div><div class="top"><div class="drape d3">${VINE}</div><div class="bk">${isBirthdayToday() && seasonalDecorOn() ? bdayCake() : isDecember() && seasonalDecorOn() ? xmasTree() : isBirthdayMonth() && seasonalDecorOn() ? bdayCake() : lamp()}${flatBook()}</div>${tablet()}</div><div class="shelf">${shelfEdit ? '' : `<button class="shelftag" data-shelf="edit" aria-label="Edit shelf"><span class="shelftag-ic" style="${cvStyle(PENCIL_ICON)}background-size:contain;"></span></button>`}${shelfHtml()}</div>${isBirthdayMonth() && seasonalDecorOn() ? bdayRestFetti() : ''}${isBirthdayToday() && seasonalDecorOn() ? '<div class="bday-drift" aria-hidden="true"></div>' : ''}</div>`;
 app.addEventListener('click', e => {
   const tog = e.target.closest('[data-tog]');
   if (!tog) return;
@@ -5066,7 +5224,7 @@ const DECOR = [
   { id: 'hourglass', name: 'Hourglass', tier: 9, svg: '<ellipse cx=\"15\" cy=\"33\" rx=\"9\" ry=\"1.2\" fill=\"#000\" opacity=\".08\"/><rect x=\"7\" y=\"4\" width=\"16\" height=\"2.6\" rx=\"1\" fill=\"#8a5a30\"/><rect x=\"7\" y=\"4\" width=\"16\" height=\"2.6\" rx=\"1\" fill=\"url(#dq-shL)\"/><rect x=\"7\" y=\"30\" width=\"16\" height=\"2.6\" rx=\"1\" fill=\"#8a5a30\"/><rect x=\"7\" y=\"30\" width=\"16\" height=\"2.6\" rx=\"1\" fill=\"url(#dq-shL)\"/><path d=\"M9 6.6h12c0 6-4 7-4 10.4s4 4.4 4 10.4H9c0-6 4-7 4-10.4S9 12.6 9 6.6z\" fill=\"#dff0f5\" opacity=\".55\" stroke=\"#8a5a30\" stroke-width=\"1\"/><path d=\"M10.5 8h9c-.6 3.4-3.2 4.6-4.5 8.4C13.7 12.6 11.1 11.4 10.5 8z\" fill=\"#e8b94a\"/><path d=\"M12 28h6c-.5-3-2-3.5-3-5-1 1.5-2.5 2-3 5z\" fill=\"#e8b94a\"/><path d=\"M15 17v3\" stroke=\"#e8b94a\" stroke-width=\"1\" stroke-dasharray=\"1 1.2\" stroke-linecap=\"round\"/><path d=\"M11 8c.5 2.5 2.5 3.5 4 6.5\" stroke=\"#fff\" stroke-width=\"1\" fill=\"none\" opacity=\".5\" stroke-linecap=\"round\"/><ellipse cx=\"15\" cy=\"29.5\" rx=\"4\" ry=\"1\" fill=\"#d9a441\" opacity=\".6\"/>' },
   { id: 'crystal', name: 'Crystal', tier: 10, svg: '<ellipse cx=\"15\" cy=\"33\" rx=\"10\" ry=\"1.2\" fill=\"#000\" opacity=\".08\"/><circle cx=\"15\" cy=\"26\" r=\"8\" fill=\"#a8dcec\" opacity=\".18\"/><path d=\"M5 18L9 14l2 17H4z\" fill=\"#a8dcec\"/><path d=\"M25 20l-4-4-2 15h7z\" fill=\"#a8dcec\"/><path d=\"M15 3l6 9-3 19h-6L9 12z\" fill=\"#bfe9f5\"/><path d=\"M15 3l6 9-6 2z\" fill=\"#e6f8fd\"/><path d=\"M15 3L9 12l6 2z\" fill=\"#9ed6e8\"/><path d=\"M15 14l3 17h-6z\" fill=\"#8fcde2\"/><path d=\"M15 3l3 9-3 2z\" fill=\"#fff\" opacity=\".35\"/><path d=\"M9 12l3-2 3 4-6 2z\" fill=\"#fff\" opacity=\".25\"/><path d=\"M5 18l2-2 1 6-3 2z\" fill=\"#fff\" opacity=\".25\"/><path d=\"M24 4l.8 1.6 1.6.8-1.6.8L24 8.8l-.8-1.6-1.6-.8 1.6-.8z\" fill=\"#fff\"/><path d=\"M6 8l.6 1.2 1.2.6-1.2.6L6 11.6l-.6-1.2-1.2-.6 1.2-.6z\" fill=\"#dff4fa\"/>' }
 ];
-function decorSvg(withHat) { const d = DECOR.find(x => x.id === data.decor && isUnlocked(x)) || DECOR[0]; let svg = d.svg; if (withHat && d.id === 'bear' && isDecember() && seasonalDecorOn()) svg = XMAS_OCTOPUS; else if (withHat && d.id === 'bear' && isBirthdayMonth() && seasonalDecorOn()) svg = svg.replace('<circle cx="21" cy="5.5" r="1.5"', BDAY_HAT + '<circle cx="21" cy="5.5" r="1.5"'); return dsvg(svg, d.id === 'bear' ? 'teddy bear' : 'teddy'); }
+function decorSvg(withHat) { const d = DECOR.find(x => x.id === data.decor && isUnlocked(x)) || DECOR[0]; let svg = d.svg; if (withHat && d.id === 'bear' && isDecember() && !isBirthdayToday() && seasonalDecorOn()) svg = XMAS_OCTOPUS; else if (withHat && d.id === 'bear' && isBirthdayMonth() && seasonalDecorOn()) svg = svg.replace('<circle cx="21" cy="5.5" r="1.5"', BDAY_HAT + '<circle cx="21" cy="5.5" r="1.5"'); return dsvg(svg, d.id === 'bear' ? 'teddy bear' : 'teddy'); }
 function decorHtml() {
   const cur = (DECOR.find(x => x.id === data.decor && isUnlocked(x)) || DECOR[0]).id;
   return `<h3 class="ch" data-pvcat="decor" style="margin-top:1.4rem">Sill decor</h3><div class="swgrid">${DECOR.map(d => { const un = isUnlocked(d); return `<button class="sw ${un ? '' : 'locked'} ${cur === d.id ? 'sel' : ''}" ${un ? `data-dec="${d.id}"` : 'disabled'}><span class="dpv">${dsvg(d.svg, 'dpv2')}</span><b>${un ? d.name : '???'}</b><small>${un ? (cur === d.id ? 'In use' : 'Unlocked') : 'Unlocks at ' + TIERS[d.tier][1]}</small></button>`; }).join('')}</div>`;
@@ -5279,8 +5437,8 @@ function cosHtml() {
     return g.items.map(i => {
       const un = isUnlocked(i);
       const bg = k === 'wallPattern' ? (i.v ? i.v + ', ' + col : col) : i.v;
-      const style = un ? `background:${bg}` : 'background:#3a332c';
-      return `<button class="wallsw ${un ? '' : 'locked'} ${cur === i.id ? 'sel' : ''}" ${un ? `data-cos="${k}:${i.id}"` : 'disabled'} aria-label="${esc(i.name)}" style="${style}"></button>`;
+      const style = `background:${bg}`;
+      return `<button class="wallsw ${un ? '' : 'locked'} ${cur === i.id ? 'sel' : ''}" ${un ? `data-cos="${k}:${i.id}"` : 'disabled'} aria-label="${esc(i.name)}" style="${style}">${un ? '' : '🔒'}</button>`;
     }).join('');
   };
   const wall = `<h3 class="ch" data-pvcat="wall" style="margin-top:1.4rem">Wall</h3><div style="background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:.8rem;display:flex;gap:.9rem;align-items:flex-start"><div style="flex:1;min-width:0"><div class="swlab">Colour</div><div class="swatches">${wallSw('wall')}</div></div><div style="flex:1;min-width:0"><div class="swlab">Pattern</div><div class="swatches">${wallSw('wallPattern')}</div></div></div>`;
@@ -5453,7 +5611,7 @@ function renderStats(seg) {
     pagesline: ['Pages through the month', `<section class="card"><h3 class="ch">Pages through ${label}</h3><p class="csub">Running total of pages</p>${lineChart(cum)}<p class="by cap">Best day ${M.best}, about ${M.avg} on a reading day</p></section>`],
     mtiles: ['Month in numbers', `${tiles(M.rows)}`],
     level: ['Level', `<section class="card lvc"><div class="ring" style="--p:${lp}%"><span>${lv}</span></div><div class="lvt"><b>${tierOf(lv)}</b><span>${lv >= MAXLV ? 'Top level reached' : inLv + ' of ' + need + ' XP to level ' + (lv + 1)}</span><span>${xp} XP in total${first ? ', reading since ' + first : ''}</span></div></section>`],
-    goal: [yr + ' goal', `<section class="card"><h3 class="ch">${yr} goal</h3><p class="by">${done} of ${goal} books finished</p><div class="bar big"><i style="width:${gp}%"></i></div></section>`],
+    goal: [yr + ' goal', `<section class="card"><h3 class="ch">${yr} goal</h3><p class="by">${done >= goal && goal > 0? 'Goal met \u00b7 ': ''}${done} of ${goal} books finished</p><div class="bar big"><i style="width:${gp}%"></i></div></section>`],
     last12: ['Last 12 months', `<section class="card"><h3 class="ch">Last 12 months</h3><p class="csub">Pages read each month</p>${lineChart(months.map(q => q[1]))}<div class="mlabs">${months.map(q => `<span>${q[0]}</span>`).join('')}</div></section>`],
     weekday: ['Reading days by weekday', `<div class="hab"><h3 class="ch">Reading days by weekday</h3><p class="csub">All time</p><div class="wbars">${wk.map((v, i) => `<div><span class="wv"><i class="${v && v === wmx ? 'top' : ''}" style="height:${v ? Math.max(8, Math.round(v / wmx * 100)) : 3}%"></i></span><span>${'MTWTFSS'[i]}</span></div>`).join('')}</div></div>`],
     tod: ['When you read', `<div class="hab"><h3 class="ch">When you read</h3><p class="csub">Sessions by time of day</p>${hbars(Object.entries(tod))}</div>`],
@@ -6043,6 +6201,10 @@ function loadBackupFile(file) {
 function applyBackup() {
   if (storeLocked && storeIssue === 'newer') { setNote = 'This app is older than your saved data, so loading is paused. Open the newest version.'; render(); return; }
   if (storeLocked) { storeLocked = false; storeIssue = null; }
+  // Keep a safety copy of the current library before the backup replaces it,
+  // so loading the wrong backup can be undone. Best effort: if storage is
+  // too full to stash it, the restore still goes ahead.
+  try { localStorage.setItem(KEY + ':before-restore-' + Date.now(), JSON.stringify(data)); } catch (e) {}
   data = migrate(pendingBackup.data);
   data.edits = 0; data.backup = { last: Date.now(), at: 0 };
   pendingBackup = null; save(); go('home'); say('Backup loaded');
@@ -6126,7 +6288,7 @@ function renderSettings() {
     <div class="list">
       <div class="lrow" id="tour-go" role="button" tabindex="0"><div class="lab">Welcome tour</div><span class="chev">›</span></div>
       <div class="lrow" id="pn-go" role="button" tabindex="0"><div class="lab">Patch notes</div><span class="val">What\u2019s new</span><span class="chev">›</span></div>
-      <div class="lrow"><div class="lab">Version</div><span class="val">0.95alpha</span></div>
+      <div class="lrow"><div class="lab">Version</div><span class="val">1.0beta</span></div>
     </div>
     <button class="link danger" id="clr">Erase all data</button>`;
   app.querySelectorAll('[data-t]').forEach(el => el.onclick = () => { data.settings.weeklyTarget = Number(el.dataset.t); save(); render(); });
@@ -6622,7 +6784,7 @@ function rwShow(i) {
   if (c) rwCountUp(c); else rwStopCount();
 }
 function rwGo(i) { if (i < 0 || i >= rwPages.length) return; rwShow(i); }
-function rwNext() { if (rwCur >= rwPages.length - 1) rwGo(0); else rwGo(rwCur + 1); }
+function rwNext() { if (rwCur >= rwPages.length - 1) closeRewind(); else rwGo(rwCur + 1); }
 function rwBack() { if (rwCur <= 0) closeRewind(); else rwGo(rwCur - 1); }
 function closeRewind() {
   if (!rwOpen) return;
@@ -6755,6 +6917,40 @@ document.addEventListener('keydown', e => {
 
 // ---- Patch notes ----
 const PATCH_NOTES = [
+  { date: '2026-12-09', version: '1.0beta', notes: [
+    'The shelf picker is redesigned: pick a type from a 2\u00d72 grid of picture cards (vertical stack, horizontal stack, one book cover, one object) with just a picture and a name, no descriptions.',
+    'Plants now have names instead of numbers: Saguaro, Monstera, Fern, Snake Plant, Blossom and Pothos, each shown with its own picture in a grid.',
+    'Picking a book cover is now a list with the cover thumbnail and a search box that filters by title or author as you type.',
+    'In edit mode, a filled slot now shows one outline icon for what is inside \u2014 upright spines, flat bars, a single cover, a plant for any plant, a candle for any decor \u2014 instead of text, and an empty slot shows a faint +.',
+    'Each filled slot in edit mode now also carries a faint label under its icon (vertical stack, horizontal stack, book cover, plant, object).',
+    'Fixed the book cover picker: the sheet can now scroll, so a long list of finished books no longer pushes the search box off the top of the screen, and the search box stays pinned while you scroll the list.',
+    'The book cover picker now starts empty: no list at all until you type in the search box, so a long library never turns into a long list to scroll. Clearing the search hides the books again.',
+    'Hardened the picker sheet scrolling for iPhone (viewport-height fallback, momentum scrolling, vertical-pan touch action).',
+    'Fixed a bug where a horizontal stack picked on the right would jump to the left in the edit grid: the edit cells for a 2-grid row no longer reorder filled slots first, so each slot stays on the side it actually lives on.',
+    'If the app hits a problem it cannot recover from, it now shows a friendly screen instead of going blank: your data is safe, with buttons to reload the app, download your data, or open Settings.',
+    'Loading a backup now keeps a safety copy of your current library first, so loading the wrong backup can no longer wipe what you had.',
+    'Cover photos now check there is room in storage before they are added, the same check spine photos already had, and the app only says "Cover photo saved" when the save actually worked.',
+    'A finished book imported without any sessions no longer reads as unread: the progress bar shows 100% against its real total instead of 0%, and "How it went" drops the "0 reading days" line when there are no sessions to count from.',
+    'If a book cover photo fails to load \u2014 a dead link, or the app is offline \u2014 the tile now falls back to the generated cover with the title and author, instead of a blank coloured tile.',
+    'On a December birthday, the birthday song now wins for the day: the Christmas song stays paused and comes back the next day.',
+    'On a December birthday, the birthday decor now wins for the day: the cake takes the lamp spot, the bear wears its party cap instead of the octopus, and the tree, stockings, garland and lights wait until tomorrow.',
+    'The Library shelf pills no longer shove the first pill off the left edge: the row now scrolls only as far as needed to show the active pill, instead of centring it every time.',
+    'Long author names on the book page cover now wrap onto a second line instead of being cut off mid-name.',
+    'Monthly summaries and the calendar footer now use the right singular: "1 reading day" and "1 book finished" instead of "1 reading days" and "1 books finished", in the card and in the shared image too.',
+    'When you reach or pass your yearly goal, the goal line now reads "Goal met \u00b7 13 of 12 books" instead of looking like a typo, on the Home tablet and on the Progress goal card.',
+    'Author names on the monthly summary shelf covers are now set a touch smaller, so long names fit on one line instead of wrapping or being cut off.',
+    'Locked wall colours now show their real colour dimmed, with a lock mark, instead of every locked swatch looking like the same dark grey square.',
+    'Rewind now closes when you go past the last page, instead of looping back to the first page.',
+    'The last-read book lying flat on Home no longer slides under the tablet: it now shrinks to fit the space beside it, on any phone width.',
+    'The Christmas tree now keeps a steady gap to the stockings on any phone width, instead of the gap swinging wide and narrow as the screen gets wider.',
+    'When a new version of the app is out, a small banner now tells you and offers to reload, instead of silently staying on the old version until you happen to open it twice.',
+    'Finding details for many books at once now saves once at the end instead of after every book, so a big import run is much quicker.',
+    'Photos that already checked out fine are no longer re-checked on every startup, so the app opens faster as your library grows.',
+    'The storage-room check now reuses the last known size instead of re-reading the whole library each time.',
+    'The window weather now leans on its saved value for up to three hours, and waits an hour after a failed fetch, so being offline no longer fires a doomed request on every open.',
+    'The first five levels now cost half the XP they used to, so you level up every few books instead of after five \u2014 the later levels are unchanged, so the long road to the top stays the same.',
+    'Unlocks now arrive earlier: the first new set of plants, colours and patterns comes with your first level-up instead of your third, and the sets after that sit a level or two lower too.',
+  ] },
   { date: '2026-12-08', version: '0.95alpha', notes: [
     'The top banner is a touch taller again (now 8.06rem, up 7% from 7.53rem).',
     'The Christmas and birthday songs now keep playing when you move to another menu \u2014 Library, Awards, Settings and the rest \u2014 instead of stopping when you leave Home. Muting still stops them, and the sound switch in Settings now stops and starts them straight away too.',
@@ -6980,7 +7176,7 @@ function computeMonthly(key) {
   return { key, y, m, sessions: sess.length, days: days.size, pages, minutes, books: finished.length, titles: finished.map(b => b.title), shelf, avg: pages / dim, avgDay: days.size ? pages / days.size : 0, best, prevPages, pct, has: sess.length > 0 };
 }
 const msDayLabel = d => Number(d.slice(8, 10)) + ' ' + MS_SHORT[Number(d.slice(5, 7)) - 1];
-const msHours = st => st.minutes >= 60 ? { v: (Math.round(st.minutes / 6) / 10).toString().replace(/\.0$/, ''), l: 'hours read' } : { v: String(st.minutes), l: st.minutes === 1 ? 'minute read' : 'minutes read' };
+const msHours = st => st.minutes >= 60 ? { v: (Math.round(st.minutes / 6) / 10).toString().replace(/\.0$/, ''), l: (Math.round(st.minutes / 6) / 10) === 1 ? 'hour read' : 'hours read' } : { v: String(st.minutes), l: st.minutes === 1 ? 'minute read' : 'minutes read' };
 const msClosing = st => st.books >= 3 ? 'A shelf well filled.' : st.pages >= 1500 ? 'A deep-reading month.' : st.days >= 20 ? 'Almost every day, a few pages.' : st.pct > 0 ? 'More pages than last month.' : 'Every page counts.';
 function msHash(str) { let h = 2166136261; for (const c of str) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
 function msRng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -7254,8 +7450,8 @@ function msCardHtml(st) {
     <p class="mswho">${who}</p>
     <div class="msgrid">
       <div class="msstat">${MSICONS.clock}<b>${hrs.v}</b><span>${hrs.l}</span></div>
-      <div class="msstat">${MSICONS.cal}<b>${st.days}</b><span>reading days</span></div>
-      <div class="msstat">${MSICONS.mark}<b>${st.books}</b><span>books finished</span></div>
+      <div class="msstat">${MSICONS.cal}<b>${st.days}</b><span>${st.days === 1? 'reading day': 'reading days'}</span></div>
+      <div class="msstat">${MSICONS.mark}<b>${st.books}</b><span>${st.books === 1? 'book finished': 'books finished'}</span></div>
       <div class="msstat">${MSICONS.page}<b>${st.pages.toLocaleString('en-US')}</b><span>pages read</span></div>
     </div>
     <p class="msribbon">${avgTxt} &middot; ${vs}<small>${Math.round(st.avgDay)} pages on reading days</small></p>
@@ -7459,7 +7655,7 @@ async function msCardPng(st) {
   x.fillStyle = P.muted; x.font = 'italic ' + serif(400).replace('%s', 38);
   x.fillText(name ? name + '\u2019s month in reading' : 'A month in reading', W / 2, 584);
   const hrs = msHours(st);
-  const tiles = [[hrs.v, hrs.l, 'clock'], [String(st.days), 'reading days', 'cal'], [String(st.books), 'books finished', 'mark'], [st.pages.toLocaleString('en-US'), 'pages read', 'page']];
+  const tiles = [[hrs.v, hrs.l, 'clock'], [String(st.days), st.days === 1? 'reading day': 'reading days', 'cal'], [String(st.books), st.books === 1? 'book finished': 'books finished', 'mark'], [st.pages.toLocaleString('en-US'), 'pages read', 'page']];
   const icon = (kind, cx, cy) => {
     x.strokeStyle = P.icon; x.lineWidth = 4; x.lineCap = 'round'; x.lineJoin = 'round';
     if (kind === 'clock') { x.beginPath(); x.arc(cx, cy, 20, 0, 7); x.stroke(); x.beginPath(); x.moveTo(cx, cy - 11); x.lineTo(cx, cy); x.lineTo(cx + 8, cy + 5); x.stroke(); }
@@ -7689,18 +7885,28 @@ window.rewindStats = () => rwStats;
 window.rewindCompute = computeRewind;
 
 loadLiveWx();
-render();
+try { render(); } catch (e) { showFatal(e); }
 // A spine or cover saved by an older version can be a file the phone cannot show
 // (a format it cannot decode, or a damaged file) — it would sit there as a broken
 // image forever. A stored photo should be a small resized JPEG (a spine ~9KB, a
 // cover ~50KB); an oversized one is an unresized original from an older version,
 // so shrink it to the size it should have been, or drop it if it cannot be read.
 (async function healPhotos() {
+  // A photo that already checked out fine is not decoded again (7.3):
+  // healedMap maps bookId:spine|cover to a short fingerprint of the photo
+  // (its length plus the tail of the data URL). Only new or changed photos
+  // are decoded. It is a local copy until something is actually healed, so
+  // a clean startup never mutates the saved data (and the cached serialized
+  // length from 7.4 stays exact); the markers persist with the next save.
+  const healedMap = (data.healed && typeof data.healed === 'object') ? data.healed : {};
   let healed = false;
   for (const b of data.books) {
     for (const key of ['spine', 'cover']) {
       const u = b[key];
-      if (typeof u !== 'string' || !u.startsWith('data:image/')) continue;
+      const hk = b.id + ':' + key;
+      if (typeof u !== 'string' || !u.startsWith('data:image/')) { delete healedMap[hk]; continue; }
+      const fp = u.length + ':' + u.slice(-32);
+      if (healedMap[hk] === fp) continue;
       const W = key === 'spine' ? 96 : 240, H = key === 'spine' ? 0 : 360, q = key === 'spine' ? 0.55 : 0.82;
       if (u.length > 500000) {
         const small = await tryResize(u, W, H, q);
@@ -7708,19 +7914,57 @@ render();
           b[key] = small; healed = true;
           const im = await loadImg(small).catch(() => null);
           if (im && key === 'spine') { b.spineW = im.naturalWidth; b.spineH = im.naturalHeight; }
+          healedMap[hk] = small.length + ':' + small.slice(-32);
         }
-        else { delete b[key]; if (key === 'cover') delete b.col; if (key === 'spine') { delete b.spineW; delete b.spineH; } healed = true; }
+        else { delete b[key]; if (key === 'cover') delete b.col; if (key === 'spine') { delete b.spineW; delete b.spineH; } delete healedMap[hk]; healed = true; }
         continue;
       }
       const im = await loadImg(u).catch(() => null);
-      if (!im || im.naturalWidth <= 0) { delete b[key]; if (key === 'cover') delete b.col; if (key === 'spine') { delete b.spineW; delete b.spineH; } healed = true; }
-      else if (key === 'spine' && (!b.spineW || !b.spineH)) { b.spineW = im.naturalWidth; b.spineH = im.naturalHeight; healed = true; }
+      if (!im || im.naturalWidth <= 0) { delete b[key]; if (key === 'cover') delete b.col; if (key === 'spine') { delete b.spineW; delete b.spineH; } delete healedMap[hk]; healed = true; }
+      else {
+        if (key === 'spine' && (!b.spineW || !b.spineH)) { b.spineW = im.naturalWidth; b.spineH = im.naturalHeight; }
+        healedMap[hk] = fp; healed = true; // remember this photo checked out, so next startup skips the decode
+      }
     }
   }
-  if (healed) { save(); render(); }
+  if (healed) { data.healed = healedMap; save(); render(); }
 })();
 window.addEventListener('resize', () => { if (view === 'home') requestAnimationFrame(fitFlatBook); });
 if (needsWelcome()) showWelcome(); else setTimeout(maybeMonthlyPopup, 600);
+// ---- App update check (7.1) ----
+// The service worker serves the cached index.html first and refreshes it
+// quietly, so a new version only appears on the second open with no signal.
+// On load and whenever the app comes back into view, ask the network for
+// the latest index.html (?nocache= bypasses the worker's cache) and compare
+// its version marker with the running build; if they differ, a small banner
+// offers to reload. Quiet when offline, and at most once an hour.
+let updateCheckedAt = 0, updateBannerShown = false;
+function showUpdateBanner(ver) {
+  const el = document.getElementById('updatebar');
+  if (!el || updateBannerShown) return;
+  updateBannerShown = true;
+  el.hidden = false;
+  el.innerHTML = `<span>Everquinn ${esc(ver)} is out \u2014 you are on ${esc(APP_VERSION)}. Reload to get it.</span><span class="nbtn"><button class="primary" id="up-go">Reload</button><button class="sx" id="up-x" aria-label="Dismiss">&times;</button></span>`;
+  const go = document.getElementById('up-go'), x = document.getElementById('up-x');
+  if (go) go.addEventListener('click', () => location.reload());
+  if (x) x.addEventListener('click', () => { el.hidden = true; el.innerHTML = ''; });
+}
+async function checkForUpdate() {
+  if (updateBannerShown) return;
+  const now = Date.now();
+  if (now - updateCheckedAt < 3600000) return;
+  updateCheckedAt = now;
+  if (location.protocol !== 'http:' && location.protocol !== 'https:') return; // a file preview has no server to ask
+  try {
+    const r = await fetch('index.html?nocache=' + now, { cache: 'no-store' });
+    if (!r.ok) return;
+    const m = (await r.text()).match(/APP_VERSION\s*=\s*'([^']+)'/);
+    if (m && m[1] && m[1] !== APP_VERSION) showUpdateBanner(m[1]);
+  } catch (e) { /* offline or unreachable: stay quiet and try again later */ }
+}
+setTimeout(checkForUpdate, 5000); // first check shortly after load, so it never slows the first paint
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkForUpdate(); });
+window.addEventListener('focus', () => checkForUpdate());
 </script>
 <script>
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
