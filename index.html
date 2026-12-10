@@ -803,8 +803,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--marker)}
 #msbg .sheet{max-height:94dvh;overflow:auto}
 #shpbg .sheet{max-height:94vh;max-height:94dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;min-height:0}
 #pnbg .sheet{max-height:94dvh;overflow:auto}
-.banner{width:calc(100% + 2rem);height:8rem;margin:-1.25rem -1rem 0;background:var(--soft);background-size:cover;background-position:center;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 96%);mask-image:linear-gradient(to bottom,#000 55%,transparent 96%)}
-.banner.sz-slim{height:5rem}.banner.sz-tall{height:11rem}
+.banner{width:calc(100% + 2rem);height:8.1rem;margin:-1.25rem -1rem 0;background:var(--soft);background-size:cover;background-position:center;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 96%);mask-image:linear-gradient(to bottom,#000 55%,transparent 96%)}
+.banner.sz-slim{height:5.2rem}.banner.sz-tall{height:11rem}
 .who{display:flex;align-items:center;gap:.7rem}
 .who.over{margin-top:-3.4rem;position:relative;z-index:1}
 .who.over.sz-slim{margin-top:-2.1rem}.who.over.sz-tall{margin-top:-4.6rem}
@@ -1299,7 +1299,7 @@ html.bg *,html.bg *::before,html.bg *::after{animation-play-state:paused!importa
 const KEY = 'booktracker:v1';
 // The running build, for the update check (7.1): the check fetches the
 // latest index.html and compares its APP_VERSION marker with this one.
-const APP_VERSION = '1.1beta';
+const APP_VERSION = '1.2beta';
 const SHELVES = ['reading', 'to-read', 'finished', 'resting'];
 let data = { books: [], sessions: [], nextId: 1 };
 
@@ -6415,7 +6415,7 @@ function renderSettings() {
     <div class="list">
       <div class="lrow" id="tour-go" role="button" tabindex="0"><div class="lab">Welcome tour</div><span class="chev">›</span></div>
       <div class="lrow" id="pn-go" role="button" tabindex="0"><div class="lab">Patch notes</div><span class="chev">›</span></div>
-      <div class="lrow"><div class="lab">Version</div><span class="val">1.1beta</span></div>
+      <div class="lrow"><div class="lab">Version</div><span class="val">1.2beta</span></div>
     </div>
     <button class="link danger" id="clr">Erase all data</button>`;
   app.querySelectorAll('[data-t]').forEach(el => el.onclick = () => { data.settings.weeklyTarget = Number(el.dataset.t); save(); render(); });
@@ -7047,6 +7047,9 @@ document.addEventListener('keydown', e => {
 
 // ---- Patch notes ----
 const PATCH_NOTES = [
+  { date: '2026-12-11', version: '1.2beta', notes: [
+    'The Slim banner is a touch taller now (5.2rem), and Regular is a touch taller too (8.1rem).',
+  ]},
   { date: '2026-12-10', version: '1.1beta', notes: [
     'You can now choose how tall the photo banner at the top of Home is: Slim, Regular or Tall, in Settings \u2192 Home \u2192 Profile & banner. Regular is close to the height it always was, so nothing changes until you pick.',
     'The empty gap below the window is much smaller now: the Christmas tree sits closer under the stockings.',
