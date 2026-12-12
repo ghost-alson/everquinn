@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cover CORS probe</title>
+<style>
+  body { font-family: -apple-system, sans-serif; margin: 1rem; background: #fff; color: #111; }
+  h1 { font-size: 1.2rem; }
+  p { color: #555; }
+  .row { padding: .7rem .2rem; border-bottom: 1px solid #ddd; font-size: 1.05rem; }
+  .row b { display: block; font-size: .95rem; color: #555; }
+  .ok { color: #0a7d0a; font-weight: bold; }
+  .no { color: #b00020; font-weight: bold; }
+  .wait { color: #888; }
+</style>
+</head>
+<body>
+<h1>Can this browser read each cover host's pixels?</h1>
+<p>Each row tries to load one real cover with CORS on and read its colours, the way the spine-colour palette does. Open Library, Google Books, Hardcover, Goodreads, Amazon, plus Apple Books (looked up live).</p>
+<div id="out"></div>
+<script>
+const TESTS = [
+  ['Open Library', 'https://covers.openlibrary.org/b/id/15153027-M.jpg'],
+  ['Google Books', 'https://books.google.com/books/content?id=xunF0QEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api'],
+  ['Hardcover', 'https://assets.hardcover.app/editions/31998128/f03faeb4-97b3-4677-b8e5-0412a55d4262.jpg'],
+  ['Goodreads', 'https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1690299536l/192705098._SX200_.jpg'],
+  ['Amazon', 'https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1723733457i/217477109.jpg'],
+];
+const out = document.getElementById('out');
+function row(name, url) {
+  const d = document.createElement('div');
+  d.className = 'row';
+  d.innerHTML = '<b></b><span class="wait">testing…</span>';
+  d.querySelector('b').textContent = name + ' — ' + url;
+  out.appendChild(d);
+  return d.querySelector('span');
+}
+function testOne(name, url) {
+  const el = row(name, url);
+  return new Promise(res => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onerror = () => { el.className = 'no'; el.textContent = 'BLOCKED — image will not load with CORS on'; res(false); };
+    img.onload = () => {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 48; c.height = 72;
+        const x = c.getContext('2d');
+        x.drawImage(img, 0, 0, 48, 72);
+        x.getImageData(0, 0, 48, 72);
+        el.className = 'ok'; el.textContent = 'READABLE — palette works';
+        res(true);
+      } catch (e) {
+        el.className = 'no'; el.textContent = 'BLOCKED — image loads but pixels cannot be read';
+        res(false);
+      }
+    };
+    img.src = url;
+  });
+}
+(async () => {
+  for (const [name, url] of TESTS) await testOne(name, url);
+  // Apple Books: look the book up live, then test its artwork URL.
+  const el = row('Apple Books', 'looking up The Moon\u2019s Fury on iTunes Search…');
+  try {
+    const r = await fetch('https://itunes.apple.com/search?term=' + encodeURIComponent('The Moon\u2019s Fury Leena Kazak') + '&media=ibooks&entity=ibook&limit=1');
+    const j = await r.json();
+    const art = j.results && j.results[0] && j.results[0].artworkUrl100;
+    if (!art) { el.className = 'no'; el.textContent = 'BLOCKED — Apple Books has no copy of this book'; return; }
+    const big = art.replace('100x100bb', '600x600bb');
+    el.parentElement.querySelector('b').textContent = 'Apple Books — ' + big;
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onerror = () => { el.className = 'no'; el.textContent = 'BLOCKED — image will not load with CORS on'; };
+    img.onload = () => {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 48; c.height = 72;
+        c.getContext('2d').drawImage(img, 0, 0, 48, 72);
+        c.getContext('2d').getImageData(0, 0, 48, 72);
+        el.className = 'ok'; el.textContent = 'READABLE — palette works';
+      } catch (e) {
+        el.className = 'no'; el.textContent = 'BLOCKED — image loads but pixels cannot be read';
+      }
+    };
+    img.src = big;
+  } catch (e) {
+    el.className = 'no'; el.textContent = 'BLOCKED — the Apple lookup itself failed';
+  }
+})();
+</script>
+</body>
+</html>
